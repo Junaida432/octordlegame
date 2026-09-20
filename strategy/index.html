@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Octordle Strategy: Win All 8 Boards in 13 Guesses</title>
+<meta name="description" content="A practical Octordle strategy built on letter counts from real answers: your guess budget, opening sets, board priority and the traps that cost games.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://octordlegame.org/strategy/">
+<meta name="theme-color" content="#f1f3f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11172a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:site_name" content="Octordle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Octordle Strategy: Win All 8 Boards in 13 Guesses">
+<meta property="og:description" content="A practical Octordle strategy built on letter counts from real answers: your guess budget, opening sets, board priority and the traps that cost games.">
+<meta property="og:url" content="https://octordlegame.org/strategy/">
+<meta property="og:image" content="https://octordlegame.org/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Octordle: eight word boards, 13 guesses">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/main.7b84c78906.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://octordlegame.org/strategy/#article","headline":"Octordle Strategy: How to Win All 8 Boards in 13 Guesses","description":"A practical Octordle strategy built on letter counts from real answers: your guess budget, opening sets, board priority and the traps that cost games.","mainEntityOfPage":"https://octordlegame.org/strategy/","inLanguage":"en","datePublished":"2026-09-20","dateModified":"2026-09-20","image":"https://octordlegame.org/og-default.png","author":{"@type":"Organization","@id":"https://octordlegame.org/#org","name":"Octordle"},"publisher":{"@type":"Organization","@id":"https://octordlegame.org/#org","name":"Octordle"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://octordlegame.org/"},{"@type":"ListItem","position":2,"name":"Strategy","item":"https://octordlegame.org/strategy/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best Octordle strategy?","acceptedAnswer":{"@type":"Answer","text":"Open with three words that share no letters, then close the boards that are nearest to done. Treat your five spare guesses as scouting guesses, and choose scouting words that could also be real answers."}},{"@type":"Question","name":"How many guesses should I spend on openers?","acceptedAnswer":{"@type":"Answer","text":"Three is a good default. Add a fourth only when most boards still show very few colored letters."}},{"@type":"Question","name":"Should I use the same starting words every day?","acceptedAnswer":{"@type":"Answer","text":"You can. A fixed opening set makes your first three guesses fast and leaves your thinking time for the boards. Just keep the three words free of shared letters."}},{"@type":"Question","name":"Can I get help without seeing the answers?","acceptedAnswer":{"@type":"Answer","text":"Yes. The daily hints page reveals one clue at a time for each board, and you decide when to show the word. The word finder lists the words that fit the clues on a single board."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Octordle home">
+      <span class="mark" data-progress aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">Octordle</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul><li><a href="/">Daily</a></li><li><a href="/unlimited/">Unlimited</a></li><li><a href="/how-to-play/">How to play</a></li><li><a href="/strategy/" aria-current="page">Strategy</a></li><li><a href="/daily-hints/">Hints</a></li><li><a href="/word-finder/">Word finder</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Strategy</span></nav>
+<article class="wrap prose">
+  <h1>Octordle Strategy: How to Win All 8 Boards in 13 Guesses</h1>
+  <p class="lede">You have 13 guesses and eight secret words, so every guess has to do double duty. A good Octordle strategy is less about clever words and more about knowing where each guess goes. This guide gives you a simple plan, built on letter counts from the 894 answers in this game, plus the mistakes that quietly cost most players their run.</p>
+
+  <h2>Start with the math: you have five spare guesses</h2>
+  <p>Every board ends the same way: you type its exact word. That means eight of your 13 guesses are answer guesses, however well you play.</p>
+  <p>Only five guesses are left for scouting. Treat those five as your real budget, and stop thinking of 13 as a comfortable number.</p>
+  <p>Here is the trick most guides skip. A scouting guess that could also be a real answer is a free roll. If it hits, it solves a board, and if it misses, it still teaches you something on all eight boards.</p>
+
+  <h2>A simple plan for all 13 guesses</h2>
+  <ol>
+    <li><strong>Guesses 1 to 3, open wide.</strong> Play three words that share no letters. You do not need to think yet.</li>
+    <li><strong>Guesses 4 to 7, narrow down.</strong> Play words that fit at least one board and test fresh letters on the others.</li>
+    <li><strong>Guesses 8 to 11, close boards.</strong> When a board has one or two candidates left, cash it in.</li>
+    <li><strong>Guesses 12 and 13, finish.</strong> Every guess here should be an exact answer, so count your boards before you type.</li>
+  </ol>
+  <p>Practice the plan in <a href="/unlimited/">unlimited Octordle</a>, where a rough game costs you nothing.</p>
+
+  <h2>Open with three words that cover 15 letters</h2>
+  <p>Your first three words should share no letters. Fifteen different letters is a lot of coverage for three guesses.</p>
+  <p>In this game's word list, the strongest fifteen-letter set is S, P, A, C, E, L, I, G, H, T, R, O, U, N and D, which are the fifteen most common letters. Words like <span class="word">grind</span>, <span class="word">place</span> and <span class="word">shout</span> use exactly those letters, and they give the most green tiles of any set that does. Together they reveal about 85 percent of the distinct letters in a typical answer.</p>
+  <p>Our list of the <a href="/best-starting-words/">best Octordle starting words</a> shows more sets, with the numbers behind each one.</p>
+
+  <h2>Decide which board to chase</h2>
+  <p>After your openers, do not stare at one board. Rank them instead:</p>
+  <ul>
+    <li>Boards with three or more green letters come first, because one guess can finish them.</li>
+    <li>Boards with two candidate words left come second. Each costs at most two guesses.</li>
+    <li>Boards with almost nothing come last. Other guesses will feed them letters for free.</li>
+  </ul>
+  <p>Every board you close makes the rest easier to read. Solved boards go blank on the key markers, so the markers that remain describe only the boards still in play. If the eight markers are new to you, the <a href="/how-to-play/">how to play guide</a> explains them.</p>
+
+  <h2>A guess-by-guess example</h2>
+  <p>Say you open with GRIND, PLACE and SHOUT. On board 6, GRIND shows a yellow R and nothing else. PLACE shows nothing at all, which rules out P, L, A, C and E. SHOUT adds a green S, a green O and a yellow T.</p>
+  <p>That board now reads S _ O _ _, with R and T hiding elsewhere, and G, I, N, D, H and U are ruled out too. Type those clues into the <a href="/word-finder/">word finder</a> and it shows two likely answers, STORM and STORY. It also lists STORK, which the game accepts as a guess but never picks as an answer.</p>
+  <p>Do not guess either one blindly. Check your other boards first, and if STORM also tests new letters there, play it. If it misses, STORY is the only likely answer left, and you finish next turn.</p>
+  <p>This board cost two guesses, and both guesses scouted the other seven boards.</p>
+
+  <h2>Scout the letters your opener skipped</h2>
+  <p>A fifteen-letter opener leaves B, F, J, K, M, Q, V, W, X, Y and Z untested. Ignore J, Q, X and Z at first, since each appears in only one or two percent of answers.</p>
+  <p>The rest are worth testing. B, M and Y each appear in 11 percent of answers, F and W in 9 percent, K in 8 percent and V in 7 percent. A word like MAYBE tests three of them in one guess, which makes it a strong fourth word when your boards stay quiet.</p>
+
+  <h2>Beat the look-alike traps</h2>
+  <p>Some patterns hide a long list of candidates. A board that reads _ATCH could be CATCH, MATCH, PATCH, WATCH, BATCH, HATCH or LATCH.</p>
+  <p>Guessing them one at a time can eat five guesses. Play a word that tests several first letters at once instead, such as CHIMP. A green C points to CATCH, and a yellow M or P narrows the rest. Every other board learns something too.</p>
+  <p>The same trick works on _IGHT boards, where EIGHT, FIGHT, LIGHT, MIGHT, NIGHT, RIGHT, SIGHT and TIGHT all fit.</p>
+
+  <h2>Know when every guess must be an answer</h2>
+  <p>Before each guess after your seventh, count two numbers: open boards and guesses left.</p>
+  <p>When they match, you have no spare guesses. Every remaining guess has to be the exact word of a different board, so stop scouting and start finishing. If you have more guesses than boards, you can still afford one scouting word.</p>
+
+  <h2>Read double letters with care</h2>
+  <p>About 27 percent of answers repeat a letter, so double letters catch many players out. When your guess repeats a letter, read the two tiles together.</p>
+  <p>If one copy is colored and the other is gray, the word has exactly one copy of that letter. If both copies are colored, the word has at least two.</p>
+  <p>For example, guess SPEED on a board that hides SHADE. The S is green, the P is gray, the first E is yellow, the second E is gray and the D is yellow. That gray second E tells you SHADE has only one E.</p>
+
+  <h2>Three mistakes that cost games</h2>
+  <ul>
+    <li><strong>Chasing one board.</strong> Six guesses on a single board leave seven boards with almost no information.</li>
+    <li><strong>Repeating letters in your openers.</strong> A repeated letter tests nothing new. In our count, an opening set with overlaps found 3.55 letters of a typical answer, while a clean fifteen-letter set found 4.01.</li>
+    <li><strong>Treating a gray tile as a global ban.</strong> Gray speaks for one board only. The same letter can be green on another board.</li>
+  </ul>
+
+  <h2>Is Octordle luck or skill?</h2>
+  <p>Luck plays a small part. Some days you draw more look-alike words than others, and a strong opener cannot save every game.</p>
+  <p>Still, most lost games trace back to planning errors, not bad draws. Keep your guess count in view, close boards early, and test your ideas on fresh boards before you risk your daily streak on the <a href="/">daily Octordle</a>.</p>
+
+  <h2>Frequently asked questions</h2>
+  <div class="faq"><h3>What is the best Octordle strategy?</h3>
+<p>Open with three words that share no letters, then close the boards that are nearest to done. Treat your five spare guesses as scouting guesses, and choose scouting words that could also be real answers.</p>
+<h3>How many guesses should I spend on openers?</h3>
+<p>Three is a good default. Add a fourth only when most boards still show very few colored letters.</p>
+<h3>Should I use the same starting words every day?</h3>
+<p>You can. A fixed opening set makes your first three guesses fast and leaves your thinking time for the boards. Just keep the three words free of shared letters.</p>
+<h3>Can I get help without seeing the answers?</h3>
+<p>Yes. The daily hints page reveals one clue at a time for each board, and you decide when to show the word. The word finder lists the words that fit the clues on a single board.</p></div>
+</article>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <ul><li><a href="/">Daily</a></li><li><a href="/unlimited/">Unlimited</a></li><li><a href="/how-to-play/">How to play</a></li><li><a href="/strategy/">Strategy</a></li><li><a href="/daily-hints/">Hints</a></li><li><a href="/word-finder/">Word finder</a></li><li><a href="/what-is-octordle/">What is Octordle</a></li><li><a href="/best-starting-words/">Best starting words</a></li></ul>
+    <ul class="legal"><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul>
+    <p>Octordle Game is an independent, fan-made puzzle. It is not affiliated with other Octordle sites, Wordle, or The New York Times.</p>
+  </div>
+</footer>
+
+<script type="module" src="/assets/app.84e4fb87ca.js"></script>
+
+</body>
+</html>

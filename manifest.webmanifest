@@ -1,0 +1,21 @@
+{
+  "name": "Octordle: 8 words, 13 guesses",
+  "short_name": "Octordle",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f1f3f8",
+  "theme_color": "#f1f3f8",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
