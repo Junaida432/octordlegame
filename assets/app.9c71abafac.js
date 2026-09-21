@@ -1,0 +1,620 @@
+/*
+ * Octordle browser code: preferences on every page, the game UI on game pages.
+ * All rules live in engine.js. This file only draws state and handles input.
+ * One page = one way to play (classic, sequence or rescue) in one mode (daily, unlimited or archive).
+ */
+import {
+  WORD_LENGTH, BOARD_COUNT, VARIANTS,
+  createGame, applyGuess, getStatus, boardRows, keyPips, solvedCount, variantOf, guessLimit, playerGuessCount,
+  activeBoard, gameScore, pickAnswers, pickStarters, utcDateKey, puzzleNumber, emptyStats, recordResult, shareText, makeFolder,
+} from './engine.01acaaf7a7.js';
+
+/* ---------- storage (every call is guarded: private mode can throw) ---------- */
+const store = {
+  get(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+    catch { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full or blocked */ }
+  },
+};
+const PREFS_KEY = 'octordle:v1:prefs';
+
+/* ---------- preferences: runs on every page ---------- */
+const prefs = { theme: 'auto', cb: false, easy: false, ...store.get(PREFS_KEY, {}) };
+const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+function applyPrefs() {
+  const dark = prefs.theme === 'dark' || (prefs.theme === 'auto' && darkQuery.matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  if (prefs.cb) document.documentElement.dataset.cb = 'on';
+  else delete document.documentElement.dataset.cb;
+}
+darkQuery.addEventListener('change', applyPrefs);
+applyPrefs();
+
+/* ---------- small DOM helpers ---------- */
+const $ = (sel, scope = document) => scope.querySelector(sel);
+const make = (tag, className) => { const el = document.createElement(tag); if (className) el.className = className; return el; };
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+async function startGame(root) {
+  // Every visible string, the alphabet and the keyboard come from one JSON block that build.mjs writes into the page.
+  const cfg = JSON.parse(document.getElementById('i18n').textContent);
+  const S = { ...cfg.strings, ...(cfg.englishOnly || {}) };
+  const t = (key, vars = {}) => {
+    if (typeof S[key] !== 'string') throw new Error(`Missing string "${key}"`);
+    return S[key].replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? `{${name}}`));
+  };
+  const fold = makeFolder(cfg.fold, cfg.foldMap);
+  const alphabet = new Set(cfg.alphabet);
+  const VARIANT_NAMES = { classic: 'Octordle', sequence: S.nameSequence, rescue: S.nameRescue };
+  // Language pages are one URL: the daily puzzle by default, practice mode with ?unlimited.
+  const switchable = root.dataset.switch === '1';
+  const mode = switchable && new URLSearchParams(location.search).has('unlimited') ? 'unlimited' : root.dataset.mode; // daily | unlimited | archive
+  const PAGE_VARIANT = VARIANTS[root.dataset.variant] ? root.dataset.variant : 'classic';
+  const epoch = root.dataset.epoch;
+  const today = utcDateKey();
+  const isDaily = mode === 'daily';
+  const isArchive = mode === 'archive';
+  const isUnlimited = mode === 'unlimited';
+  const SEQ = VARIANTS[PAGE_VARIANT].sequence;
+  let dateKey = isDaily ? today : null;
+  let toastTimer; // declared before the word list loads, because toast() reports a failed load
+
+  const suffix = (PAGE_VARIANT === 'classic' ? '' : `:${PAGE_VARIANT}`) + (cfg.lang === 'en' ? '' : `:${cfg.lang}`);
+  const KEYS = {
+    stats: `octordle:v1:stats${suffix}`,
+    daily: `octordle:v1:daily${suffix}`,
+    unlimited: `octordle:v1:unlimited${suffix}`,
+    archive: (d) => `octordle:v1:archive${suffix}:${d}`,
+  };
+  const seedFor = (d) => (PAGE_VARIANT === 'classic' ? d : `${d}:${PAGE_VARIANT}`);
+  const show = (word) => display[word] || word; // the accented spelling of a folded word, for the reveal and the meanings
+  let display = {};
+
+  if (switchable) {
+    const link = $('#mode-switch', root);
+    link.hidden = false;
+    link.textContent = t(mode === 'unlimited' ? 'navDaily' : 'navUnlimited');
+    link.href = mode === 'unlimited' ? location.pathname : '?unlimited';
+    if (mode === 'unlimited') $('#puzzle-label', root).textContent = t('unlimitedSub');
+  }
+
+  // Hide controls that belong to another mode or another way to play.
+  root.querySelectorAll('[data-only]').forEach((el) => {
+    const modes = el.dataset.only.split(' ');
+    const variants = (el.dataset.variants || '').split(' ').filter(Boolean);
+    el.hidden = !modes.includes(mode) || (variants.length > 0 && !variants.includes(PAGE_VARIANT));
+  });
+
+  /* ----- build the empty boards first so the layout never jumps ----- */
+  const boardsEl = $('#boards', root);
+  if (SEQ) boardsEl.dataset.seq = '';
+  const tiles = []; // tiles[board][row][col]
+  const rowEls = [];
+  const boardEls = [];
+  const answerEls = [];
+
+  for (let b = 0; b < BOARD_COUNT; b++) {
+    const board = make('div', 'board');
+    board.setAttribute('role', 'group');
+    board.setAttribute('aria-label', t('boardLabel', { n: b + 1, total: BOARD_COUNT }));
+    tiles.push([]);
+    rowEls.push([]);
+    const answer = make('div', 'answer');
+    answer.hidden = true;
+    board.append(answer);
+    answerEls.push(answer);
+    boardEls.push(board);
+    boardsEl.append(board);
+  }
+
+  // Rows are added on demand, so Easy mode (16 guesses) and Sequence (15) fit without a rebuild.
+  function ensureRows(count) {
+    for (let b = 0; b < BOARD_COUNT; b++) {
+      while (rowEls[b].length < count) {
+        const r = rowEls[b].length;
+        const row = make('div', 'row');
+        tiles[b].push([]);
+        for (let c = 0; c < WORD_LENGTH; c++) {
+          const tile = make('div', 'tile');
+          tile.style.setProperty('--i', c);
+          tile.addEventListener('animationend', () => tile.removeAttribute('data-flip'));
+          row.append(tile);
+          tiles[b][r].push(tile);
+        }
+        rowEls[b].push(row);
+        boardEls[b].insertBefore(row, answerEls[b]);
+      }
+    }
+  }
+  ensureRows(VARIANTS[PAGE_VARIANT].maxGuesses);
+
+  /* ----- keyboard ----- */
+  const keyboardEl = $('#keyboard', root);
+  const keyEls = {};
+  const layout = cfg.keyboard.map((keys, i) => (i === cfg.keyboard.length - 1 ? ['enter', ...keys, 'back'] : keys));
+  for (const keys of layout) {
+    const row = make('div', 'kb-row');
+    for (const k of keys) {
+      const btn = make('button', k.length > 1 ? 'key wide' : 'key');
+      btn.type = 'button';
+      btn.dataset.key = k;
+      if (k === 'enter') { btn.textContent = t('enter'); btn.setAttribute('aria-label', t('enter')); }
+      else if (k === 'back') { btn.textContent = t('delete'); btn.setAttribute('aria-label', t('delete')); }
+      else {
+        btn.append(document.createTextNode(k));
+        const pips = make('span', 'pips');
+        pips.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < BOARD_COUNT; i++) pips.append(document.createElement('i'));
+        btn.append(pips);
+        keyEls[k] = btn;
+      }
+      row.append(btn);
+    }
+    keyboardEl.append(row);
+  }
+  // Stop keys from keeping focus, otherwise a later Enter would "click" the last key again.
+  keyboardEl.addEventListener('pointerdown', (e) => e.preventDefault());
+  keyboardEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-key]');
+    if (btn) press(btn.dataset.key);
+  });
+
+  /* ----- word list ----- */
+  let answers = [];
+  let valid = new Set();
+  try {
+    const res = await fetch(root.dataset.words);
+    if (!res.ok) throw new Error(String(res.status));
+    const data = await res.json();
+    answers = data.a;
+    display = data.d || {};
+    valid = new Set([...data.a, ...data.e]);
+  } catch {
+    toast(t('wordListFailed'), 6000);
+    return;
+  }
+
+  /* ----- game state ----- */
+  let game;
+  let typed = '';
+  let busy = false;
+  let dailyCounted = false;
+  let seqShow = 0; // Sequence: the board on screen
+
+  function buildGame(seed, variant = PAGE_VARIANT) {
+    const picked = pickAnswers(answers, seed);
+    const starters = variant === 'rescue' ? pickStarters(answers, picked, seed) : [];
+    return createGame(picked, { variant, starters });
+  }
+  const starterCount = () => variantOf(game).starters;
+  const playerGuesses = () => game.guesses.slice(starterCount());
+
+  function replay(base, guesses) {
+    let next = base;
+    for (const guess of guesses || []) {
+      if (getStatus(next) !== 'playing' || !valid.has(guess)) break;
+      next = applyGuess(next, guess);
+    }
+    return next;
+  }
+
+  function newUnlimitedGame() {
+    const seed = crypto.getRandomValues(new Uint32Array(2)).join('-');
+    game = buildGame(seed, PAGE_VARIANT === 'classic' && prefs.easy ? 'easy' : PAGE_VARIANT);
+    typed = '';
+    persist();
+  }
+
+  const stateKey = () => (isDaily ? KEYS.daily : KEYS.archive(dateKey));
+
+  function restore() {
+    typed = '';
+    if (isUnlimited) {
+      const saved = store.get(KEYS.unlimited, null);
+      const family = PAGE_VARIANT === 'classic' ? ['classic', 'easy'] : [PAGE_VARIANT];
+      const usable = saved && Array.isArray(saved.answers) && saved.answers.length === BOARD_COUNT;
+      if (usable) {
+        const variant = family.includes(saved.variant) ? saved.variant : PAGE_VARIANT;
+        game = replay(createGame(saved.answers, { variant, starters: saved.starters || [] }), saved.guesses);
+      } else {
+        newUnlimitedGame();
+      }
+    } else {
+      game = buildGame(seedFor(dateKey));
+      const saved = store.get(stateKey(), null);
+      dailyCounted = false;
+      if (saved && saved.date === dateKey) {
+        game = replay(game, saved.guesses);
+        dailyCounted = Boolean(saved.counted);
+      }
+    }
+    ensureRows(guessLimit(game));
+    syncSequence();
+  }
+
+  function persist() {
+    if (isUnlimited) {
+      store.set(KEYS.unlimited, { variant: game.variant, answers: game.answers, starters: game.guesses.slice(0, starterCount()), guesses: playerGuesses() });
+    } else {
+      store.set(stateKey(), { date: dateKey, guesses: playerGuesses(), counted: dailyCounted });
+    }
+  }
+
+  function syncSequence() {
+    if (!SEQ) return;
+    const active = activeBoard(game);
+    seqShow = active === -1 ? BOARD_COUNT - 1 : active;
+  }
+
+  /* ----- drawing ----- */
+  const progressCells = document.querySelectorAll('[data-progress] i');
+
+  function paint(flipRow = -1) {
+    const playing = getStatus(game) === 'playing';
+    const limit = guessLimit(game);
+    const starters = starterCount();
+    for (let b = 0; b < BOARD_COUNT; b++) {
+      boardEls[b].hidden = SEQ && b !== seqShow;
+      const rows = boardRows(game, b);
+      const solved = game.solvedAt[b] !== -1;
+      boardEls[b].classList.toggle('solved', solved);
+      for (let r = 0; r < rowEls[b].length; r++) {
+        rowEls[b][r].hidden = r >= limit;
+        rowEls[b][r].classList.toggle('starter', r < starters);
+        const data = rows[r];
+        const typing = !data && !solved && playing && r === rows.length;
+        rowEls[b][r].classList.toggle('blank', !data && !typing);
+        for (let c = 0; c < WORD_LENGTH; c++) {
+          const tile = tiles[b][r][c];
+          const letter = data ? data.word[c] : typing ? typed[c] || '' : '';
+          const state = data ? data.marks[c] : '';
+          tile.textContent = letter;
+          if (state) tile.dataset.state = state; else delete tile.dataset.state;
+          if (data) tile.setAttribute('aria-label', t(state === 'hit' ? 'tileHit' : state === 'near' ? 'tileNear' : 'tileMiss', { letter }));
+          else tile.removeAttribute('aria-label');
+          if (data && r === flipRow && !reducedMotion) tile.dataset.flip = '';
+        }
+      }
+      if (progressCells[b]) progressCells[b].classList.toggle('on', solved);
+    }
+    for (const [letter, el] of Object.entries(keyEls)) {
+      let pips = keyPips(game, letter);
+      if (SEQ) pips = pips.map(() => pips[seqShow]); // one board on screen, so one colour per key
+      el.querySelectorAll('.pips i').forEach((pip, i) => { pip.dataset.s = pips[i]; });
+      const live = pips.filter((p) => p !== 'done');
+      if (live.length && live.every((p) => p === 'miss')) el.dataset.dead = ''; else delete el.dataset.dead;
+    }
+    drawStatus();
+  }
+
+  function drawStatus() {
+    const left = guessLimit(game) - game.guesses.length;
+    const parts = [];
+    if (SEQ) parts.push(t('wordOf', { n: seqShow + 1, total: BOARD_COUNT }));
+    if (PAGE_VARIANT === 'rescue') parts.push(t('rescueStarters'));
+    parts.push(t(left === 1 ? 'guessesLeftOne' : 'guessesLeftMany', { n: left }));
+    $('#guess-status', root).textContent = parts.join(' ');
+  }
+
+  function setLabel() {
+    const label = $('#puzzle-label', root);
+    const allowed = VARIANTS[PAGE_VARIANT].maxGuesses - VARIANTS[PAGE_VARIANT].starters;
+    if (isDaily) label.textContent = t('puzzleLabel', { n: puzzleNumber(dateKey, epoch), total: BOARD_COUNT, guesses: allowed });
+    else if (isArchive) label.textContent = t('puzzleLabelArchive', { n: puzzleNumber(dateKey, epoch), date: niceDate(dateKey) });
+  }
+  const niceDate = (key) => new Date(`${key}T00:00:00Z`).toLocaleDateString(cfg.lang === 'en' ? 'en-US' : cfg.lang, { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
+
+  /* ----- feedback ----- */
+  function toast(message, ms = 1800) {
+    const el = $('#toast', root);
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+  }
+  function announce(message) { $('#sr-status', root).textContent = message; }
+
+  function shake(message) {
+    toast(message);
+    announce(message);
+    if (reducedMotion) return;
+    boardEls.forEach((_, b) => {
+      if (game.solvedAt[b] !== -1 || (SEQ && b !== seqShow)) return;
+      const row = rowEls[b][boardRows(game, b).length];
+      if (!row) return;
+      row.dataset.shake = '';
+      setTimeout(() => row.removeAttribute('data-shake'), 320);
+    });
+  }
+
+  /* ----- input ----- */
+  function press(key) {
+    if (busy || getStatus(game) !== 'playing') return;
+    if (key === 'enter') return submit();
+    if (key === 'back') { typed = typed.slice(0, -1); return paint(); }
+    if (alphabet.has(key) && typed.length < WORD_LENGTH) { typed += key; paint(); }
+  }
+
+  function submit() {
+    if (typed.length < WORD_LENGTH) return shake(t('notEnough'));
+    if (!valid.has(typed)) return shake(t('notInList'));
+    const before = solvedCount(game);
+    const word = typed;
+    typed = '';
+    game = applyGuess(game, word);
+    persist();
+    busy = true;
+    paint(game.guesses.length - 1);
+    const status = getStatus(game);
+    const gained = solvedCount(game) - before;
+    announce(t('announceGuess', { n: game.guesses.length, limit: guessLimit(game), solved: solvedCount(game), total: BOARD_COUNT }));
+    if (SEQ && gained > 0 && game.solvedAt[seqShow] === -1) toast(gained === 1 ? t('seqAlso') : t('seqAlsoMany', { n: gained }), 2400);
+    setTimeout(() => {
+      busy = false;
+      if (SEQ) { syncSequence(); paint(); }
+      if (status !== 'playing') finish(status);
+    }, reducedMotion ? 0 : 5 * 70 + 450);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    if (document.querySelector('dialog[open]')) return;
+    const inKeyboard = e.target.closest && e.target.closest('.kb');
+    const onControl = e.target.closest && e.target.closest('button, a, input, select, textarea, summary');
+    if (onControl && !inKeyboard) return;
+    let key = e.key.toLowerCase();
+    if (key === 'enter') key = 'enter';
+    else if (key === 'backspace') key = 'back';
+    else {
+      // Accented and look-alike letters are folded first, so "é" on a physical keyboard types "e".
+      key = e.key.length === 1 ? fold(e.key.toLocaleLowerCase(cfg.lang)) : '';
+      if (!alphabet.has(key)) return;
+    }
+    e.preventDefault();
+    press(key);
+  });
+
+  /* ----- dialogs ----- */
+  root.querySelectorAll('[data-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.open === 'stats') openStats();
+      else $('#dlg-settings', root).showModal();
+    });
+  });
+  root.querySelectorAll('dialog').forEach((dlg) => {
+    dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // click on the backdrop
+  });
+
+  function openStats() {
+    const stats = store.get(KEYS.stats, emptyStats());
+    const pct = stats.played ? Math.round((stats.won / stats.played) * 100) : 0;
+    const row = $('#stat-row', root);
+    row.replaceChildren(...[
+      [stats.played, t('statPlayed')], [`${pct}%`, t('statWon')], [stats.streak, t('statStreak')], [stats.best, t('statBest')],
+    ].map(([value, label]) => {
+      const cell = make('div');
+      const b = make('b'); b.textContent = value;
+      const s = make('span'); s.textContent = label;
+      cell.append(b, s);
+      return cell;
+    }));
+    const rules = VARIANTS[PAGE_VARIANT];
+    const dist = $('#stat-dist', root);
+    const counts = [];
+    for (let g = BOARD_COUNT; g <= rules.maxGuesses - rules.starters; g++) counts.push([g, stats.dist[g] || 0]);
+    const max = Math.max(1, ...counts.map(([, n]) => n));
+    dist.replaceChildren(...counts.map(([g, n]) => {
+      const li = make('li');
+      const num = make('span'); num.textContent = g;
+      const bar = make('span', n ? 'bar' : 'bar zero');
+      bar.style.width = `${Math.max(8, (n / max) * 100)}%`;
+      bar.textContent = n;
+      li.append(num, bar);
+      return li;
+    }));
+    $('#dlg-stats', root).showModal();
+  }
+
+  // Settings
+  const settings = $('#dlg-settings', root);
+  settings.querySelectorAll('input[name="theme"]').forEach((input) => {
+    input.checked = input.value === prefs.theme;
+    input.addEventListener('change', () => { prefs.theme = input.value; store.set(PREFS_KEY, prefs); applyPrefs(); });
+  });
+  const cb = $('#opt-cb', root);
+  cb.checked = prefs.cb;
+  cb.addEventListener('change', () => { prefs.cb = cb.checked; store.set(PREFS_KEY, prefs); applyPrefs(); });
+  const easy = $('#opt-easy', root);
+  easy.checked = prefs.easy;
+  easy.addEventListener('change', () => { prefs.easy = easy.checked; store.set(PREFS_KEY, prefs); });
+
+  /* ----- end of game ----- */
+  let countdownTimer;
+  function finish(status, { restored = false } = {}) {
+    const won = status === 'won';
+    if (isDaily && !dailyCounted) {
+      dailyCounted = true;
+      store.set(KEYS.stats, recordResult(store.get(KEYS.stats, emptyStats()), { won, guessCount: playerGuessCount(game), dateKey }));
+      persist();
+    }
+    const missing = [];
+    game.solvedAt.forEach((at, b) => {
+      if (at !== -1) return;
+      missing.push(show(game.answers[b]));
+      if (!won) { answerEls[b].textContent = show(game.answers[b]); answerEls[b].hidden = false; }
+    });
+    const name = VARIANT_NAMES[PAGE_VARIANT];
+    const title = isDaily ? `${name} #${puzzleNumber(dateKey, epoch)}`
+      : isArchive ? t('shareArchive', { name, n: puzzleNumber(dateKey, epoch) })
+      : t(game.variant === 'easy' ? 'shareUnlimitedEasy' : 'shareUnlimited', { name });
+    const labels = {
+      lower: (points) => t('scoreLower', { points }),
+      higher: (points) => t('scoreHigher', { points, max: BOARD_COUNT + 1 }),
+      unsolved: (solved) => t('unsolved', { solved, total: BOARD_COUNT }),
+    };
+    const text = shareText(game, { title, url: `${location.origin}${location.pathname}`, labels });
+    const rules = variantOf(game);
+    const allowed = rules.maxGuesses - rules.starters;
+    const { points, better } = gameScore(game);
+    const betterText = t(better === 'lower' ? 'betterLower' : 'betterHigher');
+    $('#result-title', root).textContent = won ? (PAGE_VARIANT === 'rescue' ? t('resultWonRescue') : t('resultWon')) : t('resultLost');
+    $('#result-text', root).textContent = won
+      ? t('resultWonText', { n: playerGuessCount(game), max: allowed, points, better: betterText })
+      : `${t('resultLostText', { solved: solvedCount(game), total: BOARD_COUNT, points, better: betterText })} ${SEQ ? t('missingList', { words: missing.join(', ') }) : t('missingUnder')}`;
+    $('#share-preview', root).textContent = text;
+    if (isDaily) {
+      const next = $('#next-puzzle', root);
+      const tick = () => {
+        const ms = Date.parse(`${dateKey}T00:00:00Z`) + 86400000 - Date.now();
+        const h = Math.max(0, Math.floor(ms / 3600000));
+        const m = Math.max(0, Math.floor((ms % 3600000) / 60000));
+        next.textContent = t('nextPuzzle', { h, m });
+      };
+      tick();
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(tick, 30000);
+    }
+    if (!restored || !$('#dlg-result', root).open) $('#dlg-result', root).showModal();
+    showMeanings();
+  }
+
+  // Definitions load only now, so they never slow down the game itself.
+  let definitions = null;
+  async function showMeanings() {
+    const box = $('#meanings', root);
+    if (root.dataset.wiktionary) {
+      // No definitions are shipped for this language, so each word links to its Wiktionary entry.
+      $('#word-meanings', root).replaceChildren(...game.answers.map((word) => {
+        const li = make('li');
+        const a = make('a');
+        a.href = `https://${root.dataset.wiktionary}.wiktionary.org/wiki/${encodeURIComponent(show(word))}`;
+        a.rel = 'noopener';
+        a.target = '_blank';
+        a.textContent = show(word);
+        li.append(a);
+        return li;
+      }));
+      box.hidden = false;
+      return;
+    }
+    try {
+      if (!definitions) {
+        const res = await fetch(root.dataset.definitions);
+        if (!res.ok) throw new Error(String(res.status));
+        definitions = await res.json();
+      }
+    } catch { box.hidden = true; return; }
+    const list = $('#word-meanings', root);
+    list.replaceChildren(...game.answers.map((word) => {
+      const li = make('li');
+      const entry = definitions[word] || {};
+      if (entry.e) {
+        const pic = make('span', 'pic');
+        pic.setAttribute('aria-hidden', 'true'); // decorative: the word and its meaning carry the information
+        pic.textContent = entry.e;
+        li.append(pic);
+      }
+      const strong = make('strong');
+      strong.textContent = word;
+      li.append(strong, ` ${entry.d || ''}`);
+      return li;
+    }));
+    box.hidden = false;
+  }
+
+  $('#btn-share', root).addEventListener('click', async () => {
+    const text = $('#share-preview', root).textContent;
+    if (navigator.share) {
+      try { await navigator.share({ text }); return; }
+      catch (err) { if (err.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(text); toast(t('copied')); }
+    catch { toast(t('copyFailed'), 3500); }
+  });
+
+  // Unlimited: start over. A first click on an unfinished game asks for a second click.
+  const newBtn = $('[data-new-game]', root);
+  let confirmTimer;
+  function startOver() {
+    newUnlimitedGame();
+    ensureRows(guessLimit(game));
+    syncSequence();
+    root.querySelectorAll('.answer').forEach((el) => { el.hidden = true; });
+    $('#meanings', root).hidden = true;
+    $('#dlg-result', root).close();
+    paint();
+    announce(t('newGameStarted'));
+  }
+  newBtn.addEventListener('click', () => {
+    const inProgress = game.guesses.length > starterCount() && getStatus(game) === 'playing';
+    if (inProgress && !newBtn.dataset.confirm) {
+      newBtn.dataset.confirm = '1';
+      newBtn.textContent = t('sure');
+      confirmTimer = setTimeout(() => { delete newBtn.dataset.confirm; newBtn.textContent = t('newGame'); }, 3000);
+      return;
+    }
+    clearTimeout(confirmTimer);
+    delete newBtn.dataset.confirm;
+    newBtn.textContent = t('newGame');
+    startOver();
+  });
+  $('#btn-again', root).addEventListener('click', startOver);
+
+  // If the tab sat open past midnight UTC, load the new daily puzzle.
+  document.addEventListener('visibilitychange', () => {
+    if (isDaily && document.visibilityState === 'visible' && utcDateKey() !== dateKey) location.reload();
+  });
+
+  /* ----- archive: pick any earlier daily puzzle ----- */
+  function setupArchive() {
+    const pick = $('#archive-pick', root);
+    const firstNumber = 1;
+    const lastNumber = puzzleNumber(today, epoch) - 1; // yesterday is the newest puzzle you can replay
+    if (lastNumber < firstNumber) {
+      pick.disabled = true;
+      pick.append(new Option(t('noPast'), ''));
+      $('#guess-status', root).textContent = t('noPastStatus');
+      boardsEl.hidden = true;
+      $('.kb-wrap', root).hidden = true;
+      return false;
+    }
+    const dateOf = (n) => new Date(Date.parse(`${epoch}T00:00:00Z`) + (n - 1) * 86400000).toISOString().slice(0, 10);
+    for (let n = lastNumber; n >= firstNumber; n--) pick.append(new Option(`#${n}, ${niceDate(dateOf(n))}`, String(n)));
+    const fromHash = Number((location.hash.match(/^#(\d+)$/) || [])[1]);
+    const start = fromHash >= firstNumber && fromHash <= lastNumber ? fromHash : lastNumber;
+    pick.value = String(start);
+    const load = () => {
+      dateKey = dateOf(Number(pick.value));
+      history.replaceState(null, '', `#${pick.value}`);
+      root.querySelectorAll('.answer').forEach((el) => { el.hidden = true; });
+      $('#meanings', root).hidden = true;
+      $('#dlg-result', root).close();
+      restore();
+      setLabel();
+      paint();
+      const status = getStatus(game);
+      if (status !== 'playing') finish(status, { restored: true });
+    };
+    pick.addEventListener('change', () => { pick.blur(); load(); });
+    dateKey = dateOf(start);
+    return true;
+  }
+
+  /* ----- go ----- */
+  if (isArchive && !setupArchive()) return;
+  restore();
+  setLabel();
+  paint();
+  const status = getStatus(game);
+  if (status !== 'playing') finish(status, { restored: true });
+}
+
+/* ---------- start ---------- */
+// Kept at the bottom on purpose: startGame uses the helpers declared above it.
+const gameRoot = document.querySelector('[data-game]');
+if (gameRoot) startGame(gameRoot);

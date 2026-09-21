@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Octordle e brezhoneg: c'hoariit evit netra bemdez</title>
+<meta name="description" content="C'hoariit Octordle e brezhoneg: divinit eizh ger pemp lizherenn war un dro e 13 taol-arnod. Enigenn pemdeziek, mod deskadur ha hep en em enskrivañ.">
+<meta name="robots" content="noindex,follow">
+
+
+<meta name="theme-color" content="#f1f3f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11172a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:site_name" content="Octordle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Octordle e brezhoneg: c'hoariit evit netra bemdez">
+<meta property="og:description" content="C'hoariit Octordle e brezhoneg: divinit eizh ger pemp lizherenn war un dro e 13 taol-arnod. Enigenn pemdeziek, mod deskadur ha hep en em enskrivañ.">
+<meta property="og:url" content="https://octordlegame.org/br/">
+<meta property="og:image" content="https://octordlegame.org/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Octordle: eight word boards, 13 guesses">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/main.48e9036ba2.css">
+<link rel="preload" href="/assets/words-br.1d0343ae37.json" as="fetch" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://octordlegame.org/br/#game","name":"Octordle (Brezhoneg)","url":"https://octordlegame.org/br/","applicationCategory":"GameApplication","operatingSystem":"Any modern web browser","isAccessibleForFree":true,"inLanguage":"br","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Degemer","item":"https://octordlegame.org/"},{"@type":"ListItem","position":2,"name":"Brezhoneg","item":"https://octordlegame.org/br/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ret eo din skrivañ an arouezennoù dedarzh?","acceptedAnswer":{"@type":"Answer","text":"Nann. Gallout a rit skrivañ ar gerioù hep arouezennoù dedarzh peogwir e kont ar c'hoari al lizherennoù gant arouez evel o stumm eeun. Da fin ar c'hoari e welit ar gerioù gant o reizhskrivadur just."}},{"@type":"Question","name":"Peur emañ kemmet an enigenn pemdeziek?","acceptedAnswer":{"@type":"Answer","text":"Kemmet e vez an enigenn da greiz-noz herrezh-amzer (UTC), hag an holl c'hoarierien er bed a resev an eizh ger memes da zeiz memes."}},{"@type":"Question","name":"Penaos deskiñ hep gortoz a-benn warc'hoazh?","acceptedAnswer":{"@type":"Answer","text":"Stokit war bouton Deskadur e-tal an Arventennoù. Pep c'hoari a implij eizh ger nevez dre zargouezh ha ne gemm ket ho steudad na ho stadegoù."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Mont d'an endalc'hadur</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/br/" aria-label="Octordle, degemer">
+      <span class="mark" data-progress aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">Octordle</span>
+    </a>
+    <nav class="site-nav" aria-label="Pennañ">
+      <ul><li><a href="/languages/">Yezhoù</a></li><li><a href="/" hreflang="en" lang="en">English</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<nav class="wrap crumbs" aria-label="Hent ar merdeiñ"><a href="/">Degemer</a> / <span aria-current="page">Brezhoneg</span></nav>
+<section class="game" data-game data-mode="daily" data-variant="classic" data-words="/assets/words-br.1d0343ae37.json" data-definitions="" data-wiktionary="br" data-switch="1" data-epoch="2026-09-20" aria-labelledby="game-title">
+  <div class="wrap game-bar">
+    <div>
+      <h1 id="game-title">Octordle e brezhoneg</h1>
+      <p class="sub" id="puzzle-label">Eizh ger pemp lizherenn, 13 taol-arnod hag un enigenn nevez bemdez.</p>
+      <p class="sub status" id="guess-status"></p>
+    </div>
+    <div class="tools">
+      <button type="button" class="tool" data-open="stats" data-only="daily">Stadegoù</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited">C'hoari nevez</button>
+      <a class="tool" id="mode-switch" hidden></a>
+      <button type="button" class="tool" data-open="settings">Arventennoù</button>
+    </div>
+  </div>
+
+  <div class="wrap archive-bar" data-only="archive">
+    <label for="archive-pick"></label>
+    <select id="archive-pick"></select>
+  </div>
+
+  <div class="wrap">
+    <noscript><p class="noscript">Octordle en deus ezhomm eus JavaScript. Enaouit anezhañ evit al lec'hienn-mañ hag adkargit ar bajenn.</p></noscript>
+    <div class="boards" id="boards"></div>
+  </div>
+
+  <div class="kb-wrap"><div class="wrap"><div class="kb" id="keyboard"></div></div></div>
+
+  <p class="sr-only" id="sr-status" role="status" aria-live="polite"></p>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="dlg-result" aria-labelledby="result-title">
+    <button type="button" class="close" data-close aria-label="Serriñ">&times;</button>
+    <h2 id="result-title">Disoc'h</h2>
+    <p id="result-text"></p>
+    <pre class="share-preview" id="share-preview"></pre>
+    <details class="meanings" id="meanings" hidden>
+      <summary>Ar pezh a dalv an eizh ger</summary>
+      <ul id="word-meanings"></ul>
+    </details>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="btn-share" autofocus>Rannañ an disoc'h</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">C'hoari en-dro</button>
+    </div>
+    <p class="muted" id="next-puzzle" data-only="daily"></p>
+  </dialog>
+
+  <dialog id="dlg-stats" aria-labelledby="stats-title">
+    <button type="button" class="close" data-close aria-label="Serriñ">&times;</button>
+    <h2 id="stats-title">Stadegoù pemdeziek</h2>
+    <div class="stat-row" id="stat-row"></div>
+    <h3 class="sr-only">Taol-arnod ret er C'hoarioù gounezet</h3>
+    <ul class="dist" id="stat-dist"></ul>
+    <p class="muted">Ar stadegoù a chom er furcher-mañ. Ma tiverkit roadennoù al lec'hienn e vezont adderaouekaet.</p>
+  </dialog>
+
+  <dialog id="dlg-settings" aria-labelledby="settings-title">
+    <button type="button" class="close" data-close aria-label="Serriñ">&times;</button>
+    <h2 id="settings-title">Arventennoù</h2>
+    <fieldset>
+      <legend>Danvez</legend>
+      <label class="opt"><input type="radio" name="theme" value="auto"> Evel ma trepied</label>
+      <label class="opt"><input type="radio" name="theme" value="light"> Sklaer</label>
+      <label class="opt"><input type="radio" name="theme" value="dark"> Teñval</label>
+    </fieldset>
+    <label class="opt"><input type="checkbox" id="opt-cb"> Livioù evit ar re dall-liv (glas ha orañjez)</label>
+    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Deskadur aes: 16 taol-arnod er c'hoarioù deskadur</label>
+    <p class="muted" data-only="unlimited" data-variants="classic">Ar deskadur aes a dalv adalek ho c'hoari nevez a-benn. An enigenn pemdeziek he deus atav 13 taol-arnod.</p>
+  </dialog>
+</section>
+<script type="application/json" id="i18n">{"lang":"br","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvwyz","keyboard":[["w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","c","v","b","n","m"]],"strings":{"skip":"Mont d'an endalc'hadur","brandLabel":"Octordle, degemer","navDaily":"Pemdeziek","navUnlimited":"Deskadur","navLanguages":"Yezhoù","stats":"Stadegoù","newGame":"C'hoari nevez","settings":"Arventennoù","close":"Serriñ","noscript":"Octordle en deus ezhomm eus JavaScript. Enaouit anezhañ evit al lec'hienn-mañ hag adkargit ar bajenn.","enter":"Enankañ","delete":"Diverkañ","boardLabel":"Taolenn {n} war {total}","tileHit":"{letter}, mat","tileNear":"{letter}, plas fall","tileMiss":"{letter}, n'emañ ket er ger","puzzleLabel":"Enigenn niv. {n}. Taolennoù: {total}, taol-arnod: {guesses}.","guessesLeftOne":"Taol-arnod chomet: {n}.","guessesLeftMany":"Taol-arnod chomet: {n}.","wordListFailed":"Ne oa ket bet karget roll ar gerioù. Adkargit ar bajenn ha klaskit en-dro.","notEnough":"Re nebeut a lizherennoù","notInList":"N'emañ ket e roll ar gerioù","announceGuess":"Taol-arnod {n} war {limit}. Taolennoù diskoulmet: {solved} war {total}.","newGameStarted":"Un ho c'hoari nevez a zo kroget.","sure":"Sur oc'h? Stokit en-dro","resultTitle":"Disoc'h","resultWon":"Diskoulmet hoc'h eus an 8 taolenn","resultLost":"Echu an taol-arnod","resultWonText":"Ezhomm ho poa eus {n} taol-arnod war {max}. Priziadenn {points} ({better} zo gwelloc'h).","resultLostText":"Diskoulmet hoc'h eus {solved} taolenn war {total}. Priziadenn {points} ({better} zo gwelloc'h).","missingUnder":"Ar gerioù a vank a zo gwelet bremañ dindan o zaolennoù.","betterLower":"nebeutoc'h","nextPuzzle":"Enigenn pemdeziek a-benn {h} eur {m} min.","shareButton":"Rannañ an disoc'h","playAgain":"C'hoari en-dro","copied":"Disoc'h eilet","copyFailed":"C'hwitet en deus an eilañ. Diuzit an destenn a-us hag eilit anezhi gant an dorn.","shareUnlimited":"{name} deskadur","shareUnlimitedEasy":"{name} deskadur (aes)","scoreLower":"Priziadenn {points} (nebeutoc'h zo gwelloc'h)","unsolved":"{solved} war {total} diskoulmet","meanings":"Ar pezh a dalv an eizh ger","statsTitle":"Stadegoù pemdeziek","statPlayed":"C'hoariet","statWon":"Gounezet","statStreak":"Steudad","statBest":"Steudad gwellañ","statsDist":"Taol-arnod ret er C'hoarioù gounezet","statsNote":"Ar stadegoù a chom er furcher-mañ. Ma tiverkit roadennoù al lec'hienn e vezont adderaouekaet.","settingsTitle":"Arventennoù","theme":"Danvez","themeAuto":"Evel ma trepied","themeLight":"Sklaer","themeDark":"Teñval","colorblind":"Livioù evit ar re dall-liv (glas ha orañjez)","easy":"Deskadur aes: 16 taol-arnod er c'hoarioù deskadur","easyNote":"Ar deskadur aes a dalv adalek ho c'hoari nevez a-benn. An enigenn pemdeziek he deus atav 13 taol-arnod.","navLabel":"Pennañ","crumbHome":"Degemer","crumbLabel":"Hent ar merdeiñ","footerNote":"Octordle Game zo ur c'hoari dizalc'h graet gant ar re a gar. N'eo ket stag ouzh lec'hiennoù Octordle all, ouzh Wordle nag ouzh The New York Times.","linkPrivacy":"Politikerezh prevezded","linkContact":"Darempred","unlimitedSub":"Eizh ger nevez e pep c'hoari. Netra amañ ne gont evit ho steudad pemdeziek.","alsoIn":"Hegerz ivez e"}}</script>
+
+<div class="wrap prose">
+<h2>Penaos c'hoari Octordle e brezhoneg</h2>
+<p>E Octordle ez eus eizh taolenn war un dro, hag pep ger skrivet a vez arnodet war an holl. Ar pal eo divinout an eizh ger kuzhet a-raok implijout ho 13 taol-arnod. Gallout a rit skrivañ hep arouezennoù dedarzh: n ha ñ a vez kontet evel ar memes lizherenn.</p>
+<ol><li>Skrivit ur ger brezhonek gwir a bemp lizherenn ha pouezit war Enankañ.</li><li>Glas a dalv ul lizherenn mat er plas mat. Melen a dalv emañ al lizherenn er ger met en ul lec'h all. Gris a dalv n'emañ ket al lizherenn.</li><li>Pep taol-arnod a dalv evit an eizh taolenn, setu krogit gant gerioù a lizherennoù disheñvel.</li><li>Un daolenn diskoulmet a chom hep kemm ha kenderc'hel a rit gant ar re all. Gounit a rit pa zisoc'h an eizh anezho.</li></ol>
+<h2>Goulennoù boutin</h2>
+<div class="faq">
+<h3>Ret eo din skrivañ an arouezennoù dedarzh?</h3>
+<p>Nann. Gallout a rit skrivañ ar gerioù hep arouezennoù dedarzh peogwir e kont ar c'hoari al lizherennoù gant arouez evel o stumm eeun. Da fin ar c'hoari e welit ar gerioù gant o reizhskrivadur just.</p>
+<h3>Peur emañ kemmet an enigenn pemdeziek?</h3>
+<p>Kemmet e vez an enigenn da greiz-noz herrezh-amzer (UTC), hag an holl c'hoarierien er bed a resev an eizh ger memes da zeiz memes.</p>
+<h3>Penaos deskiñ hep gortoz a-benn warc'hoazh?</h3>
+<p>Stokit war bouton Deskadur e-tal an Arventennoù. Pep c'hoari a implij eizh ger nevez dre zargouezh ha ne gemm ket ho steudad na ho stadegoù.</p>
+</div>
+<h2>Muioc'h a yezhoù</h2>
+<p>Hegerz ivez e: <a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a>, <a href="/he/" hreflang="he" lang="he">עברית</a>, <a href="/fa/" hreflang="fa" lang="fa">فارسی</a>.</p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <details class="lang-switch"><summary>Yezhoù</summary><ul><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="/ca/" hreflang="ca" lang="ca">Català</a></li><li><a href="/gl/" hreflang="gl" lang="gl">Galego</a></li><li><a href="/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ro/" hreflang="ro" lang="ro">Română</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/af/" hreflang="af" lang="af">Afrikaans</a></li><li><a href="/sv/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/da/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/is/" hreflang="is" lang="is">Íslenska</a></li><li><a href="/ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/bg/" hreflang="bg" lang="bg">Български</a></li><li><a href="/mk/" hreflang="mk" lang="mk">Македонски</a></li><li><a href="/sr/" hreflang="sr-Latn" lang="sr-Latn">Srpski</a></li><li><a href="/hr/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/bs/" hreflang="bs" lang="bs">Bosanski</a></li><li><a href="/sl/" hreflang="sl" lang="sl">Slovenščina</a></li><li><a href="/cs/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/lt/" hreflang="lt" lang="lt">Lietuvių</a></li><li><a href="/lv/" hreflang="lv" lang="lv">Latviešu</a></li><li><a href="/et/" hreflang="et" lang="et">Eesti</a></li><li><a href="/el/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/sq/" hreflang="sq" lang="sq">Shqip</a></li><li><a href="/eu/" hreflang="eu" lang="eu">Euskara</a></li><li><a href="/br/" hreflang="br" lang="br">Brezhoneg</a></li><li><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/he/" hreflang="he" lang="he">עברית</a></li><li><a href="/fa/" hreflang="fa" lang="fa">فارسی</a></li><li><a href="/ar/" hreflang="ar" lang="ar">العربية</a></li></ul></details>
+    <ul class="legal"><li><a href="/privacy-policy/">Politikerezh prevezded</a></li><li><a href="/contact/">Darempred</a></li></ul>
+    <p>Octordle Game zo ur c'hoari dizalc'h graet gant ar re a gar. N'eo ket stag ouzh lec'hiennoù Octordle all, ouzh Wordle nag ouzh The New York Times.</p>
+  </div>
+</footer>
+
+<script type="module" src="/assets/app.9c71abafac.js"></script>
+
+</body>
+</html>
