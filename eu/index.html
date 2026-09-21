@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Octordle euskaraz: jokatu doan egunero</title>
+<meta name="description" content="Jokatu Octordle euskaraz: asmatu bost letrako zortzi hitz aldi berean 13 saiakeratan. Eguneko erronka, praktika modua eta izen-ematerik gabe.">
+<meta name="robots" content="noindex,follow">
+
+
+<meta name="theme-color" content="#f1f3f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11172a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:site_name" content="Octordle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Octordle euskaraz: jokatu doan egunero">
+<meta property="og:description" content="Jokatu Octordle euskaraz: asmatu bost letrako zortzi hitz aldi berean 13 saiakeratan. Eguneko erronka, praktika modua eta izen-ematerik gabe.">
+<meta property="og:url" content="https://octordlegame.org/eu/">
+<meta property="og:image" content="https://octordlegame.org/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Octordle: eight word boards, 13 guesses">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/main.48e9036ba2.css">
+<link rel="preload" href="/assets/words-eu.e433064906.json" as="fetch" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://octordlegame.org/eu/#game","name":"Octordle (Euskara)","url":"https://octordlegame.org/eu/","applicationCategory":"GameApplication","operatingSystem":"Any modern web browser","isAccessibleForFree":true,"inLanguage":"eu","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hasiera","item":"https://octordlegame.org/"},{"@type":"ListItem","position":2,"name":"Euskara","item":"https://octordlegame.org/eu/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Azenturik idatzi behar dut?","acceptedAnswer":{"@type":"Answer","text":"Ez. Hitzak azenturik gabe idatz ditzakezu, jokoak marka duten letrak bertsio soilaren berdintzat hartzen baititu. Amaitzean hitzak ortografia zuzenarekin ikusiko dituzu."}},{"@type":"Question","name":"Noiz aldatzen da eguneko erronka?","acceptedAnswer":{"@type":"Answer","text":"Erronka gauerdian aldatzen da ordu unibertsalaren arabera (UTC), eta munduko jokalari guztiek egun berean zortzi hitz berdinak jasotzen dituzte."}},{"@type":"Question","name":"Nola praktikatu bihar arte itxaron gabe?","acceptedAnswer":{"@type":"Answer","text":"Ukitu Praktika botoia Ezarpenak botoiaren ondoan. Joko bakoitzak zortzi hitz ausazko berri erabiltzen ditu eta ez du zure segidan edo estatistiketan eraginik."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Joan edukira</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/eu/" aria-label="Octordle, hasiera">
+      <span class="mark" data-progress aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">Octordle</span>
+    </a>
+    <nav class="site-nav" aria-label="Nagusia">
+      <ul><li><a href="/languages/">Hizkuntzak</a></li><li><a href="/" hreflang="en" lang="en">English</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<nav class="wrap crumbs" aria-label="Nabigazio-bidea"><a href="/">Hasiera</a> / <span aria-current="page">Euskara</span></nav>
+<section class="game" data-game data-mode="daily" data-variant="classic" data-words="/assets/words-eu.e433064906.json" data-definitions="" data-wiktionary="eu" data-switch="1" data-epoch="2026-09-20" aria-labelledby="game-title">
+  <div class="wrap game-bar">
+    <div>
+      <h1 id="game-title">Octordle euskaraz</h1>
+      <p class="sub" id="puzzle-label">Bost letrako zortzi hitz, 13 saiakera eta erronka berria egunero.</p>
+      <p class="sub status" id="guess-status"></p>
+    </div>
+    <div class="tools">
+      <button type="button" class="tool" data-open="stats" data-only="daily">Estatistikak</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited">Joko berria</button>
+      <a class="tool" id="mode-switch" hidden></a>
+      <button type="button" class="tool" data-open="settings">Ezarpenak</button>
+    </div>
+  </div>
+
+  <div class="wrap archive-bar" data-only="archive">
+    <label for="archive-pick"></label>
+    <select id="archive-pick"></select>
+  </div>
+
+  <div class="wrap">
+    <noscript><p class="noscript">Octordle-k JavaScript behar du. Aktibatu gune honetarako eta kargatu berriro orria.</p></noscript>
+    <div class="boards" id="boards"></div>
+  </div>
+
+  <div class="kb-wrap"><div class="wrap"><div class="kb" id="keyboard"></div></div></div>
+
+  <p class="sr-only" id="sr-status" role="status" aria-live="polite"></p>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="dlg-result" aria-labelledby="result-title">
+    <button type="button" class="close" data-close aria-label="Itxi">&times;</button>
+    <h2 id="result-title">Emaitza</h2>
+    <p id="result-text"></p>
+    <pre class="share-preview" id="share-preview"></pre>
+    <details class="meanings" id="meanings" hidden>
+      <summary>Zer esan nahi duten zortzi hitzek</summary>
+      <ul id="word-meanings"></ul>
+    </details>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="btn-share" autofocus>Partekatu emaitza</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Jokatu berriro</button>
+    </div>
+    <p class="muted" id="next-puzzle" data-only="daily"></p>
+  </dialog>
+
+  <dialog id="dlg-stats" aria-labelledby="stats-title">
+    <button type="button" class="close" data-close aria-label="Itxi">&times;</button>
+    <h2 id="stats-title">Eguneko estatistikak</h2>
+    <div class="stat-row" id="stat-row"></div>
+    <h3 class="sr-only">Irabazitako jokoetan behar izandako saiakerak</h3>
+    <ul class="dist" id="stat-dist"></ul>
+    <p class="muted">Estatistikak nabigatzaile honetan gordetzen dira. Guneko datuak ezabatzen badituzu, berrezarri egiten dira.</p>
+  </dialog>
+
+  <dialog id="dlg-settings" aria-labelledby="settings-title">
+    <button type="button" class="close" data-close aria-label="Itxi">&times;</button>
+    <h2 id="settings-title">Ezarpenak</h2>
+    <fieldset>
+      <legend>Gaia</legend>
+      <label class="opt"><input type="radio" name="theme" value="auto"> Nire gailuaren berdina</label>
+      <label class="opt"><input type="radio" name="theme" value="light"> Argia</label>
+      <label class="opt"><input type="radio" name="theme" value="dark"> Iluna</label>
+    </fieldset>
+    <label class="opt"><input type="checkbox" id="opt-cb"> Kolore-itsutasunerako koloreak (urdina eta laranja)</label>
+    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Praktika erraza: 16 saiakera praktika-jokoetan</label>
+    <p class="muted" data-only="unlimited" data-variants="classic">Praktika erraza zure hurrengo joko berritik aurrera aplikatzen da. Eguneko erronkak beti 13 saiakera ditu.</p>
+  </dialog>
+</section>
+<script type="application/json" id="i18n">{"lang":"eu","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvwxyz","keyboard":[["w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","x","c","v","b","n","m"]],"strings":{"skip":"Joan edukira","brandLabel":"Octordle, hasiera","navDaily":"Egunekoa","navUnlimited":"Praktika","navLanguages":"Hizkuntzak","stats":"Estatistikak","newGame":"Joko berria","settings":"Ezarpenak","close":"Itxi","noscript":"Octordle-k JavaScript behar du. Aktibatu gune honetarako eta kargatu berriro orria.","enter":"Sartu","delete":"Ezabatu","boardLabel":"{n}. taula, {total} taulatik","tileHit":"{letter}, zuzena","tileNear":"{letter}, toki okerra","tileMiss":"{letter}, ez dago hitzean","puzzleLabel":"{n}. erronka. Taulak: {total}, saiakerak: {guesses}.","guessesLeftOne":"Geratzen diren saiakerak: {n}.","guessesLeftMany":"Geratzen diren saiakerak: {n}.","wordListFailed":"Hitz-zerrenda ez da kargatu. Kargatu berriro orria eta saiatu berriz.","notEnough":"Letra gutxiegi","notInList":"Ez dago hitz-zerrendan","announceGuess":"{n}. saiakera, {limit} saiakeratik. Ebatzitako taulak: {solved}/{total}.","newGameStarted":"Joko berria hasi da.","sure":"Ziur? Ukitu berriro","resultTitle":"Emaitza","resultWon":"8 taulak ebatzi dituzu","resultLost":"Saiakerarik ez","resultWonText":"{n} saiakera behar izan dituzu {max} saiakeratik. Puntuak {points} ({better} hobe).","resultLostText":"Ebatzitako taulak: {solved}/{total}. Puntuak {points} ({better} hobe).","missingUnder":"Falta ziren hitzak orain beren taulen azpian ageri dira.","betterLower":"gutxiago","nextPuzzle":"Hurrengo eguneko erronka {h} ordu eta {m} minutu barru.","shareButton":"Partekatu emaitza","playAgain":"Jokatu berriro","copied":"Emaitza kopiatu da","copyFailed":"Kopiatzeak huts egin du. Hautatu goiko testua eta kopiatu eskuz.","shareUnlimited":"{name} praktika","shareUnlimitedEasy":"{name} praktika (erraza)","scoreLower":"Puntuak {points} (gutxiago hobe)","unsolved":"{solved}/{total} ebatzita","meanings":"Zer esan nahi duten zortzi hitzek","statsTitle":"Eguneko estatistikak","statPlayed":"Jokatuak","statWon":"Irabaziak","statStreak":"Segida","statBest":"Segida onena","statsDist":"Irabazitako jokoetan behar izandako saiakerak","statsNote":"Estatistikak nabigatzaile honetan gordetzen dira. Guneko datuak ezabatzen badituzu, berrezarri egiten dira.","settingsTitle":"Ezarpenak","theme":"Gaia","themeAuto":"Nire gailuaren berdina","themeLight":"Argia","themeDark":"Iluna","colorblind":"Kolore-itsutasunerako koloreak (urdina eta laranja)","easy":"Praktika erraza: 16 saiakera praktika-jokoetan","easyNote":"Praktika erraza zure hurrengo joko berritik aurrera aplikatzen da. Eguneko erronkak beti 13 saiakera ditu.","navLabel":"Nagusia","crumbHome":"Hasiera","crumbLabel":"Nabigazio-bidea","footerNote":"Octordle Game zaleek egindako joko independentea da. Ez du loturarik beste Octordle guneekin, Wordle-rekin edo The New York Times-ekin.","linkPrivacy":"Pribatutasun-politika","linkContact":"Kontaktua","unlimitedSub":"Zortzi hitz berri joko bakoitzean. Hemengo ezerk ez du zure eguneko segidan balio.","alsoIn":"Hizkuntza hauetan ere eskuragarri"}}</script>
+
+<div class="wrap prose">
+<h2>Nola jokatzen da Octordle euskaraz</h2>
+<p>Octordle-n zortzi taula daude aldi berean, eta idazten duzun hitz bakoitza guztietan probatzen da. Helburua ezkutuko zortzi hitzak asmatzea da, 13 saiakerak amaitu baino lehen. Azenturik gabe idatz dezakezu: ñ eta n letra bera dira jokoarentzat, eta ü eta u ere bai.</p>
+<ol><li>Idatzi bost letrako euskal hitz bat eta sakatu Sartu.</li><li>Berdeak letra zuzena toki zuzenean esan nahi du. Horiak letra hitzean dagoela, baina beste toki batean. Grisak letra ez dagoela.</li><li>Saiakera bakoitzak zortzi taulei eragiten die, beraz hasi letra desberdinak dituzten hitzekin.</li><li>Ebatzitako taula gelditu egiten da eta gainerakoekin jarraitzen duzu. Irabazi egiten duzu zortziak ebazten dituzunean.</li></ol>
+<h2>Ohiko galderak</h2>
+<div class="faq">
+<h3>Azenturik idatzi behar dut?</h3>
+<p>Ez. Hitzak azenturik gabe idatz ditzakezu, jokoak marka duten letrak bertsio soilaren berdintzat hartzen baititu. Amaitzean hitzak ortografia zuzenarekin ikusiko dituzu.</p>
+<h3>Noiz aldatzen da eguneko erronka?</h3>
+<p>Erronka gauerdian aldatzen da ordu unibertsalaren arabera (UTC), eta munduko jokalari guztiek egun berean zortzi hitz berdinak jasotzen dituzte.</p>
+<h3>Nola praktikatu bihar arte itxaron gabe?</h3>
+<p>Ukitu Praktika botoia Ezarpenak botoiaren ondoan. Joko bakoitzak zortzi hitz ausazko berri erabiltzen ditu eta ez du zure segidan edo estatistiketan eraginik.</p>
+</div>
+<h2>Hizkuntza gehiago</h2>
+<p>Hizkuntza hauetan ere eskuragarri: <a href="/br/" hreflang="br" lang="br">Brezhoneg</a>, <a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a>, <a href="/he/" hreflang="he" lang="he">עברית</a>.</p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <details class="lang-switch"><summary>Hizkuntzak</summary><ul><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="/ca/" hreflang="ca" lang="ca">Català</a></li><li><a href="/gl/" hreflang="gl" lang="gl">Galego</a></li><li><a href="/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ro/" hreflang="ro" lang="ro">Română</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/af/" hreflang="af" lang="af">Afrikaans</a></li><li><a href="/sv/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/da/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/is/" hreflang="is" lang="is">Íslenska</a></li><li><a href="/ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/bg/" hreflang="bg" lang="bg">Български</a></li><li><a href="/mk/" hreflang="mk" lang="mk">Македонски</a></li><li><a href="/sr/" hreflang="sr-Latn" lang="sr-Latn">Srpski</a></li><li><a href="/hr/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/bs/" hreflang="bs" lang="bs">Bosanski</a></li><li><a href="/sl/" hreflang="sl" lang="sl">Slovenščina</a></li><li><a href="/cs/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/lt/" hreflang="lt" lang="lt">Lietuvių</a></li><li><a href="/lv/" hreflang="lv" lang="lv">Latviešu</a></li><li><a href="/et/" hreflang="et" lang="et">Eesti</a></li><li><a href="/el/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/sq/" hreflang="sq" lang="sq">Shqip</a></li><li><a href="/eu/" hreflang="eu" lang="eu">Euskara</a></li><li><a href="/br/" hreflang="br" lang="br">Brezhoneg</a></li><li><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/he/" hreflang="he" lang="he">עברית</a></li><li><a href="/fa/" hreflang="fa" lang="fa">فارسی</a></li><li><a href="/ar/" hreflang="ar" lang="ar">العربية</a></li></ul></details>
+    <ul class="legal"><li><a href="/privacy-policy/">Pribatutasun-politika</a></li><li><a href="/contact/">Kontaktua</a></li></ul>
+    <p>Octordle Game zaleek egindako joko independentea da. Ez du loturarik beste Octordle guneekin, Wordle-rekin edo The New York Times-ekin.</p>
+  </div>
+</footer>
+
+<script type="module" src="/assets/app.9c71abafac.js"></script>
+
+</body>
+</html>

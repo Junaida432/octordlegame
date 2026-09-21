@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Octordle Sequence: Play the Daily Sequence Puzzle</title>
+<meta name="description" content="Play Octordle Sequence free: solve eight words one at a time with 15 guesses. A new daily sequence puzzle, no login, works on mobile.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://octordlegame.org/sequence/">
+
+<meta name="theme-color" content="#f1f3f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11172a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:site_name" content="Octordle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Octordle Sequence: Play the Daily Sequence Puzzle">
+<meta property="og:description" content="Play Octordle Sequence free: solve eight words one at a time with 15 guesses. A new daily sequence puzzle, no login, works on mobile.">
+<meta property="og:url" content="https://octordlegame.org/sequence/">
+<meta property="og:image" content="https://octordlegame.org/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Octordle: eight word boards, 13 guesses">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/main.48e9036ba2.css">
+<link rel="preload" href="/assets/words.cab0b546b9.json" as="fetch" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://octordlegame.org/sequence/#game","name":"Octordle","url":"https://octordlegame.org/sequence/","applicationCategory":"GameApplication","operatingSystem":"Any modern web browser","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://octordlegame.org/"},{"@type":"ListItem","position":2,"name":"Sequence","item":"https://octordlegame.org/sequence/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many guesses do you get in Octordle Sequence?","acceptedAnswer":{"@type":"Answer","text":"You get 15 guesses for all eight words, two more than in the classic daily puzzle. The guesses are shared across the whole sequence."}},{"@type":"Question","name":"Do my guesses count on the boards I cannot see?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every guess is scored on all eight boards in the background. When a board opens, it already shows every guess you made before."}},{"@type":"Question","name":"Is the daily sequence the same as the daily puzzle?","acceptedAnswer":{"@type":"Answer","text":"No. Octordle Sequence has its own eight words each day, so playing one never gives away the other."}},{"@type":"Question","name":"Does Sequence count toward my daily streak?","acceptedAnswer":{"@type":"Answer","text":"Sequence keeps its own stats and streak, separate from the classic daily puzzle."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Octordle home">
+      <span class="mark" data-progress aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">Octordle</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul><li><a href="/">Daily</a></li><li><a href="/unlimited/">Unlimited</a></li><li><a href="/sequence/" aria-current="page">Sequence</a></li><li><a href="/rescue/">Rescue</a></li><li><a href="/how-to-play/">How to play</a></li><li><a href="/strategy/">Strategy</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Sequence</span></nav>
+<section class="game" data-game data-mode="daily" data-variant="sequence" data-words="/assets/words.cab0b546b9.json" data-definitions="/assets/definitions.ad24696222.json" data-wiktionary="" data-switch="" data-epoch="2026-09-20" aria-labelledby="game-title">
+  <div class="wrap game-bar">
+    <div>
+      <h1 id="game-title">Octordle Sequence</h1>
+      <p class="sub" id="puzzle-label">One board at a time. 15 guesses. A new sequence every day.</p>
+      <p class="sub status" id="guess-status"></p>
+    </div>
+    <div class="tools">
+      <button type="button" class="tool" data-open="stats" data-only="daily">Stats</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited">New game</button>
+      <a class="tool" id="mode-switch" hidden></a>
+      <button type="button" class="tool" data-open="settings">Settings</button>
+    </div>
+  </div>
+
+  <div class="wrap archive-bar" data-only="archive">
+    <label for="archive-pick">Pick a past puzzle</label>
+    <select id="archive-pick"></select>
+  </div>
+
+  <div class="wrap">
+    <noscript><p class="noscript">Octordle needs JavaScript to run. Turn it on for this site and reload the page.</p></noscript>
+    <div class="boards" id="boards"></div>
+  </div>
+
+  <div class="kb-wrap"><div class="wrap"><div class="kb" id="keyboard"></div></div></div>
+
+  <p class="sr-only" id="sr-status" role="status" aria-live="polite"></p>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="dlg-result" aria-labelledby="result-title">
+    <button type="button" class="close" data-close aria-label="Close">&times;</button>
+    <h2 id="result-title">Result</h2>
+    <p id="result-text"></p>
+    <pre class="share-preview" id="share-preview"></pre>
+    <details class="meanings" id="meanings" hidden>
+      <summary>What the eight words mean</summary>
+      <ul id="word-meanings"></ul>
+    </details>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="btn-share" autofocus>Share result</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Play again</button>
+    </div>
+    <p class="muted" id="next-puzzle" data-only="daily"></p>
+  </dialog>
+
+  <dialog id="dlg-stats" aria-labelledby="stats-title">
+    <button type="button" class="close" data-close aria-label="Close">&times;</button>
+    <h2 id="stats-title">Daily stats</h2>
+    <div class="stat-row" id="stat-row"></div>
+    <h3 class="sr-only">Guesses needed in won games</h3>
+    <ul class="dist" id="stat-dist"></ul>
+    <p class="muted">Stats live in this browser. Clearing site data resets them.</p>
+  </dialog>
+
+  <dialog id="dlg-settings" aria-labelledby="settings-title">
+    <button type="button" class="close" data-close aria-label="Close">&times;</button>
+    <h2 id="settings-title">Settings</h2>
+    <fieldset>
+      <legend>Theme</legend>
+      <label class="opt"><input type="radio" name="theme" value="auto"> Match my device</label>
+      <label class="opt"><input type="radio" name="theme" value="light"> Light</label>
+      <label class="opt"><input type="radio" name="theme" value="dark"> Dark</label>
+    </fieldset>
+    <label class="opt"><input type="checkbox" id="opt-cb"> Colorblind colors (blue and orange)</label>
+    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Easy practice: 16 guesses in unlimited games</label>
+    <p class="muted" data-only="unlimited" data-variants="classic">Easy practice applies from your next New game. The daily puzzle always uses 13 guesses.</p>
+  </dialog>
+</section>
+<script type="application/json" id="i18n">{"lang":"en","dir":"ltr","fold":"none","foldMap":"","alphabet":"abcdefghijklmnopqrstuvwxyz","keyboard":[["q","w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","x","c","v","b","n","m"]],"strings":{"skip":"Skip to content","brandLabel":"Octordle home","navDaily":"Daily","navUnlimited":"Unlimited","navLanguages":"Languages","stats":"Stats","newGame":"New game","settings":"Settings","close":"Close","noscript":"Octordle needs JavaScript to run. Turn it on for this site and reload the page.","enter":"Enter","delete":"Delete","boardLabel":"Board {n} of {total}","tileHit":"{letter}, correct","tileNear":"{letter}, wrong spot","tileMiss":"{letter}, not in word","puzzleLabel":"Puzzle #{n}. {total} boards, {guesses} guesses.","guessesLeftOne":"{n} guess left.","guessesLeftMany":"{n} guesses left.","wordListFailed":"The word list did not load. Reload the page to try again.","notEnough":"Not enough letters","notInList":"Not in the word list","announceGuess":"Guess {n} of {limit}. {solved} of {total} boards solved.","newGameStarted":"New game started.","sure":"Sure? Tap again","resultTitle":"Result","resultWon":"You solved all 8 boards","resultLost":"Out of guesses","resultWonText":"You needed {n} of {max} guesses. Score {points} ({better} is better).","resultLostText":"You solved {solved} of {total} boards. Score {points} ({better} is better).","missingUnder":"The missing words now show under their boards.","betterLower":"lower","nextPuzzle":"Next daily puzzle in {h}h {m}m.","shareButton":"Share result","playAgain":"Play again","copied":"Result copied","copyFailed":"Copy failed. Select the text above and copy it by hand.","shareUnlimited":"{name} unlimited","shareUnlimitedEasy":"{name} unlimited (easy)","scoreLower":"Score {points} (lower is better)","unsolved":"{solved} of {total} solved","meanings":"What the eight words mean","statsTitle":"Daily stats","statPlayed":"Played","statWon":"Won","statStreak":"Streak","statBest":"Best streak","statsDist":"Guesses needed in won games","statsNote":"Stats live in this browser. Clearing site data resets them.","settingsTitle":"Settings","theme":"Theme","themeAuto":"Match my device","themeLight":"Light","themeDark":"Dark","colorblind":"Colorblind colors (blue and orange)","easy":"Easy practice: 16 guesses in unlimited games","easyNote":"Easy practice applies from your next New game. The daily puzzle always uses 13 guesses.","navLabel":"Main","crumbHome":"Home","crumbLabel":"Breadcrumb","footerNote":"Octordle Game is an independent, fan-made puzzle. It is not affiliated with other Octordle sites, Wordle, or The New York Times.","linkPrivacy":"Privacy policy","linkContact":"Contact","unlimitedSub":"A fresh set of eight words every game. Nothing here counts toward your daily streak.","alsoIn":"Also available in"},"englishOnly":{"pickPast":"Pick a past puzzle","puzzleLabelArchive":"Puzzle #{n} from {date}. Not counted in your stats.","noPast":"No past puzzles yet","noPastStatus":"The first past puzzle appears after the first daily puzzle ends.","wordOf":"Word {n} of {total}.","rescueStarters":"The first four rows are starter words.","seqAlso":"You also solved a word further down the list","seqAlsoMany":"You also solved {n} words further down the list","resultWonRescue":"Rescued! All 8 boards solved","missingList":"The missing words were: {words}.","betterHigher":"higher","scoreHigher":"Score {points} of {max} (higher is better)","shareArchive":"{name} #{n} (archive)","nameSequence":"Octordle Sequence","nameRescue":"Octordle Rescue"}}</script>
+
+
+<div class="wrap prose">
+  <h2>How Octordle Sequence works</h2>
+  <p>Sequence uses the same eight boards as the classic game, but you only see one of them at a time. Solve the board on screen, and the next one opens.</p>
+  <p>You get 15 guesses for the whole sequence. That is two more than the <a href="/">daily Octordle</a>, and the extra guesses pay for the added difficulty of working blind.</p>
+
+  <h2>Hidden boards still learn from every guess</h2>
+  <p>Every word you type is scored on all eight boards, including the ones you cannot see yet. When a board opens, it already shows all your earlier guesses, colors and all.</p>
+  <p>That changes how you play. Early guesses feed the later boards, so the last words in a sequence often fall in a guess or two.</p>
+
+  <h2>What the keyboard shows</h2>
+  <p>In Sequence, each key carries one color: what that letter did on the board in front of you. The eight small markers from the classic game would give away the hidden boards, so they collapse into one bar.</p>
+
+  <h2>Three tips for the sequence</h2>
+  <ul>
+    <li><strong>Open wide.</strong> Play three words with no shared letters, as in our list of the <a href="/best-starting-words/">best Octordle starting words</a>. Every letter you test also tests the boards you cannot see.</li>
+    <li><strong>Do not rush the first board.</strong> It is the hardest one, because it starts with the least information.</li>
+    <li><strong>Count your guesses.</strong> With eight words and 15 guesses, you have seven spare guesses. Spend them early while they still pay off.</li>
+  </ul>
+  <p>Want to practice first? Try <a href="/sequence-unlimited/">unlimited Octordle Sequence</a>. For the basics, read <a href="/how-to-play/">how to play Octordle</a>.</p>
+
+  <h2>Scoring</h2>
+  <p>Each board scores the guess number that solved it, and an unsolved board costs 16 points. Add the eight numbers together, and a lower total is better.</p>
+
+  <h2>Frequently asked questions</h2>
+  <div class="faq"><h3>How many guesses do you get in Octordle Sequence?</h3>
+<p>You get 15 guesses for all eight words, two more than in the classic daily puzzle. The guesses are shared across the whole sequence.</p>
+<h3>Do my guesses count on the boards I cannot see?</h3>
+<p>Yes. Every guess is scored on all eight boards in the background. When a board opens, it already shows every guess you made before.</p>
+<h3>Is the daily sequence the same as the daily puzzle?</h3>
+<p>No. Octordle Sequence has its own eight words each day, so playing one never gives away the other.</p>
+<h3>Does Sequence count toward my daily streak?</h3>
+<p>Sequence keeps its own stats and streak, separate from the classic daily puzzle.</p></div>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <ul><li><a href="/">Daily</a></li><li><a href="/unlimited/">Unlimited</a></li><li><a href="/sequence/">Sequence</a></li><li><a href="/rescue/">Rescue</a></li><li><a href="/how-to-play/">How to play</a></li><li><a href="/strategy/">Strategy</a></li><li><a href="/daily-hints/">Daily hints</a></li><li><a href="/word-finder/">Word finder</a></li><li><a href="/archive/">Archive</a></li><li><a href="/sequence-unlimited/">Sequence unlimited</a></li><li><a href="/rescue-unlimited/">Rescue unlimited</a></li><li><a href="/what-is-octordle/">What is Octordle</a></li><li><a href="/best-starting-words/">Best starting words</a></li><li><a href="/languages/">Languages</a></li></ul>
+    <ul class="legal"><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul>
+    <p>Octordle Game is an independent, fan-made puzzle. It is not affiliated with other Octordle sites, Wordle, or The New York Times.</p>
+  </div>
+</footer>
+
+<script type="module" src="/assets/app.9c71abafac.js"></script>
+
+</body>
+</html>
