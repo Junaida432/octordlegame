@@ -16,6 +16,7 @@ export const MAX_GUESSES = 13;
  *   rescue   : four starter words are played for you, then you have 9 guesses (13 rows in total).
  *   chill    : the classic game with 20 guesses, for a relaxed round.
  *   extreme  : the classic game with only 11 guesses.
+ *   six      : the classic game with six-letter words (its own word list).
  */
 export const VARIANTS = {
   classic: { maxGuesses: 13, sequence: false, starters: 0 },
@@ -24,6 +25,7 @@ export const VARIANTS = {
   rescue: { maxGuesses: 13, sequence: false, starters: 4 },
   chill: { maxGuesses: 20, sequence: false, starters: 0 },
   extreme: { maxGuesses: 11, sequence: false, starters: 0 },
+  six: { maxGuesses: 13, sequence: false, starters: 0 },
 };
 export const variantOf = (game) => VARIANTS[game.variant] || VARIANTS.classic;
 export const guessLimit = (game) => variantOf(game).maxGuesses;
@@ -39,14 +41,15 @@ export const playerGuessCount = (game) => game.guesses.length - variantOf(game).
  * answer still has an unclaimed copy.
  */
 export function scoreGuess(guess, answer) {
-  const marks = Array(WORD_LENGTH).fill('miss');
+  const len = guess.length; // 5 for most modes, 6 for 6-letter Octordle
+  const marks = Array(len).fill('miss');
   const unclaimed = {};
 
-  for (let i = 0; i < WORD_LENGTH; i++) {
+  for (let i = 0; i < len; i++) {
     if (guess[i] === answer[i]) marks[i] = 'hit';
     else unclaimed[answer[i]] = (unclaimed[answer[i]] || 0) + 1;
   }
-  for (let i = 0; i < WORD_LENGTH; i++) {
+  for (let i = 0; i < len; i++) {
     if (marks[i] === 'hit') continue;
     const letter = guess[i];
     if (unclaimed[letter] > 0) {
@@ -106,7 +109,7 @@ export function keyPips(game, letter) {
     if (game.solvedAt[board] !== -1) return 'done';
     let best = 'none';
     for (const row of boardRows(game, board)) {
-      for (let i = 0; i < WORD_LENGTH; i++) {
+      for (let i = 0; i < row.word.length; i++) {
         if (row.word[i] !== letter) continue;
         const mark = row.marks[i];
         if (mark === 'hit') best = 'hit';

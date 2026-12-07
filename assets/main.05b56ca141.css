@@ -322,3 +322,6 @@ a.tool { display: inline-flex; align-items: center; text-decoration: none; color
 .hint-today details { margin: 0.35rem 0; }
 .hint-today summary { cursor: pointer; font-weight: 600; }
 .hint-today .answer-word { letter-spacing: 0.12em; font-weight: 800; }
+/* ---------- 6-letter Octordle ---------- */
+.boards[data-len="6"] .row { grid-template-columns: repeat(6, 1fr); }
+.boards[data-len="6"] .tile { font-size: 7.5cqw; }

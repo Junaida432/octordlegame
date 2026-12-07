@@ -7,7 +7,7 @@ import {
   WORD_LENGTH, BOARD_COUNT, VARIANTS,
   createGame, applyGuess, getStatus, boardRows, keyPips, solvedCount, variantOf, guessLimit, playerGuessCount,
   activeBoard, gameScore, pickAnswers, pickStarters, utcDateKey, puzzleNumber, emptyStats, recordResult, shareText, makeFolder,
-} from './engine.40f79f7fcf.js';
+} from './engine.119a513a95.js';
 
 /* ---------- storage (every call is guarded: private mode can throw) ---------- */
 const store = {
@@ -49,7 +49,8 @@ async function startGame(root) {
   };
   const fold = makeFolder(cfg.fold, cfg.foldMap);
   const alphabet = new Set(cfg.alphabet);
-  const VARIANT_NAMES = { classic: 'Octordle', sequence: S.nameSequence, rescue: S.nameRescue, chill: S.nameChill || 'Octordle Chill', extreme: S.nameExtreme || 'Octordle Extreme' };
+  const VARIANT_NAMES = { classic: 'Octordle', sequence: S.nameSequence, rescue: S.nameRescue, chill: S.nameChill || 'Octordle Chill', extreme: S.nameExtreme || 'Octordle Extreme', six: S.nameSix || '6-Letter Octordle' };
+  const LEN = Number(root.dataset.length) || WORD_LENGTH; // letters per word on this page
   // Language pages are one URL: the daily puzzle by default, practice mode with ?unlimited.
   const switchable = root.dataset.switch === '1';
   const mode = switchable && new URLSearchParams(location.search).has('unlimited') ? 'unlimited' : root.dataset.mode; // daily | unlimited | archive
@@ -94,6 +95,7 @@ async function startGame(root) {
   boardsEl.replaceChildren(); // drop the static placeholder boards from the HTML
   boardsEl.removeAttribute('aria-hidden');
   if (SEQ) boardsEl.dataset.seq = '';
+  boardsEl.dataset.len = String(LEN);
   const tiles = []; // tiles[board][row][col]
   const rowEls = [];
   const boardEls = [];
@@ -120,7 +122,7 @@ async function startGame(root) {
         const r = rowEls[b].length;
         const row = make('div', 'row');
         tiles[b].push([]);
-        for (let c = 0; c < WORD_LENGTH; c++) {
+        for (let c = 0; c < LEN; c++) {
           const tile = make('div', 'tile');
           tile.style.setProperty('--i', c);
           tile.addEventListener('animationend', () => tile.removeAttribute('data-flip'));
@@ -270,7 +272,7 @@ async function startGame(root) {
         const data = rows[r];
         const typing = !data && !solved && playing && r === rows.length;
         rowEls[b][r].classList.toggle('blank', !data && !typing);
-        for (let c = 0; c < WORD_LENGTH; c++) {
+        for (let c = 0; c < LEN; c++) {
           const tile = tiles[b][r][c];
           const letter = data ? data.word[c] : typing ? typed[c] || '' : '';
           const state = data ? data.marks[c] : '';
@@ -338,11 +340,11 @@ async function startGame(root) {
     if (busy || getStatus(game) !== 'playing') return;
     if (key === 'enter') return submit();
     if (key === 'back') { typed = typed.slice(0, -1); return paint(); }
-    if (alphabet.has(key) && typed.length < WORD_LENGTH) { typed += key; paint(); }
+    if (alphabet.has(key) && typed.length < LEN) { typed += key; paint(); }
   }
 
   function submit() {
-    if (typed.length < WORD_LENGTH) return shake(t('notEnough'));
+    if (typed.length < LEN) return shake(t('notEnough'));
     if (!valid.has(typed)) return shake(t('notInList'));
     const before = solvedCount(game);
     const word = typed;
@@ -359,7 +361,7 @@ async function startGame(root) {
       busy = false;
       if (SEQ) { syncSequence(); paint(); }
       if (status !== 'playing') finish(status);
-    }, reducedMotion ? 0 : 5 * 70 + 450);
+    }, reducedMotion ? 0 : LEN * 70 + 450);
   }
 
   document.addEventListener('keydown', (e) => {
