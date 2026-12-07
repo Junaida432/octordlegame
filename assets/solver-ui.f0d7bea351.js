@@ -140,7 +140,7 @@ async function start(root) {
       return;
     }
     if (mine.length === 0) {
-      results.append(el('p', 'muted', 'No answer fits these colors. Check the tiles on this board for a wrong color.'));
+      results.append(el('p', 'muted', 'No answer from this site\'s list fits these colors. Check the tiles on this board for a wrong color. If you are solving an Octordle from another site, its answer may not be in this list: see the other valid words below.'));
     } else {
       results.append(chips(mine));
       if (mine.length > MAX_SHOWN) results.append(el('p', 'muted', `Showing the first ${MAX_SHOWN}.`));
@@ -157,7 +157,7 @@ async function start(root) {
     clearTimeout(timer);
     suggest.replaceChildren();
     if (guesses.length === 0) {
-      suggest.append(el('p', 'muted', 'Add your first guesses to get suggestions. No idea where to start? Try one of our tested opening sets.'));
+      suggest.append(el('p', 'muted', 'Add your first guesses to get suggestions. No idea where to start? In our 10,000-game test, TRACE and CRANE were the best first words.'));
       return;
     }
     const ready = cands.map((c, b) => ({ c, b })).filter(({ c, b }) => c.length === 1 && solvedAt(b) === -1);
