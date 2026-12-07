@@ -6,8 +6,8 @@
 import {
   WORD_LENGTH, BOARD_COUNT, VARIANTS,
   createGame, applyGuess, getStatus, boardRows, keyPips, solvedCount, variantOf, guessLimit, playerGuessCount,
-  activeBoard, gameScore, pickAnswers, pickStarters, utcDateKey, puzzleNumber, emptyStats, recordResult, shareText, makeFolder,
-} from './engine.f060f8d270.js';
+  activeBoard, gameScore, pickAnswers, pickStarters, pickTheme, duelToken, compareDuel, utcDateKey, puzzleNumber, emptyStats, recordResult, shareText, makeFolder,
+} from './engine.75d04ae337.js';
 
 /* ---------- storage (every call is guarded: private mode can throw) ---------- */
 const store = {
@@ -49,7 +49,7 @@ async function startGame(root) {
   };
   const fold = makeFolder(cfg.fold, cfg.foldMap);
   const alphabet = new Set(cfg.alphabet);
-  const VARIANT_NAMES = { classic: 'Octordle', sequence: S.nameSequence, rescue: S.nameRescue, chill: S.nameChill || 'Octordle Chill', extreme: S.nameExtreme || 'Octordle Extreme', six: S.nameSix || '6-Letter Octordle', four: S.nameFour || '4-Letter Octordle', blitz: S.nameBlitz || 'Octordle Blitz', marathon: S.nameMarathon || 'Octordle Marathon' };
+  const VARIANT_NAMES = { classic: 'Octordle', sequence: S.nameSequence, rescue: S.nameRescue, chill: S.nameChill || 'Octordle Chill', extreme: S.nameExtreme || 'Octordle Extreme', six: S.nameSix || '6-Letter Octordle', four: S.nameFour || '4-Letter Octordle', blitz: S.nameBlitz || 'Octordle Blitz', marathon: S.nameMarathon || 'Octordle Marathon', duel: S.nameDuel || 'Octordle Duel', theme: S.nameTheme || 'Octordle Theme' };
   const LEN = Number(root.dataset.length) || WORD_LENGTH; // letters per word on this page
   // Language pages are one URL: the daily puzzle by default, practice mode with ?unlimited.
   const switchable = root.dataset.switch === '1';
@@ -65,6 +65,11 @@ async function startGame(root) {
   const STAGES = VARIANTS[PAGE_VARIANT].stages || 1; // Marathon: puzzles played in a row
   let stage = 0; // Marathon: the puzzle being played, from 0
   let stageResults = []; // Marathon: guesses used on each cleared stage
+  const DUEL = PAGE_VARIANT === 'duel'; // Duel: the puzzle comes from the link, #seed or #seed-score
+  const THEME = PAGE_VARIANT === 'theme'; // Theme of the Day: answers come from one theme
+  let duelSeed = null;
+  let challenge = null; // Duel: the friend's result from the link, such as "11" or "x6"
+  let theme = null;
   let startedAt = null; // Blitz: when the first guess went in
   let endedAt = null; // Blitz: when the game ended
   let timedOut = false;
@@ -185,6 +190,12 @@ async function startGame(root) {
     answers = data.a;
     display = data.d || {};
     valid = new Set([...data.a, ...data.e]);
+    if (THEME) {
+      const res2 = await fetch(root.dataset.themes);
+      if (!res2.ok) throw new Error(String(res2.status));
+      theme = pickTheme(await res2.json(), today, epoch);
+      theme.words.forEach((word) => valid.add(word));
+    }
   } catch {
     toast(t('wordListFailed'), 6000);
     return;
@@ -198,7 +209,7 @@ async function startGame(root) {
   let seqShow = 0; // Sequence: the board on screen
 
   function buildGame(seed, variant = PAGE_VARIANT) {
-    const picked = pickAnswers(answers, seed);
+    const picked = pickAnswers(THEME ? theme.words : answers, seed);
     const starters = variant === 'rescue' ? pickStarters(answers, picked, seed) : [];
     return createGame(picked, { variant, starters });
   }
@@ -218,7 +229,23 @@ async function startGame(root) {
     return next;
   }
 
+  const readHash = () => {
+    const m = /^#([a-z0-9]{6,16})(?:-(x?\d{1,2}))?$/.exec(location.hash);
+    return m ? { seed: m[1], token: m[2] || null } : null;
+  };
+  const duelLink = (token) => `${location.origin}${location.pathname}#${duelSeed}${token ? `-${token}` : ''}`;
+  const tokenText = (tok) => (tok[0] === 'x' ? `${tok.slice(1)} of ${BOARD_COUNT} boards` : `${tok} guesses`);
+
   function newUnlimitedGame() {
+    if (DUEL) {
+      duelSeed = Array.from(crypto.getRandomValues(new Uint8Array(10)), (n) => (n % 36).toString(36)).join('');
+      challenge = null;
+      history.replaceState(null, '', `#${duelSeed}`);
+      game = buildGame(duelSeed);
+      typed = '';
+      persist();
+      return;
+    }
     const seed = crypto.getRandomValues(new Uint32Array(2)).join('-');
     game = buildGame(seed, PAGE_VARIANT === 'classic' && prefs.easy ? 'easy' : PAGE_VARIANT);
     typed = '';
@@ -229,7 +256,22 @@ async function startGame(root) {
 
   function restore() {
     typed = '';
-    if (isUnlimited) {
+    if (DUEL) {
+      const saved = store.get(KEYS.unlimited, null);
+      const link = readHash();
+      const seed = link ? link.seed : saved && saved.seed;
+      if (!seed) { newUnlimitedGame(); }
+      else {
+        duelSeed = seed;
+        game = buildGame(seed);
+        const same = saved && saved.seed === seed;
+        if (same) game = replay(game, saved.guesses);
+        // Opening your own finished duel again keeps the result you were challenged with, not your own score.
+        challenge = same && (getStatus(game) !== 'playing' || !link) ? saved.challenge || null : link && link.token;
+        if (!link) history.replaceState(null, '', `#${seed}${challenge ? `-${challenge}` : ''}`);
+        persist();
+      }
+    } else if (isUnlimited) {
       const saved = store.get(KEYS.unlimited, null);
       const family = PAGE_VARIANT === 'classic' ? ['classic', 'easy'] : [PAGE_VARIANT];
       const usable = saved && Array.isArray(saved.answers) && saved.answers.length === BOARD_COUNT;
@@ -259,7 +301,9 @@ async function startGame(root) {
   }
 
   function persist() {
-    if (isUnlimited) {
+    if (DUEL) {
+      store.set(KEYS.unlimited, { seed: duelSeed, challenge, guesses: playerGuesses() });
+    } else if (isUnlimited) {
       store.set(KEYS.unlimited, { variant: game.variant, answers: game.answers, starters: game.guesses.slice(0, starterCount()), guesses: playerGuesses() });
     } else {
       store.set(stateKey(), { date: dateKey, guesses: playerGuesses(), counted: dailyCounted, stage, results: stageResults, startedAt, endedAt });
@@ -331,7 +375,11 @@ async function startGame(root) {
   function setLabel() {
     const label = $('#puzzle-label', root);
     const allowed = VARIANTS[PAGE_VARIANT].maxGuesses - VARIANTS[PAGE_VARIANT].starters;
-    if (isDaily) label.textContent = t('puzzleLabel', { n: puzzleNumber(dateKey, epoch), total: BOARD_COUNT, guesses: allowed })
+    if (DUEL) label.textContent = challenge
+      ? `Duel challenge: your friend finished with ${tokenText(challenge)}. Same 8 words, can you beat it?`
+      : 'Duel: solve these 8 words, then send the link to a friend to play the same puzzle.';
+    else if (isDaily) label.textContent = t('puzzleLabel', { n: puzzleNumber(dateKey, epoch), total: BOARD_COUNT, guesses: allowed })
+      + (THEME ? ` Today's theme: ${theme.name}.` : '')
       + (STAGES > 1 ? ` Stage ${stage + 1} of ${STAGES}.` : '') + (BLITZ_MS ? ` ${fmtClock(BLITZ_MS)} on the clock.` : '');
     else if (isArchive) label.textContent = t('puzzleLabelArchive', { n: puzzleNumber(dateKey, epoch), date: niceDate(dateKey) });
   }
@@ -513,7 +561,8 @@ async function startGame(root) {
       if (!won) { answerEls[b].textContent = show(game.answers[b]); answerEls[b].hidden = false; }
     });
     const name = VARIANT_NAMES[PAGE_VARIANT];
-    const title = isDaily ? `${name} #${puzzleNumber(dateKey, epoch)}`
+    const title = DUEL ? `${name}: can you beat me?`
+      : isDaily ? `${name} #${puzzleNumber(dateKey, epoch)}${THEME ? ` (${theme.name})` : ''}`
       : isArchive ? t('shareArchive', { name, n: puzzleNumber(dateKey, epoch) })
       : t(game.variant === 'easy' ? 'shareUnlimitedEasy' : 'shareUnlimited', { name });
     const labels = {
@@ -522,7 +571,7 @@ async function startGame(root) {
       unsolved: (solved) => t('unsolved', { solved, total: BOARD_COUNT }),
     };
     const timeText = BLITZ_MS && startedAt ? fmtClock((endedAt || Date.now()) - startedAt) : '';
-    let text = shareText(game, { title: timeText && won ? `${title} ⏱ ${timeText}` : title, url: `${location.origin}${location.pathname}`, labels });
+    let text = shareText(game, { title: timeText && won ? `${title} ⏱ ${timeText}` : title, url: DUEL ? duelLink(duelToken(game)) : `${location.origin}${location.pathname}`, labels });
     if (STAGES > 1) {
       const lines = text.split('\n');
       const done = stageResults.map((n) => String(n)).concat(won ? [String(playerGuessCount(game))] : ['✗']);
@@ -540,6 +589,15 @@ async function startGame(root) {
       : `${t('resultLostText', { solved: solvedCount(game), total: BOARD_COUNT, points, better: betterText })} ${SEQ ? t('missingList', { words: missing.join(', ') }) : t('missingUnder')}`;
     if (STAGES > 1 && won) $('#result-text', root).textContent = `You cleared all ${STAGES} stages in ${totalGuesses} guesses (${stageResults.concat([playerGuessCount(game)]).join(' · ')}).`;
     if (timeText) $('#result-text', root).textContent += won ? ` Time: ${timeText}.` : '';
+    if (DUEL) {
+      const mine = duelToken(game);
+      const verdict = challenge ? compareDuel(mine, challenge) : null;
+      if (verdict !== null) {
+        $('#result-title', root).textContent = verdict > 0 ? 'You win the duel!' : verdict < 0 ? 'Your friend wins this duel' : 'The duel is a tie';
+        $('#result-text', root).textContent += ` Your friend: ${tokenText(challenge)}. You: ${tokenText(mine)}.`;
+      }
+      $('#result-text', root).textContent += ' Share your result: the link takes your friend to these same 8 words.';
+    }
     $('#share-preview', root).textContent = text;
     if (isDaily) {
       const next = $('#next-puzzle', root);
@@ -616,6 +674,7 @@ async function startGame(root) {
   let confirmTimer;
   function startOver() {
     newUnlimitedGame();
+    setLabel();
     ensureRows(guessLimit(game));
     syncSequence();
     root.querySelectorAll('.answer').forEach((el) => { el.hidden = true; });
@@ -643,6 +702,22 @@ async function startGame(root) {
   document.addEventListener('visibilitychange', () => {
     if (isDaily && document.visibilityState === 'visible' && utcDateKey() !== dateKey) location.reload();
   });
+
+  // Duel: a new challenge link pasted into an open tab loads that puzzle.
+  if (DUEL) {
+    window.addEventListener('hashchange', () => {
+      const link = readHash();
+      if (!link || (link.seed === duelSeed && (link.token || null) === challenge)) return;
+      root.querySelectorAll('.answer').forEach((el) => { el.hidden = true; });
+      $('#meanings', root).hidden = true;
+      $('#dlg-result', root).close();
+      restore();
+      setLabel();
+      paint();
+      const status = statusOf();
+      if (status !== 'playing') finish(status, { restored: true });
+    });
+  }
 
   /* ----- archive: pick any earlier daily puzzle ----- */
   function setupArchive() {

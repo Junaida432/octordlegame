@@ -20,6 +20,8 @@ export const MAX_GUESSES = 13;
  *   four     : the classic game with four-letter words (its own word list).
  *   blitz    : the classic game against a 5-minute clock that starts with the first guess.
  *   marathon : three classic puzzles in a row; lose any stage and the marathon ends.
+ *   duel     : a classic puzzle shared by link, so two players race on the same eight words.
+ *   theme    : the daily classic game with all eight answers taken from one theme (Animals, Food...).
  */
 export const VARIANTS = {
   classic: { maxGuesses: 13, sequence: false, starters: 0 },
@@ -32,6 +34,8 @@ export const VARIANTS = {
   four: { maxGuesses: 13, sequence: false, starters: 0 },
   blitz: { maxGuesses: 13, sequence: false, starters: 0, timeLimit: 300 },
   marathon: { maxGuesses: 13, sequence: false, starters: 0, stages: 3 },
+  duel: { maxGuesses: 13, sequence: false, starters: 0 },
+  theme: { maxGuesses: 13, sequence: false, starters: 0 },
 };
 export const variantOf = (game) => VARIANTS[game.variant] || VARIANTS.classic;
 export const guessLimit = (game) => variantOf(game).maxGuesses;
@@ -184,6 +188,38 @@ export function pickStarters(pool, answers, seed, count = VARIANTS.rescue.starte
     .sort((a, b) => a.rank - b.rank || (a.word < b.word ? -1 : 1))
     .slice(0, count)
     .map((entry) => entry.word);
+}
+
+/** Theme of the Day: the themes take turns, one per puzzle number, so everyone gets the same theme. */
+export function pickTheme(themes, dateKey, epochKey) {
+  const n = puzzleNumber(dateKey, epochKey);
+  return themes[(((n - 1) % themes.length) + themes.length) % themes.length];
+}
+
+/* ---------- duels ---------- */
+
+/**
+ * A duel result as a short token for the link: the guess count for a win ("11"), or "x" and the
+ * number of boards solved for a loss ("x6").
+ */
+export function duelToken(game) {
+  return getStatus(game) === 'won' ? String(playerGuessCount(game)) : `x${solvedCount(game)}`;
+}
+
+/** Compare two duel tokens. 1 when `mine` is better, -1 when worse, 0 for a tie, null when `theirs` is not a valid token. */
+export function compareDuel(mine, theirs) {
+  const parse = (tok) => {
+    const m = /^(x?)(\d{1,2})$/.exec(String(tok || ''));
+    if (!m) return null;
+    const n = Number(m[2]);
+    return m[1] ? (n <= BOARD_COUNT ? { won: false, n } : null) : (n >= BOARD_COUNT && n <= 20 ? { won: true, n } : null);
+  };
+  const a = parse(mine);
+  const b = parse(theirs);
+  if (!a || !b) return null;
+  if (a.won !== b.won) return a.won ? 1 : -1;
+  if (a.won) return Math.sign(b.n - a.n); // fewer guesses wins
+  return Math.sign(a.n - b.n); // more boards solved wins
 }
 
 /* ---------- dates (all UTC so everyone shares one daily puzzle) ---------- */

@@ -3,7 +3,7 @@
  * and see the words that still fit every board plus the best next guesses.
  * Rules live in solve.1d67bf542e.js; this file only reads the form and draws.
  */
-import { candidates, rankGuesses } from './solve.14f309c4cf.js';
+import { candidates, rankGuesses } from './solve.9275772d4e.js';
 
 const root = document.getElementById('solver');
 if (root) start(root);

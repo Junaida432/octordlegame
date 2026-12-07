@@ -19,6 +19,8 @@ const write = (p, s) => writeFileSync(join(ROOT, p), s);
 const hintsScript = read('daily-hints/index.html').match(/\/assets\/(hints-today\.[0-9a-f]+\.js)/)[1];
 const renderer = read(`assets/${hintsScript}`).match(/\.\/(daily-render\.[0-9a-f]+\.js)/)[1];
 const { dailyInfo, hintsHTML, yesterdayHTML, shiftDate } = await import(join(ROOT, 'assets', renderer));
+const themePage = read('theme-of-the-day/index.html');
+const themes = JSON.parse(read(themePage.match(/data-themes="\/([^"]+)"/)[1]));
 
 const hintsPage = read('daily-hints/index.html');
 const attr = (name) => hintsPage.match(new RegExp(`${name}="([^"]+)"`))[1];
@@ -30,6 +32,8 @@ const dateKey = process.argv[2] || new Date().toISOString().slice(0, 10);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) throw new Error(`Bad date ${dateKey}`);
 const today = dailyInfo(words.a, dateKey, epoch);
 const yesterday = dailyInfo(words.a, shiftDate(dateKey, -1), epoch);
+// Same rule as pickTheme in the engine: the themes take turns by puzzle number.
+const theme = themes[(((today.n - 1) % themes.length) + themes.length) % themes.length];
 
 /** Replace what sits between <!--daily:NAME--> and <!--/daily:NAME-->. */
 function fill(html, name, value) {
@@ -70,6 +74,7 @@ const games = [
   ['4-letter-octordle/index.html', `4 Letter Octordle #${today.n} · ${today.long} · 8 four-letter words, 13 guesses`],
   ['blitz/index.html', `Blitz #${today.n} · ${today.long} · 8 boards, 13 guesses, 5 minutes`],
   ['marathon/index.html', `Marathon #${today.n} · ${today.long} · 3 stages of 8 boards`],
+  ['theme-of-the-day/index.html', `Theme #${today.n} · ${today.long} · Today's theme: ${theme.name}`],
 ];
 for (const [file, label] of games) {
   let s = read(file);
@@ -77,13 +82,16 @@ for (const [file, label] of games) {
   if (s.includes('<!--daily:today-->')) {
     s = fill(s, 'today', `Today's puzzle is <strong>#${today.n}</strong> for ${today.long}. It resets at midnight UTC.`);
   }
+  if (s.includes('<!--daily:theme-->')) {
+    s = fill(s, 'theme', `Today's theme is <strong>${theme.name}</strong>: ${theme.about.toLowerCase()}.`);
+  }
   write(file, s);
 }
 
 /* ----- sitemap: pages that change every day ----- */
 {
   let s = read('sitemap.xml');
-  for (const path of ['', 'daily-hints/', 'sequence/', 'rescue/', 'chill/', 'extreme/', '6-letter-octordle/', '4-letter-octordle/', 'blitz/', 'marathon/', 'archive/']) {
+  for (const path of ['', 'daily-hints/', 'sequence/', 'rescue/', 'chill/', 'extreme/', '6-letter-octordle/', '4-letter-octordle/', 'blitz/', 'marathon/', 'theme-of-the-day/', 'archive/']) {
     const loc = `<loc>https://octordlegame.org/${path}</loc><lastmod>`;
     s = s.replace(new RegExp(`(${loc.replace(/[.?/]/g, '\\$&')})\\d{4}-\\d{2}-\\d{2}`), `$1${dateKey}`);
   }

@@ -2,7 +2,7 @@
  * Helpers for the Word Finder and the Daily Hints page. No DOM in this file,
  * so every rule here is covered by test/solver.test.mjs.
  */
-import { WORD_LENGTH } from './engine.f060f8d270.js';
+import { WORD_LENGTH } from './engine.75d04ae337.js';
 
 const VOWELS = 'aeiou';
 
