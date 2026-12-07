@@ -1,0 +1,20 @@
+# Fails a pull request if any JSON-LD or i18n block in the HTML does not parse.
+name: Check pages
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-json.mjs

@@ -23,6 +23,7 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/daily.mjs
+      - run: node scripts/check-json.mjs
       - name: Commit if anything changed
         run: |
           if git diff --quiet; then echo "Nothing to update"; exit 0; fi
