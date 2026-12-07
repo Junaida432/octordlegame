@@ -7,7 +7,7 @@ import {
   WORD_LENGTH, BOARD_COUNT, VARIANTS,
   createGame, applyGuess, getStatus, boardRows, keyPips, solvedCount, variantOf, guessLimit, playerGuessCount,
   activeBoard, gameScore, pickAnswers, pickStarters, utcDateKey, puzzleNumber, emptyStats, recordResult, shareText, makeFolder,
-} from './engine.750d66efa8.js';
+} from './engine.f060f8d270.js';
 
 /* ---------- storage (every call is guarded: private mode can throw) ---------- */
 const store = {
@@ -49,7 +49,7 @@ async function startGame(root) {
   };
   const fold = makeFolder(cfg.fold, cfg.foldMap);
   const alphabet = new Set(cfg.alphabet);
-  const VARIANT_NAMES = { classic: 'Octordle', sequence: S.nameSequence, rescue: S.nameRescue, chill: S.nameChill || 'Octordle Chill', extreme: S.nameExtreme || 'Octordle Extreme', six: S.nameSix || '6-Letter Octordle', four: S.nameFour || '4-Letter Octordle' };
+  const VARIANT_NAMES = { classic: 'Octordle', sequence: S.nameSequence, rescue: S.nameRescue, chill: S.nameChill || 'Octordle Chill', extreme: S.nameExtreme || 'Octordle Extreme', six: S.nameSix || '6-Letter Octordle', four: S.nameFour || '4-Letter Octordle', blitz: S.nameBlitz || 'Octordle Blitz', marathon: S.nameMarathon || 'Octordle Marathon' };
   const LEN = Number(root.dataset.length) || WORD_LENGTH; // letters per word on this page
   // Language pages are one URL: the daily puzzle by default, practice mode with ?unlimited.
   const switchable = root.dataset.switch === '1';
@@ -61,6 +61,14 @@ async function startGame(root) {
   const isArchive = mode === 'archive';
   const isUnlimited = mode === 'unlimited';
   const SEQ = VARIANTS[PAGE_VARIANT].sequence;
+  const BLITZ_MS = (VARIANTS[PAGE_VARIANT].timeLimit || 0) * 1000; // Blitz: one clock for the whole game
+  const STAGES = VARIANTS[PAGE_VARIANT].stages || 1; // Marathon: puzzles played in a row
+  let stage = 0; // Marathon: the puzzle being played, from 0
+  let stageResults = []; // Marathon: guesses used on each cleared stage
+  let startedAt = null; // Blitz: when the first guess went in
+  let endedAt = null; // Blitz: when the game ended
+  let timedOut = false;
+  let clockTimer;
   let dateKey = isDaily ? today : null;
   let toastTimer; // declared before the word list loads, because toast() reports a failed load
 
@@ -71,7 +79,7 @@ async function startGame(root) {
     unlimited: `octordle:v1:unlimited${suffix}`,
     archive: (d) => `octordle:v1:archive${suffix}:${d}`,
   };
-  const seedFor = (d) => (PAGE_VARIANT === 'classic' ? d : `${d}:${PAGE_VARIANT}`);
+  const seedFor = (d) => (PAGE_VARIANT === 'classic' ? d : `${d}:${PAGE_VARIANT}`) + (STAGES > 1 ? `:${stage}` : '');
   const show = (word) => display[word] || word; // the accented spelling of a folded word, for the reveal and the meanings
   let display = {};
 
@@ -195,6 +203,10 @@ async function startGame(root) {
     return createGame(picked, { variant, starters });
   }
   const starterCount = () => variantOf(game).starters;
+  // Blitz can end a game on time, which the engine does not know about.
+  const statusOf = () => (timedOut && getStatus(game) === 'playing' ? 'lost' : getStatus(game));
+  const fmtClock = (ms) => { const sec = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; };
+  const clockLeft = () => (startedAt ? BLITZ_MS - (Date.now() - startedAt) : BLITZ_MS);
   const playerGuesses = () => game.guesses.slice(starterCount());
 
   function replay(base, guesses) {
@@ -228,13 +240,19 @@ async function startGame(root) {
         newUnlimitedGame();
       }
     } else {
-      game = buildGame(seedFor(dateKey));
       const saved = store.get(stateKey(), null);
+      const mine = saved && saved.date === dateKey;
       dailyCounted = false;
-      if (saved && saved.date === dateKey) {
+      stage = mine && STAGES > 1 ? Math.min(Number(saved.stage) || 0, STAGES - 1) : 0;
+      stageResults = mine && STAGES > 1 && Array.isArray(saved.results) ? saved.results.slice(0, stage) : [];
+      startedAt = mine && BLITZ_MS ? saved.startedAt || null : null;
+      endedAt = mine && BLITZ_MS ? saved.endedAt || null : null;
+      game = buildGame(seedFor(dateKey));
+      if (mine) {
         game = replay(game, saved.guesses);
         dailyCounted = Boolean(saved.counted);
       }
+      timedOut = Boolean(BLITZ_MS && startedAt && getStatus(game) === 'playing' && Date.now() - startedAt >= BLITZ_MS);
     }
     ensureRows(guessLimit(game));
     syncSequence();
@@ -244,7 +262,7 @@ async function startGame(root) {
     if (isUnlimited) {
       store.set(KEYS.unlimited, { variant: game.variant, answers: game.answers, starters: game.guesses.slice(0, starterCount()), guesses: playerGuesses() });
     } else {
-      store.set(stateKey(), { date: dateKey, guesses: playerGuesses(), counted: dailyCounted });
+      store.set(stateKey(), { date: dateKey, guesses: playerGuesses(), counted: dailyCounted, stage, results: stageResults, startedAt, endedAt });
     }
   }
 
@@ -258,7 +276,7 @@ async function startGame(root) {
   const progressCells = document.querySelectorAll('[data-progress] i');
 
   function paint(flipRow = -1) {
-    const playing = getStatus(game) === 'playing';
+    const playing = statusOf() === 'playing';
     const limit = guessLimit(game);
     const starters = starterCount();
     for (let b = 0; b < BOARD_COUNT; b++) {
@@ -300,14 +318,21 @@ async function startGame(root) {
     const parts = [];
     if (SEQ) parts.push(t('wordOf', { n: seqShow + 1, total: BOARD_COUNT }));
     if (PAGE_VARIANT === 'rescue') parts.push(t('rescueStarters'));
-    parts.push(t(left === 1 ? 'guessesLeftOne' : 'guessesLeftMany', { n: left }));
+    if (STAGES > 1) parts.push(`Stage ${stage + 1} of ${STAGES}.`);
+    if (BLITZ_MS) {
+      if (timedOut) parts.push("Time's up.");
+      else if (!startedAt) parts.push(`${fmtClock(BLITZ_MS)} on the clock. It starts with your first guess.`);
+      else if (statusOf() === 'playing') parts.push(`${fmtClock(clockLeft())} left.`);
+    }
+    if (!timedOut) parts.push(t(left === 1 ? 'guessesLeftOne' : 'guessesLeftMany', { n: left }));
     $('#guess-status', root).textContent = parts.join(' ');
   }
 
   function setLabel() {
     const label = $('#puzzle-label', root);
     const allowed = VARIANTS[PAGE_VARIANT].maxGuesses - VARIANTS[PAGE_VARIANT].starters;
-    if (isDaily) label.textContent = t('puzzleLabel', { n: puzzleNumber(dateKey, epoch), total: BOARD_COUNT, guesses: allowed });
+    if (isDaily) label.textContent = t('puzzleLabel', { n: puzzleNumber(dateKey, epoch), total: BOARD_COUNT, guesses: allowed })
+      + (STAGES > 1 ? ` Stage ${stage + 1} of ${STAGES}.` : '') + (BLITZ_MS ? ` ${fmtClock(BLITZ_MS)} on the clock.` : '');
     else if (isArchive) label.textContent = t('puzzleLabelArchive', { n: puzzleNumber(dateKey, epoch), date: niceDate(dateKey) });
   }
   const niceDate = (key) => new Date(`${key}T00:00:00Z`).toLocaleDateString(cfg.lang === 'en' ? 'en-US' : cfg.lang, { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
@@ -337,7 +362,7 @@ async function startGame(root) {
 
   /* ----- input ----- */
   function press(key) {
-    if (busy || getStatus(game) !== 'playing') return;
+    if (busy || statusOf() !== 'playing') return;
     if (key === 'enter') return submit();
     if (key === 'back') { typed = typed.slice(0, -1); return paint(); }
     if (alphabet.has(key) && typed.length < LEN) { typed += key; paint(); }
@@ -349,19 +374,51 @@ async function startGame(root) {
     const before = solvedCount(game);
     const word = typed;
     typed = '';
+    if (BLITZ_MS && !startedAt) { startedAt = Date.now(); startClock(); }
     game = applyGuess(game, word);
     persist();
     busy = true;
     paint(game.guesses.length - 1);
-    const status = getStatus(game);
     const gained = solvedCount(game) - before;
     announce(t('announceGuess', { n: game.guesses.length, limit: guessLimit(game), solved: solvedCount(game), total: BOARD_COUNT }));
     if (SEQ && gained > 0 && game.solvedAt[seqShow] === -1) toast(gained === 1 ? t('seqAlso') : t('seqAlsoMany', { n: gained }), 2400);
     setTimeout(() => {
       busy = false;
       if (SEQ) { syncSequence(); paint(); }
+      const status = statusOf();
+      if (status === 'won' && STAGES > 1 && stage < STAGES - 1) return nextStage();
       if (status !== 'playing') finish(status);
     }, reducedMotion ? 0 : LEN * 70 + 450);
+  }
+
+  // Marathon: a cleared stage deals the next puzzle on the same boards.
+  function nextStage() {
+    stageResults.push(playerGuessCount(game));
+    stage += 1;
+    game = buildGame(seedFor(dateKey));
+    persist();
+    setLabel();
+    paint();
+    const msg = `Stage ${stage} cleared in ${stageResults[stage - 1]} guesses. Stage ${stage + 1} of ${STAGES} starts now.`;
+    toast(msg, 3200);
+    announce(msg);
+  }
+
+  // Blitz: the clock ticks only while a started game is still open.
+  function startClock() {
+    clearInterval(clockTimer);
+    clockTimer = setInterval(() => {
+      if (getStatus(game) !== 'playing') { clearInterval(clockTimer); return; }
+      if (clockLeft() <= 0) {
+        clearInterval(clockTimer);
+        timedOut = true;
+        typed = '';
+        paint();
+        if (!busy) finish('lost');
+        return;
+      }
+      drawStatus();
+    }, 250);
   }
 
   document.addEventListener('keydown', (e) => {
@@ -410,7 +467,7 @@ async function startGame(root) {
     const rules = VARIANTS[PAGE_VARIANT];
     const dist = $('#stat-dist', root);
     const counts = [];
-    for (let g = BOARD_COUNT; g <= rules.maxGuesses - rules.starters; g++) counts.push([g, stats.dist[g] || 0]);
+    for (let g = BOARD_COUNT * STAGES; g <= (rules.maxGuesses - rules.starters) * STAGES; g++) counts.push([g, stats.dist[g] || 0]);
     const max = Math.max(1, ...counts.map(([, n]) => n));
     dist.replaceChildren(...counts.map(([g, n]) => {
       const li = make('li');
@@ -441,11 +498,14 @@ async function startGame(root) {
   let countdownTimer;
   function finish(status, { restored = false } = {}) {
     const won = status === 'won';
+    clearInterval(clockTimer);
+    if (BLITZ_MS && startedAt && !endedAt) endedAt = Math.min(Date.now(), startedAt + BLITZ_MS);
+    const totalGuesses = stageResults.reduce((sum, n) => sum + n, 0) + playerGuessCount(game);
     if (isDaily && !dailyCounted) {
       dailyCounted = true;
-      store.set(KEYS.stats, recordResult(store.get(KEYS.stats, emptyStats()), { won, guessCount: playerGuessCount(game), dateKey }));
-      persist();
+      store.set(KEYS.stats, recordResult(store.get(KEYS.stats, emptyStats()), { won, guessCount: totalGuesses, dateKey }));
     }
+    if (isDaily) persist();
     const missing = [];
     game.solvedAt.forEach((at, b) => {
       if (at !== -1) return;
@@ -461,15 +521,25 @@ async function startGame(root) {
       higher: (points) => t('scoreHigher', { points, max: BOARD_COUNT + 1 }),
       unsolved: (solved) => t('unsolved', { solved, total: BOARD_COUNT }),
     };
-    const text = shareText(game, { title, url: `${location.origin}${location.pathname}`, labels });
+    const timeText = BLITZ_MS && startedAt ? fmtClock((endedAt || Date.now()) - startedAt) : '';
+    let text = shareText(game, { title: timeText && won ? `${title} ⏱ ${timeText}` : title, url: `${location.origin}${location.pathname}`, labels });
+    if (STAGES > 1) {
+      const lines = text.split('\n');
+      const done = stageResults.map((n) => String(n)).concat(won ? [String(playerGuessCount(game))] : ['✗']);
+      lines.splice(1, 0, `Stages: ${done.join(' · ')}`);
+      text = lines.join('\n');
+    }
     const rules = variantOf(game);
     const allowed = rules.maxGuesses - rules.starters;
     const { points, better } = gameScore(game);
     const betterText = t(better === 'lower' ? 'betterLower' : 'betterHigher');
-    $('#result-title', root).textContent = won ? (PAGE_VARIANT === 'rescue' ? t('resultWonRescue') : t('resultWon')) : t('resultLost');
+    $('#result-title', root).textContent = won ? (PAGE_VARIANT === 'rescue' ? t('resultWonRescue') : STAGES > 1 ? `Marathon complete: all ${STAGES} stages cleared` : t('resultWon'))
+      : timedOut ? "Time's up" : STAGES > 1 ? `Out of guesses on stage ${stage + 1} of ${STAGES}` : t('resultLost');
     $('#result-text', root).textContent = won
       ? t('resultWonText', { n: playerGuessCount(game), max: allowed, points, better: betterText })
       : `${t('resultLostText', { solved: solvedCount(game), total: BOARD_COUNT, points, better: betterText })} ${SEQ ? t('missingList', { words: missing.join(', ') }) : t('missingUnder')}`;
+    if (STAGES > 1 && won) $('#result-text', root).textContent = `You cleared all ${STAGES} stages in ${totalGuesses} guesses (${stageResults.concat([playerGuessCount(game)]).join(' · ')}).`;
+    if (timeText) $('#result-text', root).textContent += won ? ` Time: ${timeText}.` : '';
     $('#share-preview', root).textContent = text;
     if (isDaily) {
       const next = $('#next-puzzle', root);
@@ -614,8 +684,10 @@ async function startGame(root) {
   restore();
   setLabel();
   paint();
-  const status = getStatus(game);
-  if (status !== 'playing') finish(status, { restored: true });
+  if (BLITZ_MS && startedAt && statusOf() === 'playing') startClock();
+  const status = statusOf();
+  if (status === 'won' && STAGES > 1 && stage < STAGES - 1) nextStage(); // closed right after clearing a stage
+  else if (status !== 'playing') finish(status, { restored: true });
 }
 
 /* ---------- start ---------- */
