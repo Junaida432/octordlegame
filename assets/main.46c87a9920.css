@@ -325,3 +325,6 @@ a.tool { display: inline-flex; align-items: center; text-decoration: none; color
 /* ---------- 6-letter Octordle ---------- */
 .boards[data-len="6"] .row { grid-template-columns: repeat(6, 1fr); }
 .boards[data-len="6"] .tile { font-size: 7.5cqw; }
+/* ---------- 4-letter Octordle ---------- */
+.boards[data-len="4"] .row { grid-template-columns: repeat(4, 1fr); }
+.boards[data-len="4"] .tile { font-size: 10.5cqw; }
