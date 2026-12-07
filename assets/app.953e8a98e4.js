@@ -7,7 +7,7 @@ import {
   WORD_LENGTH, BOARD_COUNT, VARIANTS,
   createGame, applyGuess, getStatus, boardRows, keyPips, solvedCount, variantOf, guessLimit, playerGuessCount,
   activeBoard, gameScore, pickAnswers, pickStarters, pickTheme, duelToken, compareDuel, hardModeOk, utcDateKey, puzzleNumber, emptyStats, recordResult, shareText, makeFolder,
-} from './engine.f335787e4b.js';
+} from './engine.ca60b7d351.js';
 
 /* ---------- storage (every call is guarded: private mode can throw) ---------- */
 const store = {
@@ -49,7 +49,7 @@ async function startGame(root) {
   };
   const fold = makeFolder(cfg.fold, cfg.foldMap);
   const alphabet = new Set(cfg.alphabet);
-  const VARIANT_NAMES = { classic: 'Octordle', sequence: S.nameSequence, rescue: S.nameRescue, chill: S.nameChill || 'Octordle Chill', extreme: S.nameExtreme || 'Octordle Extreme', six: S.nameSix || '6-Letter Octordle', four: S.nameFour || '4-Letter Octordle', blitz: S.nameBlitz || 'Octordle Blitz', marathon: S.nameMarathon || 'Octordle Marathon', duel: S.nameDuel || 'Octordle Duel', theme: S.nameTheme || 'Octordle Theme', hard: S.nameHard || 'Octordle Hard' };
+  const VARIANT_NAMES = { classic: 'Octordle', sequence: S.nameSequence, rescue: S.nameRescue, chill: S.nameChill || 'Octordle Chill', extreme: S.nameExtreme || 'Octordle Extreme', six: S.nameSix || '6-Letter Octordle', four: S.nameFour || '4-Letter Octordle', blitz: S.nameBlitz || 'Octordle Blitz', marathon: S.nameMarathon || 'Octordle Marathon', duel: S.nameDuel || 'Octordle Duel', theme: S.nameTheme || 'Octordle Theme', hard: S.nameHard || 'Octordle Hard', seqhard: S.nameSeqHard || 'Octordle Sequence Hard' };
   const LEN = Number(root.dataset.length) || WORD_LENGTH; // letters per word on this page
   // Language pages are one URL: the daily puzzle by default, practice mode with ?unlimited.
   const switchable = root.dataset.switch === '1';
@@ -419,7 +419,9 @@ async function startGame(root) {
   function submit() {
     if (typed.length < LEN) return shake(t('notEnough'));
     if (!valid.has(typed)) return shake(t('notInList'));
-    if (VARIANTS[PAGE_VARIANT].hard && !hardModeOk(game, typed)) return shake('Hard mode: use every green and yellow clue of at least one board');
+    if (VARIANTS[PAGE_VARIANT].hard && !hardModeOk(game, typed, SEQ ? seqShow : -1)) {
+      return shake(SEQ ? 'Hard mode: use every green and yellow clue on this board' : 'Hard mode: use every green and yellow clue of at least one board');
+    }
     const before = solvedCount(game);
     const word = typed;
     typed = '';
