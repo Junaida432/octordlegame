@@ -17,6 +17,7 @@ export const MAX_GUESSES = 13;
  *   chill    : the classic game with 20 guesses, for a relaxed round.
  *   extreme  : the classic game with only 11 guesses.
  *   six      : the classic game with six-letter words (its own word list).
+ *   four     : the classic game with four-letter words (its own word list).
  */
 export const VARIANTS = {
   classic: { maxGuesses: 13, sequence: false, starters: 0 },
@@ -26,6 +27,7 @@ export const VARIANTS = {
   chill: { maxGuesses: 20, sequence: false, starters: 0 },
   extreme: { maxGuesses: 11, sequence: false, starters: 0 },
   six: { maxGuesses: 13, sequence: false, starters: 0 },
+  four: { maxGuesses: 13, sequence: false, starters: 0 },
 };
 export const variantOf = (game) => VARIANTS[game.variant] || VARIANTS.classic;
 export const guessLimit = (game) => variantOf(game).maxGuesses;
