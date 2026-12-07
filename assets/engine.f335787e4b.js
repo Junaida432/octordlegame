@@ -22,6 +22,7 @@ export const MAX_GUESSES = 13;
  *   marathon : three classic puzzles in a row; lose any stage and the marathon ends.
  *   duel     : a classic puzzle shared by link, so two players race on the same eight words.
  *   theme    : the daily classic game with all eight answers taken from one theme (Animals, Food...).
+ *   hard     : the daily classic game where every guess must follow the clues of at least one board (see hardModeOk).
  */
 export const VARIANTS = {
   classic: { maxGuesses: 13, sequence: false, starters: 0 },
@@ -36,6 +37,7 @@ export const VARIANTS = {
   marathon: { maxGuesses: 13, sequence: false, starters: 0, stages: 3 },
   duel: { maxGuesses: 13, sequence: false, starters: 0 },
   theme: { maxGuesses: 13, sequence: false, starters: 0 },
+  hard: { maxGuesses: 13, sequence: false, starters: 0, hard: true },
 };
 export const variantOf = (game) => VARIANTS[game.variant] || VARIANTS.classic;
 export const guessLimit = (game) => variantOf(game).maxGuesses;
@@ -129,6 +131,37 @@ export function keyPips(game, letter) {
     }
     return best;
   });
+}
+
+/**
+ * Hard mode check. Wordle's hard mode rule (greens stay in place, yellows must be used) cannot hold on all
+ * eight boards at once, so a guess only has to follow every clue of at least one unsolved board.
+ * Boards with no green or yellow yet carry no clue and are skipped; with no clues anywhere, any word goes.
+ * Returns true when the guess is allowed.
+ */
+export function hardModeOk(game, guess) {
+  let anyClue = false;
+  for (let board = 0; board < game.answers.length; board++) {
+    if (game.solvedAt[board] !== -1) continue;
+    const rows = boardRows(game, board);
+    if (!rows.some((row) => row.marks.some((m) => m !== 'miss'))) continue;
+    anyClue = true;
+    if (rows.every((row) => fitsRow(row, guess))) return true;
+  }
+  return !anyClue;
+}
+
+/** One row's clues: each green letter in its spot, and at least as many copies of each green or yellow letter. */
+function fitsRow(row, guess) {
+  const need = {};
+  for (let i = 0; i < row.word.length; i++) {
+    if (row.marks[i] === 'hit' && guess[i] !== row.word[i]) return false;
+    if (row.marks[i] !== 'miss') need[row.word[i]] = (need[row.word[i]] || 0) + 1;
+  }
+  for (const [letter, count] of Object.entries(need)) {
+    if (Array.from(guess).filter((ch) => ch === letter).length < count) return false;
+  }
+  return true;
 }
 
 /** The board the player is working on in Sequence mode: the first one still unsolved (-1 when finished). */
