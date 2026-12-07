@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistiek</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Nuwe speletjie</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Nuwe speletjie</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Instellings</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Deel uitslag</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Speel weer</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Speel weer</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Donker</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Kleure vir kleurblindheid (blou en oranje)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Maklike oefening: 16 pogings in oefenspeletjies</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Maklike oefening geld vanaf jou volgende nuwe speletjie. Die daaglikse raaisel gebruik altyd 13 pogings.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Maklike oefening: 16 pogings in oefenspeletjies</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Maklike oefening geld vanaf jou volgende nuwe speletjie. Die daaglikse raaisel gebruik altyd 13 pogings.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"af","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvwyz","keyboard":[["w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","c","v","b","n","m"]],"strings":{"skip":"Spring na die inhoud","brandLabel":"Octordle, tuis","navDaily":"Daagliks","navUnlimited":"Oefen","navLanguages":"Tale","stats":"Statistiek","newGame":"Nuwe speletjie","settings":"Instellings","close":"Maak toe","noscript":"Octordle het JavaScript nodig. Skakel dit aan vir hierdie werf en laai die bladsy weer.","enter":"Enter","delete":"Vee uit","boardLabel":"Bord {n} van {total}","tileHit":"{letter}, reg","tileNear":"{letter}, verkeerde plek","tileMiss":"{letter}, nie in die woord nie","puzzleLabel":"Raaisel nr. {n}. {total} borde, {guesses} pogings.","guessesLeftOne":"Nog {n} poging oor.","guessesLeftMany":"Nog {n} pogings oor.","wordListFailed":"Die woordelys het nie gelaai nie. Laai die bladsy weer om dit weer te probeer.","notEnough":"Te min letters","notInList":"Nie in die woordelys nie","announceGuess":"Poging {n} van {limit}. {solved} van {total} borde opgelos.","newGameStarted":"Nuwe speletjie begin.","sure":"Seker? Tik weer","resultTitle":"Uitslag","resultWon":"Jy het al 8 borde opgelos","resultLost":"Geen pogings oor nie","resultWonText":"Jy het {n} van {max} pogings nodig gehad. Telling {points} ({better} is beter).","resultLostText":"Jy het {solved} van {total} borde opgelos. Telling {points} ({better} is beter).","missingUnder":"Die ontbrekende woorde verskyn nou onder hul borde.","betterLower":"laer","nextPuzzle":"Volgende daaglikse raaisel oor {h} u {m} min.","shareButton":"Deel uitslag","playAgain":"Speel weer","copied":"Uitslag gekopieer","copyFailed":"Kopiëring het misluk. Kies die teks hierbo en kopieer dit self.","shareUnlimited":"{name} oefen","shareUnlimitedEasy":"{name} oefen (maklik)","scoreLower":"Telling {points} (laer is beter)","unsolved":"{solved} van {total} opgelos","meanings":"Wat die agt woorde beteken","statsTitle":"Daaglikse statistiek","statPlayed":"Gespeel","statWon":"Gewen","statStreak":"Reeks","statBest":"Beste reeks","statsDist":"Pogings nodig in gewonne speletjies","statsNote":"Statistiek bly in hierdie blaaier. As jy die werfdata uitvee, word dit teruggestel.","settingsTitle":"Instellings","theme":"Tema","themeAuto":"Soos my toestel","themeLight":"Lig","themeDark":"Donker","colorblind":"Kleure vir kleurblindheid (blou en oranje)","easy":"Maklike oefening: 16 pogings in oefenspeletjies","easyNote":"Maklike oefening geld vanaf jou volgende nuwe speletjie. Die daaglikse raaisel gebruik altyd 13 pogings.","navLabel":"Hoof","crumbHome":"Tuis","crumbLabel":"Kruimelpad","footerNote":"Octordle Game is 'n onafhanklike raaisel deur ondersteuners. Dit is nie verbonde aan ander Octordle-werwe, Wordle of The New York Times nie.","linkPrivacy":"Privaatheidsbeleid","linkContact":"Kontak","unlimitedSub":"Agt nuwe woorde in elke speletjie. Niks hier tel vir jou daaglikse reeks nie.","alsoIn":"Ook beskikbaar in"}}</script>

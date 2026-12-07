@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistiky</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Nová hra</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Nová hra</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Nastavení</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Sdílet výsledek</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Hrát znovu</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Hrát znovu</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Tmavý</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Barvy pro barvoslepé (modrá a oranžová)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Lehký trénink: 16 pokusů v tréninkových hrách</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Lehký trénink platí od vaší další nové hry. Denní hádanka má vždy 13 pokusů.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Lehký trénink: 16 pokusů v tréninkových hrách</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Lehký trénink platí od vaší další nové hry. Denní hádanka má vždy 13 pokusů.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"cs","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvxyz","keyboard":[["e","r","t","z","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["y","x","c","v","b","n","m"]],"strings":{"skip":"Přejít na obsah","brandLabel":"Octordle, domů","navDaily":"Denní","navUnlimited":"Trénink","navLanguages":"Jazyky","stats":"Statistiky","newGame":"Nová hra","settings":"Nastavení","close":"Zavřít","noscript":"Octordle vyžaduje JavaScript. Zapněte jej pro tento web a načtěte stránku znovu.","enter":"Enter","delete":"Smazat","boardLabel":"Tabule {n} z {total}","tileHit":"{letter}, správně","tileNear":"{letter}, špatné místo","tileMiss":"{letter}, ve slově není","puzzleLabel":"Hádanka č. {n}. Tabulí: {total}, pokusů: {guesses}.","guessesLeftOne":"Zbývá pokusů: {n}.","guessesLeftMany":"Zbývá pokusů: {n}.","wordListFailed":"Seznam slov se nenačetl. Načtěte stránku znovu a zkuste to ještě jednou.","notEnough":"Málo písmen","notInList":"Není v seznamu slov","announceGuess":"Pokus {n} z {limit}. Vyřešené tabule: {solved} z {total}.","newGameStarted":"Nová hra začala.","sure":"Jistě? Klepněte znovu","resultTitle":"Výsledek","resultWon":"Vyřešili jste všech 8 tabulí","resultLost":"Došly pokusy","resultWonText":"Potřebovali jste pokusů: {n} z {max}. Skóre {points} ({better} je lepší).","resultLostText":"Vyřešené tabule: {solved} z {total}. Skóre {points} ({better} je lepší).","missingUnder":"Chybějící slova se nyní zobrazí pod svými tabulemi.","betterLower":"méně","nextPuzzle":"Další denní hádanka za {h} h {m} min.","shareButton":"Sdílet výsledek","playAgain":"Hrát znovu","copied":"Výsledek zkopírován","copyFailed":"Kopírování se nepovedlo. Označte text výše a zkopírujte jej ručně.","shareUnlimited":"{name} trénink","shareUnlimitedEasy":"{name} trénink (lehký)","scoreLower":"Skóre {points} (méně je lepší)","unsolved":"Vyřešeno {solved} z {total}","meanings":"Co znamená osm slov","statsTitle":"Denní statistiky","statPlayed":"Odehráno","statWon":"Vyhráno","statStreak":"Série","statBest":"Nejlepší série","statsDist":"Potřebné pokusy ve vyhraných hrách","statsNote":"Statistiky se ukládají v tomto prohlížeči. Vymazání dat webu je vynuluje.","settingsTitle":"Nastavení","theme":"Motiv","themeAuto":"Podle mého zařízení","themeLight":"Světlý","themeDark":"Tmavý","colorblind":"Barvy pro barvoslepé (modrá a oranžová)","easy":"Lehký trénink: 16 pokusů v tréninkových hrách","easyNote":"Lehký trénink platí od vaší další nové hry. Denní hádanka má vždy 13 pokusů.","navLabel":"Hlavní","crumbHome":"Domů","crumbLabel":"Drobečková navigace","footerNote":"Octordle Game je nezávislá hra vytvořená fanoušky. Nemá žádnou souvislost s jinými weby Octordle, s Wordle ani s The New York Times.","linkPrivacy":"Zásady ochrany soukromí","linkContact":"Kontakt","unlimitedSub":"V každé hře osm nových slov. Nic zde se nepočítá do vaší denní série.","alsoIn":"Dostupné také v jazycích"}}</script>

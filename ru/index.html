@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Статистика</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Новая игра</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Новая игра</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Настройки</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Поделиться результатом</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Играть снова</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Играть снова</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Тёмная</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Цвета для дальтоников (синий и оранжевый)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Лёгкая тренировка: 16 попыток в тренировочных играх</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Лёгкая тренировка действует со следующей новой игры. В ежедневной загадке всегда 13 попыток.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Лёгкая тренировка: 16 попыток в тренировочных играх</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Лёгкая тренировка действует со следующей новой игры. В ежедневной загадке всегда 13 попыток.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"ru","dir":"ltr","fold":"none","foldMap":"ё:е","alphabet":"абвгдежзийклмнопрстуфхцчшщъыьэюя","keyboard":[["й","ц","у","к","е","н","г","ш","щ","з","х","ъ"],["ф","ы","в","а","п","р","о","л","д","ж","э"],["я","ч","с","м","и","т","ь","б","ю"]],"strings":{"skip":"Перейти к содержимому","brandLabel":"Octordle, главная","navDaily":"Ежедневная","navUnlimited":"Тренировка","navLanguages":"Языки","stats":"Статистика","newGame":"Новая игра","settings":"Настройки","close":"Закрыть","noscript":"Для работы Octordle нужен JavaScript. Включите его для этого сайта и перезагрузите страницу.","enter":"Ввод","delete":"Стереть","boardLabel":"Поле {n} из {total}","tileHit":"{letter}, верно","tileNear":"{letter}, не на своём месте","tileMiss":"{letter}, нет в слове","puzzleLabel":"Загадка № {n}. Полей: {total}, попыток: {guesses}.","guessesLeftOne":"Осталось попыток: {n}.","guessesLeftMany":"Осталось попыток: {n}.","wordListFailed":"Список слов не загрузился. Перезагрузите страницу и попробуйте снова.","notEnough":"Не хватает букв","notInList":"Нет в списке слов","announceGuess":"Попытка {n} из {limit}. Решено полей: {solved} из {total}.","newGameStarted":"Новая игра началась.","sure":"Уверены? Нажмите ещё раз","resultTitle":"Результат","resultWon":"Вы решили все 8 полей","resultLost":"Попытки закончились","resultWonText":"Понадобилось попыток: {n} из {max}. Очки: {points} (чем {better}, тем лучше).","resultLostText":"Решено полей: {solved} из {total}. Очки: {points} (чем {better}, тем лучше).","missingUnder":"Недостающие слова теперь показаны под их полями.","betterLower":"меньше","nextPuzzle":"Следующая ежедневная загадка через {h} ч {m} мин.","shareButton":"Поделиться результатом","playAgain":"Играть снова","copied":"Результат скопирован","copyFailed":"Не удалось скопировать. Выделите текст выше и скопируйте его вручную.","shareUnlimited":"{name}, тренировка","shareUnlimitedEasy":"{name}, тренировка (легко)","scoreLower":"Очки: {points} (чем меньше, тем лучше)","unsolved":"Решено {solved} из {total}","meanings":"Что означают восемь слов","statsTitle":"Ежедневная статистика","statPlayed":"Сыграно","statWon":"Побед","statStreak":"Серия","statBest":"Лучшая серия","statsDist":"Сколько попыток понадобилось в выигранных играх","statsNote":"Статистика хранится в этом браузере. Если очистить данные сайта, она обнулится.","settingsTitle":"Настройки","theme":"Тема","themeAuto":"Как на устройстве","themeLight":"Светлая","themeDark":"Тёмная","colorblind":"Цвета для дальтоников (синий и оранжевый)","easy":"Лёгкая тренировка: 16 попыток в тренировочных играх","easyNote":"Лёгкая тренировка действует со следующей новой игры. В ежедневной загадке всегда 13 попыток.","navLabel":"Главное","crumbHome":"Главная","crumbLabel":"Навигационная цепочка","footerNote":"Octordle Game: независимая игра, созданная энтузиастами. Она не связана с другими сайтами Octordle, с Wordle и с The New York Times.","linkPrivacy":"Политика конфиденциальности","linkContact":"Контакты","unlimitedSub":"В каждой игре восемь новых слов. Ничего из этого не идёт в вашу ежедневную серию.","alsoIn":"Также доступно на языках"}}</script>

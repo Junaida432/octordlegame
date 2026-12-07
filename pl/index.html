@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statystyki</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Nowa gra</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Nowa gra</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Ustawienia</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Udostępnij wynik</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Zagraj jeszcze raz</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Zagraj jeszcze raz</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Ciemny</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Kolory dla daltonistów (niebieski i pomarańczowy)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Łatwe ćwiczenia: 16 prób w grach ćwiczebnych</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Łatwe ćwiczenia działają od następnej nowej gry. Dzienna zagadka zawsze ma 13 prób.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Łatwe ćwiczenia: 16 prób w grach ćwiczebnych</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Łatwe ćwiczenia działają od następnej nowej gry. Dzienna zagadka zawsze ma 13 prób.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"pl","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvwxyz","keyboard":[["w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","x","c","v","b","n","m"]],"strings":{"skip":"Przejdź do treści","brandLabel":"Octordle, strona główna","navDaily":"Dzienna","navUnlimited":"Ćwiczenia","navLanguages":"Języki","stats":"Statystyki","newGame":"Nowa gra","settings":"Ustawienia","close":"Zamknij","noscript":"Octordle wymaga JavaScriptu. Włącz go dla tej witryny i odśwież stronę.","enter":"Enter","delete":"Usuń","boardLabel":"Plansza {n} z {total}","tileHit":"{letter}, dobrze","tileNear":"{letter}, złe miejsce","tileMiss":"{letter}, nie ma w słowie","puzzleLabel":"Zagadka nr {n}. Planszy: {total}, prób: {guesses}.","guessesLeftOne":"Pozostało prób: {n}.","guessesLeftMany":"Pozostało prób: {n}.","wordListFailed":"Nie udało się wczytać listy słów. Odśwież stronę i spróbuj ponownie.","notEnough":"Za mało liter","notInList":"Nie ma na liście słów","announceGuess":"Próba {n} z {limit}. Rozwiązane plansze: {solved} z {total}.","newGameStarted":"Rozpoczęto nową grę.","sure":"Na pewno? Dotknij jeszcze raz","resultTitle":"Wynik","resultWon":"Rozwiązano wszystkie 8 plansz","resultLost":"Koniec prób","resultWonText":"Potrzebowano prób: {n} z {max}. Wynik {points} ({better} znaczy lepiej).","resultLostText":"Rozwiązane plansze: {solved} z {total}. Wynik {points} ({better} znaczy lepiej).","missingUnder":"Brakujące słowa widać teraz pod ich planszami.","betterLower":"mniej","nextPuzzle":"Następna dzienna zagadka za {h} godz. {m} min.","shareButton":"Udostępnij wynik","playAgain":"Zagraj jeszcze raz","copied":"Skopiowano wynik","copyFailed":"Nie udało się skopiować. Zaznacz tekst powyżej i skopiuj go ręcznie.","shareUnlimited":"{name} ćwiczenia","shareUnlimitedEasy":"{name} ćwiczenia (łatwe)","scoreLower":"Wynik {points} (mniej znaczy lepiej)","unsolved":"Rozwiązano {solved} z {total}","meanings":"Co znaczy osiem słów","statsTitle":"Statystyki dzienne","statPlayed":"Rozegrane","statWon":"Wygrane","statStreak":"Seria","statBest":"Najlepsza seria","statsDist":"Liczba prób potrzebnych w wygranych grach","statsNote":"Statystyki są zapisane w tej przeglądarce. Wyczyszczenie danych witryny je zeruje.","settingsTitle":"Ustawienia","theme":"Motyw","themeAuto":"Jak w moim urządzeniu","themeLight":"Jasny","themeDark":"Ciemny","colorblind":"Kolory dla daltonistów (niebieski i pomarańczowy)","easy":"Łatwe ćwiczenia: 16 prób w grach ćwiczebnych","easyNote":"Łatwe ćwiczenia działają od następnej nowej gry. Dzienna zagadka zawsze ma 13 prób.","navLabel":"Główne","crumbHome":"Strona główna","crumbLabel":"Ścieżka nawigacji","footerNote":"Octordle Game to niezależna łamigłówka stworzona przez fanów. Nie jest powiązana z innymi stronami Octordle, z Wordle ani z The New York Times.","linkPrivacy":"Polityka prywatności","linkContact":"Kontakt","unlimitedSub":"W każdej grze osiem nowych słów. Nic tu nie wlicza się do Twojej dziennej serii.","alsoIn":"Dostępne także po"}}</script>

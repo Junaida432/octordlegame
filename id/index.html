@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistik</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Permainan baru</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Permainan baru</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Pengaturan</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Bagikan hasil</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Main lagi</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Main lagi</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Gelap</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Warna untuk buta warna (biru dan oranye)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Latihan mudah: 16 tebakan di permainan latihan</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Latihan mudah berlaku mulai permainan baru berikutnya. Teka-teki harian selalu memakai 13 tebakan.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Latihan mudah: 16 tebakan di permainan latihan</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Latihan mudah berlaku mulai permainan baru berikutnya. Teka-teki harian selalu memakai 13 tebakan.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"id","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvwyz","keyboard":[["w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","c","v","b","n","m"]],"strings":{"skip":"Lewati ke konten","brandLabel":"Octordle, beranda","navDaily":"Harian","navUnlimited":"Latihan","navLanguages":"Bahasa","stats":"Statistik","newGame":"Permainan baru","settings":"Pengaturan","close":"Tutup","noscript":"Octordle memerlukan JavaScript. Aktifkan untuk situs ini lalu muat ulang halaman.","enter":"Enter","delete":"Hapus","boardLabel":"Papan {n} dari {total}","tileHit":"{letter}, benar","tileNear":"{letter}, salah posisi","tileMiss":"{letter}, tidak ada dalam kata","puzzleLabel":"Teka-teki no. {n}. {total} papan, {guesses} tebakan.","guessesLeftOne":"Sisa tebakan: {n}.","guessesLeftMany":"Sisa tebakan: {n}.","wordListFailed":"Daftar kata gagal dimuat. Muat ulang halaman untuk mencoba lagi.","notEnough":"Huruf kurang","notInList":"Tidak ada dalam daftar kata","announceGuess":"Tebakan {n} dari {limit}. {solved} dari {total} papan terpecahkan.","newGameStarted":"Permainan baru dimulai.","sure":"Yakin? Ketuk lagi","resultTitle":"Hasil","resultWon":"Kamu memecahkan semua 8 papan","resultLost":"Tebakan habis","resultWonText":"Kamu butuh {n} dari {max} tebakan. Skor {points} ({better} lebih baik).","resultLostText":"Kamu memecahkan {solved} dari {total} papan. Skor {points} ({better} lebih baik).","missingUnder":"Kata-kata yang belum terjawab kini tampil di bawah papannya.","betterLower":"lebih rendah","nextPuzzle":"Teka-teki harian berikutnya dalam {h} jam {m} menit.","shareButton":"Bagikan hasil","playAgain":"Main lagi","copied":"Hasil disalin","copyFailed":"Gagal menyalin. Pilih teks di atas lalu salin secara manual.","shareUnlimited":"{name} latihan","shareUnlimitedEasy":"{name} latihan (mudah)","scoreLower":"Skor {points} (lebih rendah lebih baik)","unsolved":"{solved} dari {total} terpecahkan","meanings":"Arti kedelapan kata","statsTitle":"Statistik harian","statPlayed":"Dimainkan","statWon":"Menang","statStreak":"Rentetan","statBest":"Rentetan terbaik","statsDist":"Tebakan yang dibutuhkan dalam permainan yang dimenangkan","statsNote":"Statistik disimpan di peramban ini. Menghapus data situs akan mengatur ulang statistik.","settingsTitle":"Pengaturan","theme":"Tema","themeAuto":"Sesuai perangkat saya","themeLight":"Terang","themeDark":"Gelap","colorblind":"Warna untuk buta warna (biru dan oranye)","easy":"Latihan mudah: 16 tebakan di permainan latihan","easyNote":"Latihan mudah berlaku mulai permainan baru berikutnya. Teka-teki harian selalu memakai 13 tebakan.","navLabel":"Utama","crumbHome":"Beranda","crumbLabel":"Jalur navigasi","footerNote":"Octordle Game adalah teka-teki independen buatan penggemar. Situs ini tidak berafiliasi dengan situs Octordle lain, Wordle, atau The New York Times.","linkPrivacy":"Kebijakan privasi","linkContact":"Kontak","unlimitedSub":"Delapan kata baru di setiap permainan. Tidak ada yang dihitung ke rentetan harianmu.","alsoIn":"Tersedia juga dalam"}}</script>

@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistika</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Nova igra</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Nova igra</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Postavke</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Podijeli rezultat</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Igraj ponovo</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Igraj ponovo</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Tamna</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Boje za daltoniste (plava i narandžasta)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Lagana vježba: 16 pokušaja u igrama za vježbu</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Lagana vježba važi od vaše sljedeće nove igre. Dnevna zagonetka uvijek ima 13 pokušaja.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Lagana vježba: 16 pokušaja u igrama za vježbu</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Lagana vježba važi od vaše sljedeće nove igre. Dnevna zagonetka uvijek ima 13 pokušaja.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"bs","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvz","keyboard":[["e","r","t","z","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["c","v","b","n","m"]],"strings":{"skip":"Idi na sadržaj","brandLabel":"Octordle, početna","navDaily":"Dnevna","navUnlimited":"Vježba","navLanguages":"Jezici","stats":"Statistika","newGame":"Nova igra","settings":"Postavke","close":"Zatvori","noscript":"Octordle treba JavaScript. Uključite ga za ovu stranicu i ponovo učitajte stranicu.","enter":"Enter","delete":"Obriši","boardLabel":"Ploča {n} od {total}","tileHit":"{letter}, tačno","tileNear":"{letter}, pogrešno mjesto","tileMiss":"{letter}, nema u riječi","puzzleLabel":"Zagonetka br. {n}. Ploča: {total}, pokušaja: {guesses}.","guessesLeftOne":"Preostalo pokušaja: {n}.","guessesLeftMany":"Preostalo pokušaja: {n}.","wordListFailed":"Lista riječi se nije učitala. Ponovo učitajte stranicu i pokušajte opet.","notEnough":"Premalo slova","notInList":"Nema na listi riječi","announceGuess":"Pokušaj {n} od {limit}. Riješenih ploča: {solved} od {total}.","newGameStarted":"Nova igra je počela.","sure":"Sigurno? Dodirnite ponovo","resultTitle":"Rezultat","resultWon":"Riješili ste svih 8 ploča","resultLost":"Nema više pokušaja","resultWonText":"Trebalo vam je pokušaja: {n} od {max}. Bodovi {points} ({better} je bolje).","resultLostText":"Riješenih ploča: {solved} od {total}. Bodovi {points} ({better} je bolje).","missingUnder":"Riječi koje su nedostajale sada se vide ispod njihovih ploča.","betterLower":"manje","nextPuzzle":"Sljedeća dnevna zagonetka za {h} h {m} min.","shareButton":"Podijeli rezultat","playAgain":"Igraj ponovo","copied":"Rezultat kopiran","copyFailed":"Kopiranje nije uspjelo. Označite tekst iznad i kopirajte ga ručno.","shareUnlimited":"{name} vježba","shareUnlimitedEasy":"{name} vježba (lako)","scoreLower":"Bodovi {points} (manje je bolje)","unsolved":"Riješeno {solved} od {total}","meanings":"Šta znači osam riječi","statsTitle":"Dnevna statistika","statPlayed":"Odigrano","statWon":"Pobjede","statStreak":"Niz","statBest":"Najbolji niz","statsDist":"Potrebni pokušaji u dobijenim igrama","statsNote":"Statistika se čuva u ovom pregledniku. Brisanjem podataka stranice se poništava.","settingsTitle":"Postavke","theme":"Tema","themeAuto":"Kao moj uređaj","themeLight":"Svijetla","themeDark":"Tamna","colorblind":"Boje za daltoniste (plava i narandžasta)","easy":"Lagana vježba: 16 pokušaja u igrama za vježbu","easyNote":"Lagana vježba važi od vaše sljedeće nove igre. Dnevna zagonetka uvijek ima 13 pokušaja.","navLabel":"Glavno","crumbHome":"Početna","crumbLabel":"Putanja","footerNote":"Octordle Game je nezavisna igra koju su napravili obožavatelji. Nije povezana s drugim Octordle stranicama, Wordleom niti s The New York Timesom.","linkPrivacy":"Pravila privatnosti","linkContact":"Kontakt","unlimitedSub":"Osam novih riječi u svakoj igri. Ništa se ovdje ne računa u vaš dnevni niz.","alsoIn":"Dostupno i na"}}</script>

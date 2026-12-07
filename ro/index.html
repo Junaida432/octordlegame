@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistici</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Joc nou</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Joc nou</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Setări</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Distribuie rezultatul</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Joacă din nou</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Joacă din nou</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Întunecată</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Culori pentru daltonism (albastru și portocaliu)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Exersare ușoară: 16 încercări în jocurile de exersare</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Exersarea ușoară se aplică de la următorul joc nou. Provocarea zilnică are mereu 13 încercări.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Exersare ușoară: 16 încercări în jocurile de exersare</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Exersarea ușoară se aplică de la următorul joc nou. Provocarea zilnică are mereu 13 încercări.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"ro","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvxyz","keyboard":[["e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","x","c","v","b","n","m"]],"strings":{"skip":"Sari la conținut","brandLabel":"Octordle, pagina principală","navDaily":"Zilnic","navUnlimited":"Exersare","navLanguages":"Limbi","stats":"Statistici","newGame":"Joc nou","settings":"Setări","close":"Închide","noscript":"Octordle are nevoie de JavaScript. Activează-l pentru acest site și reîncarcă pagina.","enter":"Enter","delete":"Șterge","boardLabel":"Tabla {n} din {total}","tileHit":"{letter}, corectă","tileNear":"{letter}, loc greșit","tileMiss":"{letter}, nu se află în cuvânt","puzzleLabel":"Provocarea nr. {n}. {total} table, {guesses} încercări.","guessesLeftOne":"Mai ai {n} încercare.","guessesLeftMany":"Mai ai {n} încercări.","wordListFailed":"Lista de cuvinte nu s-a încărcat. Reîncarcă pagina și încearcă din nou.","notEnough":"Prea puține litere","notInList":"Nu se află în lista de cuvinte","announceGuess":"Încercarea {n} din {limit}. {solved} din {total} table rezolvate.","newGameStarted":"A început un joc nou.","sure":"Sigur? Atinge din nou","resultTitle":"Rezultat","resultWon":"Ai rezolvat toate cele 8 table","resultLost":"Nu mai ai încercări","resultWonText":"Ai avut nevoie de {n} din {max} încercări. Scor {points} ({better} e mai bine).","resultLostText":"Ai rezolvat {solved} din {total} table. Scor {points} ({better} e mai bine).","missingUnder":"Cuvintele care lipseau apar acum sub tablele lor.","betterLower":"mai puțin","nextPuzzle":"Următoarea provocare zilnică peste {h} h {m} min.","shareButton":"Distribuie rezultatul","playAgain":"Joacă din nou","copied":"Rezultat copiat","copyFailed":"Copierea a eșuat. Selectează textul de mai sus și copiază-l manual.","shareUnlimited":"{name} exersare","shareUnlimitedEasy":"{name} exersare (ușor)","scoreLower":"Scor {points} (mai puțin e mai bine)","unsolved":"{solved} din {total} rezolvate","meanings":"Ce înseamnă cele opt cuvinte","statsTitle":"Statistici zilnice","statPlayed":"Jucate","statWon":"Câștigate","statStreak":"Serie","statBest":"Cea mai bună serie","statsDist":"Încercări necesare în jocurile câștigate","statsNote":"Statisticile rămân în acest browser. Dacă ștergi datele site-ului, se resetează.","settingsTitle":"Setări","theme":"Temă","themeAuto":"Ca dispozitivul meu","themeLight":"Luminoasă","themeDark":"Întunecată","colorblind":"Culori pentru daltonism (albastru și portocaliu)","easy":"Exersare ușoară: 16 încercări în jocurile de exersare","easyNote":"Exersarea ușoară se aplică de la următorul joc nou. Provocarea zilnică are mereu 13 încercări.","navLabel":"Principal","crumbHome":"Pagina principală","crumbLabel":"Calea de navigare","footerNote":"Octordle Game este un joc independent, făcut de pasionați. Nu are legătură cu alte site-uri Octordle, cu Wordle sau cu The New York Times.","linkPrivacy":"Politica de confidențialitate","linkContact":"Contact","unlimitedSub":"Opt cuvinte noi în fiecare joc. Nimic de aici nu se numără în seria ta zilnică.","alsoIn":"Disponibil și în"}}</script>

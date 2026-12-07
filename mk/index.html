@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Статистика</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Нова игра</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Нова игра</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Поставки</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Сподели го резултатот</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Играј пак</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Играј пак</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Темна</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Бои за далтонисти (сино и портокалово)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Лесна вежба: 16 обиди во игрите за вежба</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Лесната вежба важи од вашата следна нова игра. Дневната загатка секогаш има 13 обиди.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Лесна вежба: 16 обиди во игрите за вежба</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Лесната вежба важи од вашата следна нова игра. Дневната загатка секогаш има 13 обиди.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"mk","dir":"ltr","fold":"none","foldMap":"","alphabet":"абвгдежзиклмнопрстуфхцчшѓѕјљњќџ","keyboard":[["а","б","в","г","д","ѓ","е","ж","з","ѕ","и"],["ј","к","л","љ","м","н","њ","о","п","р","с"],["т","ќ","у","ф","х","ц","ч","џ","ш"]],"strings":{"skip":"Оди на содржината","brandLabel":"Octordle, почетна","navDaily":"Дневна","navUnlimited":"Вежба","navLanguages":"Јазици","stats":"Статистика","newGame":"Нова игра","settings":"Поставки","close":"Затвори","noscript":"Octordle бара JavaScript. Вклучете го за оваа страница и повторно вчитајте ја страницата.","enter":"Внеси","delete":"Избриши","boardLabel":"Табла {n} од {total}","tileHit":"{letter}, точно","tileNear":"{letter}, погрешно место","tileMiss":"{letter}, нема во зборот","puzzleLabel":"Загатка бр. {n}. Табли: {total}, обиди: {guesses}.","guessesLeftOne":"Преостануваат обиди: {n}.","guessesLeftMany":"Преостануваат обиди: {n}.","wordListFailed":"Листата со зборови не се вчита. Повторно вчитајте ја страницата и обидете се пак.","notEnough":"Нема доволно букви","notInList":"Го нема во листата со зборови","announceGuess":"Обид {n} од {limit}. Решени табли: {solved} од {total}.","newGameStarted":"Започна нова игра.","sure":"Сигурни ли сте? Допрете повторно","resultTitle":"Резултат","resultWon":"Ги решивте сите 8 табли","resultLost":"Обидите се потрошија","resultWonText":"Ви требаа обиди: {n} од {max}. Поени: {points} ({better} е подобро).","resultLostText":"Решени табли: {solved} од {total}. Поени: {points} ({better} е подобро).","missingUnder":"Зборовите што недостасуваа сега се гледаат под нивните табли.","betterLower":"помалку","nextPuzzle":"Следната дневна загатка по {h} ч {m} мин.","shareButton":"Сподели го резултатот","playAgain":"Играј пак","copied":"Резултатот е копиран","copyFailed":"Копирањето не успеа. Означете го текстот погоре и копирајте го рачно.","shareUnlimited":"{name}, вежба","shareUnlimitedEasy":"{name}, вежба (лесно)","scoreLower":"Поени: {points} (помалку е подобро)","unsolved":"Решени {solved} од {total}","meanings":"Што значат осумте збора","statsTitle":"Дневна статистика","statPlayed":"Одиграни","statWon":"Победи","statStreak":"Низа","statBest":"Најдобра низа","statsDist":"Потребни обиди во добиените игри","statsNote":"Статистиката се чува во овој прелистувач. Ако ги избришете податоците на страницата, се ресетира.","settingsTitle":"Поставки","theme":"Тема","themeAuto":"Како мојот уред","themeLight":"Светла","themeDark":"Темна","colorblind":"Бои за далтонисти (сино и портокалово)","easy":"Лесна вежба: 16 обиди во игрите за вежба","easyNote":"Лесната вежба важи од вашата следна нова игра. Дневната загатка секогаш има 13 обиди.","navLabel":"Главно","crumbHome":"Почетна","crumbLabel":"Навигациска патека","footerNote":"Octordle Game е независна игра направена од љубители. Не е поврзана со други страници на Octordle, со Wordle или со The New York Times.","linkPrivacy":"Политика за приватност","linkContact":"Контакт","unlimitedSub":"Во секоја игра осум нови зборови. Ништо од ова не се брои во вашата дневна низа.","alsoIn":"Достапно и на јазиците"}}</script>

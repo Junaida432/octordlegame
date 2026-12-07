@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistik</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Nytt spel</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Nytt spel</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Inställningar</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Dela resultatet</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Spela igen</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Spela igen</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Mörkt</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Färger för färgblindhet (blått och orange)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Lätt övning: 16 gissningar i övningsspel</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Lätt övning gäller från ditt nästa nya spel. Det dagliga pusslet har alltid 13 gissningar.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Lätt övning: 16 gissningar i övningsspel</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Lätt övning gäller från ditt nästa nya spel. Det dagliga pusslet har alltid 13 gissningar.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"sv","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvwxyz","keyboard":[["w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","x","c","v","b","n","m"]],"strings":{"skip":"Hoppa till innehållet","brandLabel":"Octordle, startsida","navDaily":"Dagligt","navUnlimited":"Övning","navLanguages":"Språk","stats":"Statistik","newGame":"Nytt spel","settings":"Inställningar","close":"Stäng","noscript":"Octordle kräver JavaScript. Slå på det för den här webbplatsen och ladda om sidan.","enter":"Enter","delete":"Radera","boardLabel":"Bräde {n} av {total}","tileHit":"{letter}, rätt","tileNear":"{letter}, fel plats","tileMiss":"{letter}, finns inte i ordet","puzzleLabel":"Pussel nr {n}. {total} brädor, {guesses} gissningar.","guessesLeftOne":"{n} gissning kvar.","guessesLeftMany":"{n} gissningar kvar.","wordListFailed":"Ordlistan laddades inte. Ladda om sidan och försök igen.","notEnough":"För få bokstäver","notInList":"Finns inte i ordlistan","announceGuess":"Gissning {n} av {limit}. {solved} av {total} brädor lösta.","newGameStarted":"Nytt spel har startat.","sure":"Säker? Tryck en gång till","resultTitle":"Resultat","resultWon":"Du löste alla 8 brädor","resultLost":"Slut på gissningar","resultWonText":"Du behövde {n} av {max} gissningar. Poäng {points} ({better} är bättre).","resultLostText":"Du löste {solved} av {total} brädor. Poäng {points} ({better} är bättre).","missingUnder":"De saknade orden visas nu under sina brädor.","betterLower":"lägre","nextPuzzle":"Nästa dagliga pussel om {h} tim {m} min.","shareButton":"Dela resultatet","playAgain":"Spela igen","copied":"Resultatet kopierades","copyFailed":"Kopieringen misslyckades. Markera texten ovan och kopiera den för hand.","shareUnlimited":"{name} övning","shareUnlimitedEasy":"{name} övning (lätt)","scoreLower":"Poäng {points} (lägre är bättre)","unsolved":"{solved} av {total} lösta","meanings":"Vad de åtta orden betyder","statsTitle":"Daglig statistik","statPlayed":"Spelade","statWon":"Vunna","statStreak":"Svit","statBest":"Bästa svit","statsDist":"Gissningar som behövdes i vunna spel","statsNote":"Statistiken sparas i den här webbläsaren. Rensar du webbplatsdata nollställs den.","settingsTitle":"Inställningar","theme":"Tema","themeAuto":"Som min enhet","themeLight":"Ljust","themeDark":"Mörkt","colorblind":"Färger för färgblindhet (blått och orange)","easy":"Lätt övning: 16 gissningar i övningsspel","easyNote":"Lätt övning gäller från ditt nästa nya spel. Det dagliga pusslet har alltid 13 gissningar.","navLabel":"Huvudmeny","crumbHome":"Startsida","crumbLabel":"Sökväg","footerNote":"Octordle Game är ett oberoende pussel gjort av fans. Det har ingen koppling till andra Octordle-sajter, Wordle eller The New York Times.","linkPrivacy":"Integritetspolicy","linkContact":"Kontakt","unlimitedSub":"Åtta nya ord i varje spel. Inget här räknas mot din dagliga svit.","alsoIn":"Finns även på"}}</script>

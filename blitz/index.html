@@ -64,15 +64,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Stats</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">New game</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>New game</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Settings</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick">Pick a past puzzle</label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -96,7 +91,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Share result</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Play again</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Play again</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>

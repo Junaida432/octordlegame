@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Estatísticas</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Nova partida</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Nova partida</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Axustes</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Compartir resultado</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Xogar de novo</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Xogar de novo</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Escuro</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Cores para daltonismo (azul e laranxa)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Práctica fácil: 16 intentos nas partidas de práctica</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">A práctica fácil aplícase desde a túa próxima partida nova. O reto diario sempre usa 13 intentos.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Práctica fácil: 16 intentos nas partidas de práctica</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>A práctica fácil aplícase desde a túa próxima partida nova. O reto diario sempre usa 13 intentos.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"gl","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghiklmnopqrstuvxyz","keyboard":[["q","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","k","l"],["z","x","c","v","b","n","m"]],"strings":{"skip":"Saltar ao contido","brandLabel":"Octordle, inicio","navDaily":"Diario","navUnlimited":"Práctica","navLanguages":"Idiomas","stats":"Estatísticas","newGame":"Nova partida","settings":"Axustes","close":"Pechar","noscript":"Octordle necesita JavaScript. Actívao para este sitio e recarga a páxina.","enter":"Intro","delete":"Borrar","boardLabel":"Taboleiro {n} de {total}","tileHit":"{letter}, correcta","tileNear":"{letter}, lugar equivocado","tileMiss":"{letter}, non está na palabra","puzzleLabel":"Reto n.º {n}. {total} taboleiros, {guesses} intentos.","guessesLeftOne":"Queda {n} intento.","guessesLeftMany":"Quedan {n} intentos.","wordListFailed":"Non se cargou a lista de palabras. Recarga a páxina para tentalo de novo.","notEnough":"Faltan letras","notInList":"Non está na lista de palabras","announceGuess":"Intento {n} de {limit}. {solved} de {total} taboleiros resoltos.","newGameStarted":"Nova partida iniciada.","sure":"Seguro? Toca outra vez","resultTitle":"Resultado","resultWon":"Resolviches os 8 taboleiros","resultLost":"Sen intentos","resultWonText":"Precisaches {n} de {max} intentos. Puntuación {points} ({better} é mellor).","resultLostText":"Resolviches {solved} de {total} taboleiros. Puntuación {points} ({better} é mellor).","missingUnder":"As palabras que faltaban aparecen agora baixo os seus taboleiros.","betterLower":"menos","nextPuzzle":"Seguinte reto diario en {h} h {m} min.","shareButton":"Compartir resultado","playAgain":"Xogar de novo","copied":"Resultado copiado","copyFailed":"Non se puido copiar. Selecciona o texto de arriba e cópiao a man.","shareUnlimited":"{name} práctica","shareUnlimitedEasy":"{name} práctica (fácil)","scoreLower":"Puntuación {points} (menos é mellor)","unsolved":"{solved} de {total} resoltos","meanings":"Que significan as oito palabras","statsTitle":"Estatísticas diarias","statPlayed":"Partidas","statWon":"Gañadas","statStreak":"Racha","statBest":"Mellor racha","statsDist":"Intentos necesarios nas partidas gañadas","statsNote":"As estatísticas gárdanse neste navegador. Se borras os datos do sitio, reinícianse.","settingsTitle":"Axustes","theme":"Tema","themeAuto":"Como o meu dispositivo","themeLight":"Claro","themeDark":"Escuro","colorblind":"Cores para daltonismo (azul e laranxa)","easy":"Práctica fácil: 16 intentos nas partidas de práctica","easyNote":"A práctica fácil aplícase desde a túa próxima partida nova. O reto diario sempre usa 13 intentos.","navLabel":"Principal","crumbHome":"Inicio","crumbLabel":"Ruta de navegación","footerNote":"Octordle Game é un xogo independente feito por afeccionados. Non está afiliado a outros sitios de Octordle, a Wordle nin a The New York Times.","linkPrivacy":"Política de privacidade","linkContact":"Contacto","unlimitedSub":"Oito palabras novas en cada partida. Nada disto conta para a túa racha diaria.","alsoIn":"Tamén dispoñible en"}}</script>

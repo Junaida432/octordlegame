@@ -49,7 +49,7 @@ function setAttr(html, selectorRe, value) {
 /* ----- daily-hints ----- */
 {
   const title = `Octordle Hints Today #${today.n} (${today.short}): Clues &amp; Answers`;
-  const desc = `Octordle hints for today, puzzle #${today.n} (${today.short}): spoiler-free clues for all 8 boards, one at a time, plus today's answers, Sequence, Rescue, Chill and Extreme hints, and yesterday's words.`;
+  const desc = `Hints and answers for today's daily puzzle on OctordleGame.org, #${today.n} (${today.short}): spoiler-free clues for all 8 boards, one at a time, plus Sequence, Rescue, Chill and Extreme hints and yesterday's words.`;
   let s = hintsPage;
   s = setAttr(s, /(<title>)[^<]*(<\/title>)/, title);
   s = setAttr(s, /(<meta name="description" content=")[^"]*(")/, desc);
@@ -57,7 +57,7 @@ function setAttr(html, selectorRe, value) {
   s = setAttr(s, /(<meta property="og:description" content=")[^"]*(")/, desc);
   s = setAttr(s, /("dateModified":")[^"]*(")/, dateKey);
   s = setAttr(s, /(<section id="hints"[^>]*data-date=")[^"]*(")/, dateKey);
-  s = fill(s, 'lede', `Hints and answers for Octordle #${today.n}, ${today.long}.`);
+  s = fill(s, 'lede', `Get today's hints and answers for the independent daily puzzle on OctordleGame.org: Octordle #${today.n}, ${today.long}.`);
   s = fill(s, 'hints', hintsHTML(today, defs));
   s = fill(s, 'yesterday', yesterdayHTML(yesterday));
   write('daily-hints/index.html', s);

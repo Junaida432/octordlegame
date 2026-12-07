@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">آمار</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">بازی جدید</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>بازی جدید</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">تنظیمات</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>اشتراک‌گذاری نتیجه</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">دوباره بازی کنید</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>دوباره بازی کنید</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> تیره</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> رنگ‌ها برای کوررنگی (آبی و نارنجی)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> تمرین آسان: ۱۶ حدس در بازی‌های تمرینی</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">تمرین آسان از بازی جدید بعدی شما اعمال می‌شود. معمای روزانه همیشه ۱۳ حدس دارد.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> تمرین آسان: ۱۶ حدس در بازی‌های تمرینی</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>تمرین آسان از بازی جدید بعدی شما اعمال می‌شود. معمای روزانه همیشه ۱۳ حدس دارد.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"fa","dir":"rtl","fold":"arabic","foldMap":"","alphabet":"ءابتثجحخدذرزسشصضطظعغفقكلمنهويپچژگ","keyboard":[["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج","چ"],["ش","س","ب","ل","ا","ت","ن","م","گ","ء","ك","ي"],["ظ","ط","ز","ر","ذ","د","پ","و","ژ"]],"strings":{"skip":"پریدن به محتوا","brandLabel":"اکتوردل، صفحه اصلی","navDaily":"روزانه","navUnlimited":"تمرین","navLanguages":"زبان‌ها","stats":"آمار","newGame":"بازی جدید","settings":"تنظیمات","close":"بستن","noscript":"اکتوردل به جاوااسکریپت نیاز دارد. آن را برای این سایت فعال کنید و صفحه را دوباره بارگذاری کنید.","enter":"ورود","delete":"پاک کردن","boardLabel":"صفحه {n} از {total}","tileHit":"{letter}، درست","tileNear":"{letter}، جای اشتباه","tileMiss":"{letter}، در کلمه نیست","puzzleLabel":"معمای شماره {n}. صفحه‌ها: {total}، حدس‌ها: {guesses}.","guessesLeftOne":"حدس‌های باقی‌مانده: {n}.","guessesLeftMany":"حدس‌های باقی‌مانده: {n}.","wordListFailed":"فهرست کلمه‌ها بارگذاری نشد. صفحه را دوباره بارگذاری کنید و دوباره تلاش کنید.","notEnough":"حرف‌ها کافی نیست","notInList":"در فهرست کلمه‌ها نیست","announceGuess":"حدس {n} از {limit}. صفحه‌های حل‌شده: {solved} از {total}.","newGameStarted":"بازی جدید شروع شد.","sure":"مطمئن هستید؟ دوباره لمس کنید","resultTitle":"نتیجه","resultWon":"هر ۸ صفحه را حل کردید","resultLost":"حدس‌ها تمام شد","resultWonText":"به {n} حدس از {max} حدس نیاز داشتید. امتیاز {points} ({better} بهتر است).","resultLostText":"{solved} صفحه از {total} صفحه را حل کردید. امتیاز {points} ({better} بهتر است).","missingUnder":"کلمه‌های جاافتاده اکنون زیر صفحه‌های خودشان نمایش داده می‌شوند.","betterLower":"کمتر","nextPuzzle":"معمای روزانه بعدی تا {h} ساعت و {m} دقیقه دیگر.","shareButton":"اشتراک‌گذاری نتیجه","playAgain":"دوباره بازی کنید","copied":"نتیجه کپی شد","copyFailed":"کپی انجام نشد. متن بالا را انتخاب کنید و دستی کپی کنید.","shareUnlimited":"{name} تمرین","shareUnlimitedEasy":"{name} تمرین (آسان)","scoreLower":"امتیاز {points} (کمتر بهتر است)","unsolved":"{solved} از {total} حل شد","meanings":"معنی هشت کلمه","statsTitle":"آمار روزانه","statPlayed":"بازی‌شده","statWon":"برده","statStreak":"رشته","statBest":"بهترین رشته","statsDist":"حدس‌های لازم در بازی‌های برده‌شده","statsNote":"آمار در همین مرورگر ذخیره می‌شود. با پاک کردن داده‌های سایت بازنشانی می‌شود.","settingsTitle":"تنظیمات","theme":"پوسته","themeAuto":"مثل دستگاه من","themeLight":"روشن","themeDark":"تیره","colorblind":"رنگ‌ها برای کوررنگی (آبی و نارنجی)","easy":"تمرین آسان: ۱۶ حدس در بازی‌های تمرینی","easyNote":"تمرین آسان از بازی جدید بعدی شما اعمال می‌شود. معمای روزانه همیشه ۱۳ حدس دارد.","navLabel":"اصلی","crumbHome":"صفحه اصلی","crumbLabel":"مسیر صفحه","footerNote":"Octordle Game یک بازی مستقل است که طرفداران ساخته‌اند. ارتباطی با سایت‌های دیگر Octordle، با Wordle یا با The New York Times ندارد.","linkPrivacy":"سیاست حریم خصوصی","linkContact":"تماس","unlimitedSub":"در هر بازی هشت کلمه تازه است. هیچ‌چیز اینجا در رشته روزانه شما حساب نمی‌شود.","alsoIn":"همچنین به زبان‌های"}}</script>

@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistikk</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Nytt spill</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Nytt spill</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Innstillinger</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Del resultatet</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Spill igjen</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Spill igjen</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Mørkt</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Farger for fargeblinde (blått og oransje)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Lett øving: 16 forsøk i øvingsspill</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Lett øving gjelder fra ditt neste nye spill. Den daglige oppgaven har alltid 13 forsøk.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Lett øving: 16 forsøk i øvingsspill</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Lett øving gjelder fra ditt neste nye spill. Den daglige oppgaven har alltid 13 forsøk.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"nb","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvwxyzæ","keyboard":[["w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l","æ"],["z","x","c","v","b","n","m"]],"strings":{"skip":"Hopp til innholdet","brandLabel":"Octordle, forsiden","navDaily":"Daglig","navUnlimited":"Øving","navLanguages":"Språk","stats":"Statistikk","newGame":"Nytt spill","settings":"Innstillinger","close":"Lukk","noscript":"Octordle krever JavaScript. Slå det på for dette nettstedet og last inn siden på nytt.","enter":"Enter","delete":"Slett","boardLabel":"Brett {n} av {total}","tileHit":"{letter}, riktig","tileNear":"{letter}, feil plass","tileMiss":"{letter}, ikke i ordet","puzzleLabel":"Oppgave nr. {n}. {total} brett, {guesses} forsøk.","guessesLeftOne":"{n} forsøk igjen.","guessesLeftMany":"{n} forsøk igjen.","wordListFailed":"Ordlisten ble ikke lastet. Last inn siden på nytt for å prøve igjen.","notEnough":"For få bokstaver","notInList":"Ikke i ordlisten","announceGuess":"Forsøk {n} av {limit}. {solved} av {total} brett løst.","newGameStarted":"Nytt spill startet.","sure":"Sikker? Trykk igjen","resultTitle":"Resultat","resultWon":"Du løste alle 8 brettene","resultLost":"Tom for forsøk","resultWonText":"Du brukte {n} av {max} forsøk. Poeng {points} ({better} er bedre).","resultLostText":"Du løste {solved} av {total} brett. Poeng {points} ({better} er bedre).","missingUnder":"De manglende ordene vises nå under brettene sine.","betterLower":"lavere","nextPuzzle":"Neste daglige oppgave om {h} t {m} min.","shareButton":"Del resultatet","playAgain":"Spill igjen","copied":"Resultatet er kopiert","copyFailed":"Kopieringen mislyktes. Marker teksten over og kopier den for hånd.","shareUnlimited":"{name} øving","shareUnlimitedEasy":"{name} øving (lett)","scoreLower":"Poeng {points} (lavere er bedre)","unsolved":"{solved} av {total} løst","meanings":"Hva de åtte ordene betyr","statsTitle":"Daglig statistikk","statPlayed":"Spilt","statWon":"Vunnet","statStreak":"Rekke","statBest":"Beste rekke","statsDist":"Forsøk som trengtes i vunne spill","statsNote":"Statistikken lagres i denne nettleseren. Sletter du nettstedets data, nullstilles den.","settingsTitle":"Innstillinger","theme":"Tema","themeAuto":"Som enheten min","themeLight":"Lyst","themeDark":"Mørkt","colorblind":"Farger for fargeblinde (blått og oransje)","easy":"Lett øving: 16 forsøk i øvingsspill","easyNote":"Lett øving gjelder fra ditt neste nye spill. Den daglige oppgaven har alltid 13 forsøk.","navLabel":"Hovedmeny","crumbHome":"Forsiden","crumbLabel":"Brødsmulesti","footerNote":"Octordle Game er en uavhengig oppgave laget av fans. Den har ingen tilknytning til andre Octordle-nettsteder, Wordle eller The New York Times.","linkPrivacy":"Personvernerklæring","linkContact":"Kontakt","unlimitedSub":"Åtte nye ord i hvert spill. Ingenting her teller med i din daglige rekke.","alsoIn":"Finnes også på"}}</script>

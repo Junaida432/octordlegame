@@ -64,15 +64,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Stadegoù</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">C'hoari nevez</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>C'hoari nevez</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Arventennoù</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -96,7 +91,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Rannañ an disoc'h</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">C'hoari en-dro</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>C'hoari en-dro</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -120,8 +115,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Teñval</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Livioù evit ar re dall-liv (glas ha orañjez)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Deskadur aes: 16 taol-arnod er c'hoarioù deskadur</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Ar deskadur aes a dalv adalek ho c'hoari nevez a-benn. An enigenn pemdeziek he deus atav 13 taol-arnod.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Deskadur aes: 16 taol-arnod er c'hoarioù deskadur</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Ar deskadur aes a dalv adalek ho c'hoari nevez a-benn. An enigenn pemdeziek he deus atav 13 taol-arnod.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"br","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvwyz","keyboard":[["w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","c","v","b","n","m"]],"strings":{"skip":"Mont d'an endalc'hadur","brandLabel":"Octordle, degemer","navDaily":"Pemdeziek","navUnlimited":"Deskadur","navLanguages":"Yezhoù","stats":"Stadegoù","newGame":"C'hoari nevez","settings":"Arventennoù","close":"Serriñ","noscript":"Octordle en deus ezhomm eus JavaScript. Enaouit anezhañ evit al lec'hienn-mañ hag adkargit ar bajenn.","enter":"Enankañ","delete":"Diverkañ","boardLabel":"Taolenn {n} war {total}","tileHit":"{letter}, mat","tileNear":"{letter}, plas fall","tileMiss":"{letter}, n'emañ ket er ger","puzzleLabel":"Enigenn niv. {n}. Taolennoù: {total}, taol-arnod: {guesses}.","guessesLeftOne":"Taol-arnod chomet: {n}.","guessesLeftMany":"Taol-arnod chomet: {n}.","wordListFailed":"Ne oa ket bet karget roll ar gerioù. Adkargit ar bajenn ha klaskit en-dro.","notEnough":"Re nebeut a lizherennoù","notInList":"N'emañ ket e roll ar gerioù","announceGuess":"Taol-arnod {n} war {limit}. Taolennoù diskoulmet: {solved} war {total}.","newGameStarted":"Un ho c'hoari nevez a zo kroget.","sure":"Sur oc'h? Stokit en-dro","resultTitle":"Disoc'h","resultWon":"Diskoulmet hoc'h eus an 8 taolenn","resultLost":"Echu an taol-arnod","resultWonText":"Ezhomm ho poa eus {n} taol-arnod war {max}. Priziadenn {points} ({better} zo gwelloc'h).","resultLostText":"Diskoulmet hoc'h eus {solved} taolenn war {total}. Priziadenn {points} ({better} zo gwelloc'h).","missingUnder":"Ar gerioù a vank a zo gwelet bremañ dindan o zaolennoù.","betterLower":"nebeutoc'h","nextPuzzle":"Enigenn pemdeziek a-benn {h} eur {m} min.","shareButton":"Rannañ an disoc'h","playAgain":"C'hoari en-dro","copied":"Disoc'h eilet","copyFailed":"C'hwitet en deus an eilañ. Diuzit an destenn a-us hag eilit anezhi gant an dorn.","shareUnlimited":"{name} deskadur","shareUnlimitedEasy":"{name} deskadur (aes)","scoreLower":"Priziadenn {points} (nebeutoc'h zo gwelloc'h)","unsolved":"{solved} war {total} diskoulmet","meanings":"Ar pezh a dalv an eizh ger","statsTitle":"Stadegoù pemdeziek","statPlayed":"C'hoariet","statWon":"Gounezet","statStreak":"Steudad","statBest":"Steudad gwellañ","statsDist":"Taol-arnod ret er C'hoarioù gounezet","statsNote":"Ar stadegoù a chom er furcher-mañ. Ma tiverkit roadennoù al lec'hienn e vezont adderaouekaet.","settingsTitle":"Arventennoù","theme":"Danvez","themeAuto":"Evel ma trepied","themeLight":"Sklaer","themeDark":"Teñval","colorblind":"Livioù evit ar re dall-liv (glas ha orañjez)","easy":"Deskadur aes: 16 taol-arnod er c'hoarioù deskadur","easyNote":"Ar deskadur aes a dalv adalek ho c'hoari nevez a-benn. An enigenn pemdeziek he deus atav 13 taol-arnod.","navLabel":"Pennañ","crumbHome":"Degemer","crumbLabel":"Hent ar merdeiñ","footerNote":"Octordle Game zo ur c'hoari dizalc'h graet gant ar re a gar. N'eo ket stag ouzh lec'hiennoù Octordle all, ouzh Wordle nag ouzh The New York Times.","linkPrivacy":"Politikerezh prevezded","linkContact":"Darempred","unlimitedSub":"Eizh ger nevez e pep c'hoari. Netra amañ ne gont evit ho steudad pemdeziek.","alsoIn":"Hegerz ivez e"}}</script>

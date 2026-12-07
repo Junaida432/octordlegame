@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Статистика</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Нова игра</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Нова игра</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Настройки</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Сподели резултата</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Играй отново</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Играй отново</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Тъмна</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Цветове за далтонисти (синьо и оранжево)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Лесна тренировка: 16 опита в тренировъчните игри</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Лесната тренировка важи от следващата ви нова игра. Дневната загадка винаги има 13 опита.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Лесна тренировка: 16 опита в тренировъчните игри</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Лесната тренировка важи от следващата ви нова игра. Дневната загадка винаги има 13 опита.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"bg","dir":"ltr","fold":"none","foldMap":"","alphabet":"абвгдежзийклмнопрстуфхцчшщъюя","keyboard":[["а","б","в","г","д","е","ж","з","и","й"],["к","л","м","н","о","п","р","с","т","у"],["ф","х","ц","ч","ш","щ","ъ","ю","я"]],"strings":{"skip":"Към съдържанието","brandLabel":"Octordle, начало","navDaily":"Дневна","navUnlimited":"Тренировка","navLanguages":"Езици","stats":"Статистика","newGame":"Нова игра","settings":"Настройки","close":"Затвори","noscript":"Octordle изисква JavaScript. Включете го за този сайт и презаредете страницата.","enter":"Въвеждане","delete":"Изтрий","boardLabel":"Поле {n} от {total}","tileHit":"{letter}, вярно","tileNear":"{letter}, грешно място","tileMiss":"{letter}, няма я в думата","puzzleLabel":"Загадка № {n}. Полета: {total}, опита: {guesses}.","guessesLeftOne":"Остават опити: {n}.","guessesLeftMany":"Остават опити: {n}.","wordListFailed":"Списъкът с думи не се зареди. Презаредете страницата и опитайте отново.","notEnough":"Няма достатъчно букви","notInList":"Няма я в списъка с думи","announceGuess":"Опит {n} от {limit}. Решени полета: {solved} от {total}.","newGameStarted":"Започна нова игра.","sure":"Сигурни ли сте? Докоснете пак","resultTitle":"Резултат","resultWon":"Решихте всичките 8 полета","resultLost":"Опитите свършиха","resultWonText":"Трябваха ви опити: {n} от {max}. Точки: {points} ({better} е по-добре).","resultLostText":"Решени полета: {solved} от {total}. Точки: {points} ({better} е по-добре).","missingUnder":"Липсващите думи вече се виждат под техните полета.","betterLower":"по-малко","nextPuzzle":"Следващата дневна загадка след {h} ч {m} мин.","shareButton":"Сподели резултата","playAgain":"Играй отново","copied":"Резултатът е копиран","copyFailed":"Копирането не успя. Маркирайте текста по-горе и го копирайте ръчно.","shareUnlimited":"{name}, тренировка","shareUnlimitedEasy":"{name}, тренировка (лесно)","scoreLower":"Точки: {points} (по-малко е по-добре)","unsolved":"Решени {solved} от {total}","meanings":"Какво означават осемте думи","statsTitle":"Дневна статистика","statPlayed":"Изиграни","statWon":"Победи","statStreak":"Серия","statBest":"Най-добра серия","statsDist":"Нужни опити в спечелените игри","statsNote":"Статистиката се пази в този браузър. Ако изчистите данните на сайта, тя се нулира.","settingsTitle":"Настройки","theme":"Тема","themeAuto":"Като устройството ми","themeLight":"Светла","themeDark":"Тъмна","colorblind":"Цветове за далтонисти (синьо и оранжево)","easy":"Лесна тренировка: 16 опита в тренировъчните игри","easyNote":"Лесната тренировка важи от следващата ви нова игра. Дневната загадка винаги има 13 опита.","navLabel":"Главно","crumbHome":"Начало","crumbLabel":"Навигационна пътека","footerNote":"Octordle Game е независима игра, направена от ентусиасти. Тя не е свързана с други сайтове на Octordle, с Wordle или с The New York Times.","linkPrivacy":"Политика за поверителност","linkContact":"Контакт","unlimitedSub":"Във всяка игра осем нови думи. Нищо от това не се брои към дневната ви серия.","alsoIn":"Достъпно и на езици"}}</script>

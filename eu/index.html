@@ -64,15 +64,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Estatistikak</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Joko berria</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Joko berria</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Ezarpenak</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -96,7 +91,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Partekatu emaitza</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Jokatu berriro</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Jokatu berriro</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -120,8 +115,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Iluna</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Kolore-itsutasunerako koloreak (urdina eta laranja)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Praktika erraza: 16 saiakera praktika-jokoetan</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Praktika erraza zure hurrengo joko berritik aurrera aplikatzen da. Eguneko erronkak beti 13 saiakera ditu.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Praktika erraza: 16 saiakera praktika-jokoetan</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Praktika erraza zure hurrengo joko berritik aurrera aplikatzen da. Eguneko erronkak beti 13 saiakera ditu.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"eu","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvwxyz","keyboard":[["w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","x","c","v","b","n","m"]],"strings":{"skip":"Joan edukira","brandLabel":"Octordle, hasiera","navDaily":"Egunekoa","navUnlimited":"Praktika","navLanguages":"Hizkuntzak","stats":"Estatistikak","newGame":"Joko berria","settings":"Ezarpenak","close":"Itxi","noscript":"Octordle-k JavaScript behar du. Aktibatu gune honetarako eta kargatu berriro orria.","enter":"Sartu","delete":"Ezabatu","boardLabel":"{n}. taula, {total} taulatik","tileHit":"{letter}, zuzena","tileNear":"{letter}, toki okerra","tileMiss":"{letter}, ez dago hitzean","puzzleLabel":"{n}. erronka. Taulak: {total}, saiakerak: {guesses}.","guessesLeftOne":"Geratzen diren saiakerak: {n}.","guessesLeftMany":"Geratzen diren saiakerak: {n}.","wordListFailed":"Hitz-zerrenda ez da kargatu. Kargatu berriro orria eta saiatu berriz.","notEnough":"Letra gutxiegi","notInList":"Ez dago hitz-zerrendan","announceGuess":"{n}. saiakera, {limit} saiakeratik. Ebatzitako taulak: {solved}/{total}.","newGameStarted":"Joko berria hasi da.","sure":"Ziur? Ukitu berriro","resultTitle":"Emaitza","resultWon":"8 taulak ebatzi dituzu","resultLost":"Saiakerarik ez","resultWonText":"{n} saiakera behar izan dituzu {max} saiakeratik. Puntuak {points} ({better} hobe).","resultLostText":"Ebatzitako taulak: {solved}/{total}. Puntuak {points} ({better} hobe).","missingUnder":"Falta ziren hitzak orain beren taulen azpian ageri dira.","betterLower":"gutxiago","nextPuzzle":"Hurrengo eguneko erronka {h} ordu eta {m} minutu barru.","shareButton":"Partekatu emaitza","playAgain":"Jokatu berriro","copied":"Emaitza kopiatu da","copyFailed":"Kopiatzeak huts egin du. Hautatu goiko testua eta kopiatu eskuz.","shareUnlimited":"{name} praktika","shareUnlimitedEasy":"{name} praktika (erraza)","scoreLower":"Puntuak {points} (gutxiago hobe)","unsolved":"{solved}/{total} ebatzita","meanings":"Zer esan nahi duten zortzi hitzek","statsTitle":"Eguneko estatistikak","statPlayed":"Jokatuak","statWon":"Irabaziak","statStreak":"Segida","statBest":"Segida onena","statsDist":"Irabazitako jokoetan behar izandako saiakerak","statsNote":"Estatistikak nabigatzaile honetan gordetzen dira. Guneko datuak ezabatzen badituzu, berrezarri egiten dira.","settingsTitle":"Ezarpenak","theme":"Gaia","themeAuto":"Nire gailuaren berdina","themeLight":"Argia","themeDark":"Iluna","colorblind":"Kolore-itsutasunerako koloreak (urdina eta laranja)","easy":"Praktika erraza: 16 saiakera praktika-jokoetan","easyNote":"Praktika erraza zure hurrengo joko berritik aurrera aplikatzen da. Eguneko erronkak beti 13 saiakera ditu.","navLabel":"Nagusia","crumbHome":"Hasiera","crumbLabel":"Nabigazio-bidea","footerNote":"Octordle Game zaleek egindako joko independentea da. Ez du loturarik beste Octordle guneekin, Wordle-rekin edo The New York Times-ekin.","linkPrivacy":"Pribatutasun-politika","linkContact":"Kontaktua","unlimitedSub":"Zortzi hitz berri joko bakoitzean. Hemengo ezerk ez du zure eguneko segidan balio.","alsoIn":"Hizkuntza hauetan ere eskuragarri"}}</script>

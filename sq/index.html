@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistika</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Lojë e re</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Lojë e re</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Cilësimet</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Ndaje rezultatin</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Luaj sërish</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Luaj sërish</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> E errët</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Ngjyra për daltonizëm (blu dhe portokalli)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Stërvitje e lehtë: 16 provime në lojërat e stërvitjes</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Stërvitja e lehtë vlen nga loja jote e re e radhës. Enigma ditore ka gjithmonë 13 provime.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Stërvitje e lehtë: 16 provime në lojërat e stërvitjes</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Stërvitja e lehtë vlen nga loja jote e re e radhës. Enigma ditore ka gjithmonë 13 provime.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"sq","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnopqrstuvxyz","keyboard":[["q","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","x","c","v","b","n","m"]],"strings":{"skip":"Shko te përmbajtja","brandLabel":"Octordle, kreu","navDaily":"Ditore","navUnlimited":"Stërvitje","navLanguages":"Gjuhët","stats":"Statistika","newGame":"Lojë e re","settings":"Cilësimet","close":"Mbyll","noscript":"Octordle kërkon JavaScript. Aktivizoje për këtë faqe dhe rifresko faqen.","enter":"Enter","delete":"Fshi","boardLabel":"Tabela {n} nga {total}","tileHit":"{letter}, saktë","tileNear":"{letter}, vend i gabuar","tileMiss":"{letter}, nuk është në fjalë","puzzleLabel":"Enigma nr. {n}. Tabela: {total}, provime: {guesses}.","guessesLeftOne":"Provime të mbetura: {n}.","guessesLeftMany":"Provime të mbetura: {n}.","wordListFailed":"Lista e fjalëve nuk u ngarkua. Rifresko faqen dhe provo përsëri.","notEnough":"Shkronja të pamjaftueshme","notInList":"Nuk është në listën e fjalëve","announceGuess":"Provimi {n} nga {limit}. Tabela të zgjidhura: {solved} nga {total}.","newGameStarted":"Filloi një lojë e re.","sure":"Je i sigurt? Prek sërish","resultTitle":"Rezultati","resultWon":"I zgjidhe të 8 tabelat","resultLost":"Provimet mbaruan","resultWonText":"Të duhen provime: {n} nga {max}. Pikë {points} ({better} është më mirë).","resultLostText":"Zgjidhe tabela: {solved} nga {total}. Pikë {points} ({better} është më mirë).","missingUnder":"Fjalët që mungonin tani shfaqen poshtë tabelave të tyre.","betterLower":"më pak","nextPuzzle":"Enigma e radhës ditore pas {h} orë {m} min.","shareButton":"Ndaje rezultatin","playAgain":"Luaj sërish","copied":"Rezultati u kopjua","copyFailed":"Kopjimi dështoi. Zgjidh tekstin më sipër dhe kopjoje me dorë.","shareUnlimited":"{name} stërvitje","shareUnlimitedEasy":"{name} stërvitje (e lehtë)","scoreLower":"Pikë {points} (më pak është më mirë)","unsolved":"{solved} nga {total} të zgjidhura","meanings":"Çfarë kuptojnë tetë fjalët","statsTitle":"Statistikat ditore","statPlayed":"Të luajtura","statWon":"Të fituara","statStreak":"Seria","statBest":"Seria më e mirë","statsDist":"Provimet e nevojshme në lojërat e fituara","statsNote":"Statistikat ruhen në këtë shfletues. Nëse pastron të dhënat e faqes, ato rivendosen.","settingsTitle":"Cilësimet","theme":"Tema","themeAuto":"Si pajisja ime","themeLight":"E çelët","themeDark":"E errët","colorblind":"Ngjyra për daltonizëm (blu dhe portokalli)","easy":"Stërvitje e lehtë: 16 provime në lojërat e stërvitjes","easyNote":"Stërvitja e lehtë vlen nga loja jote e re e radhës. Enigma ditore ka gjithmonë 13 provime.","navLabel":"Kryesore","crumbHome":"Kreu","crumbLabel":"Shtegu i navigimit","footerNote":"Octordle Game është një lojë e pavarur e bërë nga adhuruesit. Nuk ka lidhje me faqe të tjera Octordle, me Wordle apo me The New York Times.","linkPrivacy":"Politika e privatësisë","linkContact":"Kontakt","unlimitedSub":"Tetë fjalë të reja në çdo lojë. Asgjë këtu nuk llogaritet në serinë tënde ditore.","alsoIn":"E disponueshme edhe në"}}</script>

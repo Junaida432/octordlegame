@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Статистика</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Нова гра</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Нова гра</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Налаштування</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Поділитися результатом</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Грати знову</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Грати знову</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Темна</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Кольори для дальтоніків (синій і помаранчевий)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Легке тренування: 16 спроб у тренувальних іграх</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Легке тренування діє з наступної нової гри. У щоденній загадці завжди 13 спроб.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Легке тренування: 16 спроб у тренувальних іграх</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Легке тренування діє з наступної нової гри. У щоденній загадці завжди 13 спроб.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"uk","dir":"ltr","fold":"none","foldMap":"","alphabet":"абвгдежзийклмнопрстуфхцчшщьюяєіїґ","keyboard":[["й","ц","у","к","е","н","г","ш","щ","з","х","ї"],["ф","і","в","а","п","р","о","л","д","ж","є"],["я","ч","с","м","и","т","ь","б","ю","ґ"]],"strings":{"skip":"Перейти до вмісту","brandLabel":"Octordle, головна","navDaily":"Щоденна","navUnlimited":"Тренування","navLanguages":"Мови","stats":"Статистика","newGame":"Нова гра","settings":"Налаштування","close":"Закрити","noscript":"Octordle потребує JavaScript. Увімкніть його для цього сайту й перезавантажте сторінку.","enter":"Ввід","delete":"Стерти","boardLabel":"Поле {n} з {total}","tileHit":"{letter}, правильно","tileNear":"{letter}, не на своєму місці","tileMiss":"{letter}, немає в слові","puzzleLabel":"Загадка № {n}. Полів: {total}, спроб: {guesses}.","guessesLeftOne":"Залишилось спроб: {n}.","guessesLeftMany":"Залишилось спроб: {n}.","wordListFailed":"Список слів не завантажився. Перезавантажте сторінку й спробуйте ще раз.","notEnough":"Не вистачає літер","notInList":"Немає у списку слів","announceGuess":"Спроба {n} з {limit}. Розв'язано полів: {solved} з {total}.","newGameStarted":"Нова гра почалася.","sure":"Певні? Торкніться ще раз","resultTitle":"Результат","resultWon":"Ви розв'язали всі 8 полів","resultLost":"Спроби закінчилися","resultWonText":"Знадобилося спроб: {n} з {max}. Очки: {points} (чим {better}, тим краще).","resultLostText":"Розв'язано полів: {solved} з {total}. Очки: {points} (чим {better}, тим краще).","missingUnder":"Відсутні слова тепер показано під їхніми полями.","betterLower":"менше","nextPuzzle":"Наступна щоденна загадка за {h} год {m} хв.","shareButton":"Поділитися результатом","playAgain":"Грати знову","copied":"Результат скопійовано","copyFailed":"Не вдалося скопіювати. Виділіть текст вище й скопіюйте його вручну.","shareUnlimited":"{name}, тренування","shareUnlimitedEasy":"{name}, тренування (легко)","scoreLower":"Очки: {points} (чим менше, тим краще)","unsolved":"Розв'язано {solved} з {total}","meanings":"Що означають вісім слів","statsTitle":"Щоденна статистика","statPlayed":"Зіграно","statWon":"Перемог","statStreak":"Серія","statBest":"Найкраща серія","statsDist":"Скільки спроб знадобилося у виграних іграх","statsNote":"Статистика зберігається в цьому браузері. Якщо очистити дані сайту, вона обнулиться.","settingsTitle":"Налаштування","theme":"Тема","themeAuto":"Як на пристрої","themeLight":"Світла","themeDark":"Темна","colorblind":"Кольори для дальтоніків (синій і помаранчевий)","easy":"Легке тренування: 16 спроб у тренувальних іграх","easyNote":"Легке тренування діє з наступної нової гри. У щоденній загадці завжди 13 спроб.","navLabel":"Головне","crumbHome":"Головна","crumbLabel":"Навігаційний ланцюжок","footerNote":"Octordle Game: незалежна гра, створена ентузіастами. Вона не пов'язана з іншими сайтами Octordle, з Wordle і з The New York Times.","linkPrivacy":"Політика конфіденційності","linkContact":"Контакти","unlimitedSub":"У кожній грі вісім нових слів. Нічого з цього не йде до вашої щоденної серії.","alsoIn":"Також доступно мовами"}}</script>

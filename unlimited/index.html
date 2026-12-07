@@ -63,16 +63,10 @@
       <p class="sub status" id="guess-status"></p>
     </div>
     <div class="tools">
-      <button type="button" class="tool" data-open="stats" data-only="daily">Stats</button>
       <button type="button" class="tool" data-new-game data-only="unlimited">New game</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Settings</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick">Pick a past puzzle</label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -98,16 +92,7 @@
       <button type="button" class="btn" id="btn-share" autofocus>Share result</button>
       <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Play again</button>
     </div>
-    <p class="muted" id="next-puzzle" data-only="daily"></p>
-  </dialog>
-
-  <dialog id="dlg-stats" aria-labelledby="stats-title">
-    <button type="button" class="close" data-close aria-label="Close">&times;</button>
-    <h2 id="stats-title">Daily stats</h2>
-    <div class="stat-row" id="stat-row"></div>
-    <h3 class="sr-only">Guesses needed in won games</h3>
-    <ul class="dist" id="stat-dist"></ul>
-    <p class="muted">Stats live in this browser. Clearing site data resets them.</p>
+    <p class="muted" id="next-puzzle" data-only="daily" hidden></p>
   </dialog>
 
   <dialog id="dlg-settings" aria-labelledby="settings-title">

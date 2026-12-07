@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistika</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Jauna spēle</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Jauna spēle</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Iestatījumi</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Kopīgot rezultātu</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Spēlēt vēlreiz</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Spēlēt vēlreiz</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Tumšs</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Krāsas krāsu aklajiem (zila un oranža)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Viegls treniņš: 16 mēģinājumi treniņa spēlēs</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Viegls treniņš darbojas no nākamās jaunās spēles. Dienas mīklā vienmēr ir 13 mēģinājumi.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Viegls treniņš: 16 mēģinājumi treniņa spēlēs</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Viegls treniņš darbojas no nākamās jaunās spēles. Dienas mīklā vienmēr ir 13 mēģinājumi.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"lv","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvz","keyboard":[["e","r","t","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","c","v","b","n","m"]],"strings":{"skip":"Pāriet uz saturu","brandLabel":"Octordle, sākums","navDaily":"Dienas","navUnlimited":"Treniņš","navLanguages":"Valodas","stats":"Statistika","newGame":"Jauna spēle","settings":"Iestatījumi","close":"Aizvērt","noscript":"Octordle nepieciešams JavaScript. Ieslēdziet to šai vietnei un pārlādējiet lapu.","enter":"Ievadīt","delete":"Dzēst","boardLabel":"Dēlis {n} no {total}","tileHit":"{letter}, pareizi","tileNear":"{letter}, nepareiza vieta","tileMiss":"{letter}, vārdā tās nav","puzzleLabel":"Mīkla nr. {n}. Dēļu: {total}, mēģinājumu: {guesses}.","guessesLeftOne":"Atlikuši mēģinājumi: {n}.","guessesLeftMany":"Atlikuši mēģinājumi: {n}.","wordListFailed":"Vārdu saraksts neielādējās. Pārlādējiet lapu un mēģiniet vēlreiz.","notEnough":"Pārāk maz burtu","notInList":"Nav vārdu sarakstā","announceGuess":"Mēģinājums {n} no {limit}. Atrisināti dēļi: {solved} no {total}.","newGameStarted":"Sākās jauna spēle.","sure":"Vai esat pārliecināts? Pieskarieties vēlreiz","resultTitle":"Rezultāts","resultWon":"Jūs atrisinājāt visus 8 dēļus","resultLost":"Mēģinājumi beigušies","resultWonText":"Vajadzēja mēģinājumus: {n} no {max}. Punkti: {points} (jo {better}, jo labāk).","resultLostText":"Atrisināti dēļi: {solved} no {total}. Punkti: {points} (jo {better}, jo labāk).","missingUnder":"Trūkstošie vārdi tagad redzami zem saviem dēļiem.","betterLower":"mazāk","nextPuzzle":"Nākamā dienas mīkla pēc {h} st. {m} min.","shareButton":"Kopīgot rezultātu","playAgain":"Spēlēt vēlreiz","copied":"Rezultāts nokopēts","copyFailed":"Kopēšana neizdevās. Iezīmējiet tekstu augstāk un nokopējiet to pats.","shareUnlimited":"{name}, treniņš","shareUnlimitedEasy":"{name}, treniņš (viegli)","scoreLower":"Punkti: {points} (jo mazāk, jo labāk)","unsolved":"Atrisināti {solved} no {total}","meanings":"Ko nozīmē astoņi vārdi","statsTitle":"Dienas statistika","statPlayed":"Spēlētas","statWon":"Uzvaras","statStreak":"Sērija","statBest":"Labākā sērija","statsDist":"Vajadzīgie mēģinājumi uzvarētajās spēlēs","statsNote":"Statistika tiek glabāta šajā pārlūkā. Ja notīrāt vietnes datus, tā tiek atiestatīta.","settingsTitle":"Iestatījumi","theme":"Motīvs","themeAuto":"Kā manā ierīcē","themeLight":"Gaišs","themeDark":"Tumšs","colorblind":"Krāsas krāsu aklajiem (zila un oranža)","easy":"Viegls treniņš: 16 mēģinājumi treniņa spēlēs","easyNote":"Viegls treniņš darbojas no nākamās jaunās spēles. Dienas mīklā vienmēr ir 13 mēģinājumi.","navLabel":"Galvenā","crumbHome":"Sākums","crumbLabel":"Navigācijas ceļš","footerNote":"Octordle Game ir neatkarīga spēle, ko izveidojuši entuziasti. Tai nav sakara ar citām Octordle vietnēm, Wordle vai The New York Times.","linkPrivacy":"Privātuma politika","linkContact":"Kontakti","unlimitedSub":"Katrā spēlē astoņi jauni vārdi. Nekas šeit neieskaitās jūsu dienas sērijā.","alsoIn":"Pieejams arī valodās"}}</script>

@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistik</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Nyt spil</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Nyt spil</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Indstillinger</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Del resultatet</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Spil igen</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Spil igen</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Mørkt</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Farver til farveblinde (blå og orange)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Let øvelse: 16 gæt i øvelsesspil</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Let øvelse gælder fra dit næste nye spil. Den daglige opgave har altid 13 gæt.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Let øvelse: 16 gæt i øvelsesspil</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Let øvelse gælder fra dit næste nye spil. Den daglige opgave har altid 13 gæt.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"da","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnopqrstuvwxyzæ","keyboard":[["q","w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l","æ"],["z","x","c","v","b","n","m"]],"strings":{"skip":"Gå til indholdet","brandLabel":"Octordle, forside","navDaily":"Daglig","navUnlimited":"Øvelse","navLanguages":"Sprog","stats":"Statistik","newGame":"Nyt spil","settings":"Indstillinger","close":"Luk","noscript":"Octordle kræver JavaScript. Slå det til for dette websted, og genindlæs siden.","enter":"Enter","delete":"Slet","boardLabel":"Bræt {n} af {total}","tileHit":"{letter}, rigtigt","tileNear":"{letter}, forkert plads","tileMiss":"{letter}, ikke i ordet","puzzleLabel":"Opgave nr. {n}. {total} brætter, {guesses} gæt.","guessesLeftOne":"{n} gæt tilbage.","guessesLeftMany":"{n} gæt tilbage.","wordListFailed":"Ordlisten blev ikke indlæst. Genindlæs siden for at prøve igen.","notEnough":"For få bogstaver","notInList":"Ikke i ordlisten","announceGuess":"Gæt {n} af {limit}. {solved} af {total} brætter løst.","newGameStarted":"Nyt spil startet.","sure":"Sikker? Tryk igen","resultTitle":"Resultat","resultWon":"Du løste alle 8 brætter","resultLost":"Ikke flere gæt","resultWonText":"Du brugte {n} af {max} gæt. Point {points} ({better} er bedre).","resultLostText":"Du løste {solved} af {total} brætter. Point {points} ({better} er bedre).","missingUnder":"De manglende ord vises nu under deres brætter.","betterLower":"lavere","nextPuzzle":"Næste daglige opgave om {h} t. {m} min.","shareButton":"Del resultatet","playAgain":"Spil igen","copied":"Resultatet er kopieret","copyFailed":"Kopieringen mislykkedes. Markér teksten ovenfor, og kopiér den manuelt.","shareUnlimited":"{name} øvelse","shareUnlimitedEasy":"{name} øvelse (let)","scoreLower":"Point {points} (lavere er bedre)","unsolved":"{solved} af {total} løst","meanings":"Hvad de otte ord betyder","statsTitle":"Daglig statistik","statPlayed":"Spillet","statWon":"Vundet","statStreak":"Stime","statBest":"Bedste stime","statsDist":"Gæt brugt i vundne spil","statsNote":"Statistikken gemmes i denne browser. Rydder du webstedets data, nulstilles den.","settingsTitle":"Indstillinger","theme":"Tema","themeAuto":"Som min enhed","themeLight":"Lyst","themeDark":"Mørkt","colorblind":"Farver til farveblinde (blå og orange)","easy":"Let øvelse: 16 gæt i øvelsesspil","easyNote":"Let øvelse gælder fra dit næste nye spil. Den daglige opgave har altid 13 gæt.","navLabel":"Hovedmenu","crumbHome":"Forside","crumbLabel":"Brødkrumme","footerNote":"Octordle Game er en uafhængig opgave lavet af fans. Den har ingen forbindelse til andre Octordle-sider, Wordle eller The New York Times.","linkPrivacy":"Privatlivspolitik","linkContact":"Kontakt","unlimitedSub":"Otte nye ord i hvert spil. Intet her tæller med i din daglige stime.","alsoIn":"Findes også på"}}</script>

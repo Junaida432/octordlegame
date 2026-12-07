@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistik</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Neues Spiel</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Neues Spiel</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Einstellungen</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Ergebnis teilen</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Nochmal spielen</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Nochmal spielen</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Dunkel</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Farben für Farbenblinde (Blau und Orange)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Leichte Übung: 16 Versuche in Übungsspielen</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Die leichte Übung gilt ab deinem nächsten neuen Spiel. Das Tagesrätsel hat immer 13 Versuche.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Leichte Übung: 16 Versuche in Übungsspielen</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Die leichte Übung gilt ab deinem nächsten neuen Spiel. Das Tagesrätsel hat immer 13 Versuche.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"de","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnopqrstuvwxyz","keyboard":[["q","w","e","r","t","z","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["y","x","c","v","b","n","m"]],"strings":{"skip":"Zum Inhalt springen","brandLabel":"Octordle, Startseite","navDaily":"Täglich","navUnlimited":"Übung","navLanguages":"Sprachen","stats":"Statistik","newGame":"Neues Spiel","settings":"Einstellungen","close":"Schließen","noscript":"Octordle braucht JavaScript. Aktiviere es für diese Seite und lade sie neu.","enter":"Enter","delete":"Löschen","boardLabel":"Feld {n} von {total}","tileHit":"{letter}, richtig","tileNear":"{letter}, falscher Platz","tileMiss":"{letter}, nicht im Wort","puzzleLabel":"Rätsel Nr. {n}. {total} Felder, {guesses} Versuche.","guessesLeftOne":"Noch {n} Versuch übrig.","guessesLeftMany":"Noch {n} Versuche übrig.","wordListFailed":"Die Wortliste wurde nicht geladen. Lade die Seite neu und versuche es noch einmal.","notEnough":"Zu wenige Buchstaben","notInList":"Nicht in der Wortliste","announceGuess":"Versuch {n} von {limit}. {solved} von {total} Feldern gelöst.","newGameStarted":"Neues Spiel gestartet.","sure":"Sicher? Noch einmal tippen","resultTitle":"Ergebnis","resultWon":"Du hast alle 8 Felder gelöst","resultLost":"Keine Versuche mehr","resultWonText":"Du hast {n} von {max} Versuchen gebraucht. Punkte {points} ({better} ist besser).","resultLostText":"Du hast {solved} von {total} Feldern gelöst. Punkte {points} ({better} ist besser).","missingUnder":"Die fehlenden Wörter stehen jetzt unter ihren Feldern.","betterLower":"weniger","nextPuzzle":"Nächstes Tagesrätsel in {h} Std. {m} Min.","shareButton":"Ergebnis teilen","playAgain":"Nochmal spielen","copied":"Ergebnis kopiert","copyFailed":"Kopieren fehlgeschlagen. Markiere den Text oben und kopiere ihn von Hand.","shareUnlimited":"{name} Übung","shareUnlimitedEasy":"{name} Übung (leicht)","scoreLower":"Punkte {points} (weniger ist besser)","unsolved":"{solved} von {total} gelöst","meanings":"Was die acht Wörter bedeuten","statsTitle":"Tagesstatistik","statPlayed":"Gespielt","statWon":"Gewonnen","statStreak":"Serie","statBest":"Beste Serie","statsDist":"Benötigte Versuche in gewonnenen Spielen","statsNote":"Die Statistik bleibt in diesem Browser. Löschst du die Website-Daten, wird sie zurückgesetzt.","settingsTitle":"Einstellungen","theme":"Design","themeAuto":"Wie mein Gerät","themeLight":"Hell","themeDark":"Dunkel","colorblind":"Farben für Farbenblinde (Blau und Orange)","easy":"Leichte Übung: 16 Versuche in Übungsspielen","easyNote":"Die leichte Übung gilt ab deinem nächsten neuen Spiel. Das Tagesrätsel hat immer 13 Versuche.","navLabel":"Hauptmenü","crumbHome":"Startseite","crumbLabel":"Brotkrumennavigation","footerNote":"Octordle Game ist ein unabhängiges Puzzle von Fans. Es hat keine Verbindung zu anderen Octordle-Seiten, zu Wordle oder zur New York Times.","linkPrivacy":"Datenschutzerklärung","linkContact":"Kontakt","unlimitedSub":"Acht neue Wörter in jedem Spiel. Nichts hier zählt für deine Tagesserie.","alsoIn":"Auch verfügbar auf"}}</script>
