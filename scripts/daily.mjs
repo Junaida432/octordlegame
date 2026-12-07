@@ -7,7 +7,7 @@
  *   node scripts/daily.mjs              # today (UTC)
  *   node scripts/daily.mjs 2026-12-08   # a given date, for testing
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -90,10 +90,26 @@ for (const [file, label] of games) {
   write(file, s);
 }
 
+/* ----- language pages: today's number and date in the page's own language ----- */
+// Each page carries its own "puzzleLabel" string in its i18n block, so no translations live here.
+const langDirs = readdirSync(ROOT).filter((d) => /^[a-z]{2}$/.test(d) && existsSync(join(ROOT, d, 'index.html')));
+for (const dir of langDirs) {
+  const file = `${dir}/index.html`;
+  let s = read(file);
+  const cfg = JSON.parse(s.match(/<script type="application\/json" id="i18n">([\s\S]*?)<\/script>/)[1]);
+  const lang = (s.match(/<html lang="([^"]+)"/) || [])[1] || cfg.lang;
+  let date;
+  try { date = new Date(`${dateKey}T00:00:00Z`).toLocaleDateString(lang, { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' }); }
+  catch { date = dateKey; }
+  const label = cfg.strings.puzzleLabel.replace('{n}', today.n).replace('{total}', 8).replace('{guesses}', 13);
+  s = setAttr(s, /(<p class="sub" id="puzzle-label">)[^<]*(<\/p>)/, `${label} ${date}`);
+  write(file, s);
+}
+
 /* ----- sitemap: pages that change every day ----- */
 {
   let s = read('sitemap.xml');
-  for (const path of ['', 'daily-hints/', 'sequence/', 'rescue/', 'chill/', 'extreme/', '6-letter-octordle/', '4-letter-octordle/', 'blitz/', 'marathon/', 'theme-of-the-day/', 'hard/', 'sequence-hard/', 'archive/']) {
+  for (const path of ['', 'daily-hints/', 'sequence/', 'rescue/', 'chill/', 'extreme/', '6-letter-octordle/', '4-letter-octordle/', 'blitz/', 'marathon/', 'theme-of-the-day/', 'hard/', 'sequence-hard/', 'archive/', ...langDirs.map((d) => `${d}/`)]) {
     const loc = `<loc>https://octordlegame.org/${path}</loc><lastmod>`;
     s = s.replace(new RegExp(`(${loc.replace(/[.?/]/g, '\\$&')})\\d{4}-\\d{2}-\\d{2}`), `$1${dateKey}`);
   }
