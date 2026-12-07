@@ -14,12 +14,16 @@ export const MAX_GUESSES = 13;
  *   easy     : practice only, 16 guesses.
  *   sequence : 15 guesses, one board visible at a time, next board opens when the current one is solved.
  *   rescue   : four starter words are played for you, then you have 9 guesses (13 rows in total).
+ *   chill    : the classic game with 20 guesses, for a relaxed round.
+ *   extreme  : the classic game with only 11 guesses.
  */
 export const VARIANTS = {
   classic: { maxGuesses: 13, sequence: false, starters: 0 },
   easy: { maxGuesses: 16, sequence: false, starters: 0 },
   sequence: { maxGuesses: 15, sequence: true, starters: 0 },
   rescue: { maxGuesses: 13, sequence: false, starters: 4 },
+  chill: { maxGuesses: 20, sequence: false, starters: 0 },
+  extreme: { maxGuesses: 11, sequence: false, starters: 0 },
 };
 export const variantOf = (game) => VARIANTS[game.variant] || VARIANTS.classic;
 export const guessLimit = (game) => variantOf(game).maxGuesses;
@@ -212,7 +216,7 @@ export function recordResult(stats, { won, guessCount, dateKey }) {
 
 const NUMBER_EMOJI = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
 // No emoji exist for 11 and up, so the clock faces stand in: 11 o'clock for 11 guesses, 12 for 12, 1 o'clock for 13 and so on.
-const CLOCK_EMOJI = { 11: '🕚', 12: '🕛', 13: '🕐', 14: '🕑', 15: '🕒', 16: '🕓' };
+const CLOCK_EMOJI = { 11: '🕚', 12: '🕛', 13: '🕐', 14: '🕑', 15: '🕒', 16: '🕓', 17: '🕔', 18: '🕕', 19: '🕖', 20: '🕗' };
 
 function boardEmoji(count) {
   if (count === null) return '🟥';

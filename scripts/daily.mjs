@@ -45,7 +45,7 @@ function setAttr(html, selectorRe, value) {
 /* ----- daily-hints ----- */
 {
   const title = `Octordle Hints Today #${today.n} (${today.short}): Clues &amp; Answers`;
-  const desc = `Octordle hints for today, puzzle #${today.n} (${today.short}): spoiler-free clues for all 8 boards, one at a time, plus today's answers, Sequence and Rescue hints, and yesterday's words.`;
+  const desc = `Octordle hints for today, puzzle #${today.n} (${today.short}): spoiler-free clues for all 8 boards, one at a time, plus today's answers, Sequence, Rescue, Chill and Extreme hints, and yesterday's words.`;
   let s = hintsPage;
   s = setAttr(s, /(<title>)[^<]*(<\/title>)/, title);
   s = setAttr(s, /(<meta name="description" content=")[^"]*(")/, desc);
@@ -64,6 +64,8 @@ const games = [
   ['index.html', `Octordle #${today.n} · ${today.long} · 8 boards, 13 guesses`],
   ['sequence/index.html', `Sequence #${today.n} · ${today.long} · one board at a time, 15 guesses`],
   ['rescue/index.html', `Rescue #${today.n} · ${today.long} · 4 starter words, 9 guesses`],
+  ['chill/index.html', `Chill #${today.n} · ${today.long} · 8 boards, 20 guesses`],
+  ['extreme/index.html', `Extreme #${today.n} · ${today.long} · 8 boards, only 11 guesses`],
 ];
 for (const [file, label] of games) {
   let s = read(file);
@@ -77,7 +79,7 @@ for (const [file, label] of games) {
 /* ----- sitemap: pages that change every day ----- */
 {
   let s = read('sitemap.xml');
-  for (const path of ['', 'daily-hints/', 'sequence/', 'rescue/', 'archive/']) {
+  for (const path of ['', 'daily-hints/', 'sequence/', 'rescue/', 'chill/', 'extreme/', 'archive/']) {
     const loc = `<loc>https://octordlegame.org/${path}</loc><lastmod>`;
     s = s.replace(new RegExp(`(${loc.replace(/[.?/]/g, '\\$&')})\\d{4}-\\d{2}-\\d{2}`), `$1${dateKey}`);
   }

@@ -7,7 +7,7 @@ import {
   WORD_LENGTH, BOARD_COUNT, VARIANTS,
   createGame, applyGuess, getStatus, boardRows, keyPips, solvedCount, variantOf, guessLimit, playerGuessCount,
   activeBoard, gameScore, pickAnswers, pickStarters, utcDateKey, puzzleNumber, emptyStats, recordResult, shareText, makeFolder,
-} from './engine.01acaaf7a7.js';
+} from './engine.40f79f7fcf.js';
 
 /* ---------- storage (every call is guarded: private mode can throw) ---------- */
 const store = {
@@ -49,7 +49,7 @@ async function startGame(root) {
   };
   const fold = makeFolder(cfg.fold, cfg.foldMap);
   const alphabet = new Set(cfg.alphabet);
-  const VARIANT_NAMES = { classic: 'Octordle', sequence: S.nameSequence, rescue: S.nameRescue };
+  const VARIANT_NAMES = { classic: 'Octordle', sequence: S.nameSequence, rescue: S.nameRescue, chill: S.nameChill || 'Octordle Chill', extreme: S.nameExtreme || 'Octordle Extreme' };
   // Language pages are one URL: the daily puzzle by default, practice mode with ?unlimited.
   const switchable = root.dataset.switch === '1';
   const mode = switchable && new URLSearchParams(location.search).has('unlimited') ? 'unlimited' : root.dataset.mode; // daily | unlimited | archive

@@ -4,8 +4,8 @@
  *   - scripts/daily.mjs writes it into the static pages every day (what Google reads);
  *   - hints-today.js redraws it in the browser if the static copy is from an earlier day.
  */
-import { pickAnswers, puzzleNumber, dayDiff } from './engine.01acaaf7a7.js';
-import { hintSteps } from './solver.a28819cfa3.js';
+import { pickAnswers, puzzleNumber, dayDiff } from './engine.40f79f7fcf.js';
+import { hintSteps } from './solver.317109c2f1.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -34,6 +34,8 @@ export function dailyInfo(pool, dateKey, epoch) {
     classic: pickAnswers(pool, dateKey),
     sequence: pickAnswers(pool, `${dateKey}:sequence`),
     rescue: pickAnswers(pool, `${dateKey}:rescue`),
+    chill: pickAnswers(pool, `${dateKey}:chill`),
+    extreme: pickAnswers(pool, `${dateKey}:extreme`),
   };
 }
 
@@ -66,7 +68,11 @@ export function hintsHTML(info, defs) {
     + `<details class="reveal-all"><summary>Show all 8 Sequence answers for today</summary>${answerList(info.sequence)}</details>`
     + `<h2>Octordle Rescue hints today</h2>`
     + `<p>Today's <a href="/rescue/">Octordle Rescue</a> #${info.n} starts with four words already played. Last letters of its eight answers, in order: <strong>${info.rescue.map((w) => esc(w[4].toUpperCase())).join(' · ')}</strong>.</p>`
-    + `<details class="reveal-all"><summary>Show all 8 Rescue answers for today</summary>${answerList(info.rescue)}</details>`;
+    + `<details class="reveal-all"><summary>Show all 8 Rescue answers for today</summary>${answerList(info.rescue)}</details>`
+    + `<h2>Octordle Chill and Extreme hints today</h2>`
+    + `<p><a href="/chill/">Octordle Chill</a> #${info.n} (20 guesses) starts its words with: <strong>${info.chill.map((w) => esc(w[0].toUpperCase())).join(' · ')}</strong>. <a href="/extreme/">Octordle Extreme</a> #${info.n} (11 guesses) starts its words with: <strong>${info.extreme.map((w) => esc(w[0].toUpperCase())).join(' · ')}</strong>.</p>`
+    + `<details class="reveal-all"><summary>Show all 8 Chill answers for today</summary>${answerList(info.chill)}</details>`
+    + `<details class="reveal-all"><summary>Show all 8 Extreme answers for today</summary>${answerList(info.extreme)}</details>`;
 }
 
 /** Yesterday's words, for players who want to check a finished game. */
