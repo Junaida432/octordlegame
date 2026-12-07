@@ -18,6 +18,8 @@ export const MAX_GUESSES = 13;
  *   extreme  : the classic game with only 11 guesses.
  *   six      : the classic game with six-letter words (its own word list).
  *   four     : the classic game with four-letter words (its own word list).
+ *   blitz    : the classic game against a 5-minute clock that starts with the first guess.
+ *   marathon : three classic puzzles in a row; lose any stage and the marathon ends.
  */
 export const VARIANTS = {
   classic: { maxGuesses: 13, sequence: false, starters: 0 },
@@ -28,6 +30,8 @@ export const VARIANTS = {
   extreme: { maxGuesses: 11, sequence: false, starters: 0 },
   six: { maxGuesses: 13, sequence: false, starters: 0 },
   four: { maxGuesses: 13, sequence: false, starters: 0 },
+  blitz: { maxGuesses: 13, sequence: false, starters: 0, timeLimit: 300 },
+  marathon: { maxGuesses: 13, sequence: false, starters: 0, stages: 3 },
 };
 export const variantOf = (game) => VARIANTS[game.variant] || VARIANTS.classic;
 export const guessLimit = (game) => variantOf(game).maxGuesses;

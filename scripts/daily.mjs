@@ -68,6 +68,8 @@ const games = [
   ['extreme/index.html', `Extreme #${today.n} · ${today.long} · 8 boards, only 11 guesses`],
   ['6-letter-octordle/index.html', `6 Letter Octordle #${today.n} · ${today.long} · 8 six-letter words, 13 guesses`],
   ['4-letter-octordle/index.html', `4 Letter Octordle #${today.n} · ${today.long} · 8 four-letter words, 13 guesses`],
+  ['blitz/index.html', `Blitz #${today.n} · ${today.long} · 8 boards, 13 guesses, 5 minutes`],
+  ['marathon/index.html', `Marathon #${today.n} · ${today.long} · 3 stages of 8 boards`],
 ];
 for (const [file, label] of games) {
   let s = read(file);
@@ -81,7 +83,7 @@ for (const [file, label] of games) {
 /* ----- sitemap: pages that change every day ----- */
 {
   let s = read('sitemap.xml');
-  for (const path of ['', 'daily-hints/', 'sequence/', 'rescue/', 'chill/', 'extreme/', '6-letter-octordle/', '4-letter-octordle/', 'archive/']) {
+  for (const path of ['', 'daily-hints/', 'sequence/', 'rescue/', 'chill/', 'extreme/', '6-letter-octordle/', '4-letter-octordle/', 'blitz/', 'marathon/', 'archive/']) {
     const loc = `<loc>https://octordlegame.org/${path}</loc><lastmod>`;
     s = s.replace(new RegExp(`(${loc.replace(/[.?/]/g, '\\$&')})\\d{4}-\\d{2}-\\d{2}`), `$1${dateKey}`);
   }
