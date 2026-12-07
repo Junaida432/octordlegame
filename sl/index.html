@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistika</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Nova igra</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Nova igra</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Nastavitve</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Deli rezultat</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Igraj znova</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Igraj znova</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Temna</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Barve za barvno slepe (modra in oranžna)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Lahka vadba: 16 poskusov v igrah za vadbo</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Lahka vadba velja od vaše naslednje nove igre. Dnevna uganka ima vedno 13 poskusov.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Lahka vadba: 16 poskusov v igrah za vadbo</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Lahka vadba velja od vaše naslednje nove igre. Dnevna uganka ima vedno 13 poskusov.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"sl","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvz","keyboard":[["e","r","t","z","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["c","v","b","n","m"]],"strings":{"skip":"Preskoči na vsebino","brandLabel":"Octordle, domov","navDaily":"Dnevna","navUnlimited":"Vadba","navLanguages":"Jeziki","stats":"Statistika","newGame":"Nova igra","settings":"Nastavitve","close":"Zapri","noscript":"Octordle potrebuje JavaScript. Vklopite ga za to stran in ponovno naložite stran.","enter":"Enter","delete":"Izbriši","boardLabel":"Tabla {n} od {total}","tileHit":"{letter}, prav","tileNear":"{letter}, napačno mesto","tileMiss":"{letter}, te črke ni v besedi","puzzleLabel":"Uganka št. {n}. Tabel: {total}, poskusov: {guesses}.","guessesLeftOne":"Preostalo poskusov: {n}.","guessesLeftMany":"Preostalo poskusov: {n}.","wordListFailed":"Seznam besed se ni naložil. Ponovno naložite stran in poskusite znova.","notEnough":"Premalo črk","notInList":"Ni na seznamu besed","announceGuess":"Poskus {n} od {limit}. Rešenih tabel: {solved} od {total}.","newGameStarted":"Nova igra se je začela.","sure":"Ste prepričani? Tapnite znova","resultTitle":"Rezultat","resultWon":"Rešili ste vseh 8 tabel","resultLost":"Poskusov ni več","resultWonText":"Potrebovali ste poskusov: {n} od {max}. Točke {points} ({better} je bolje).","resultLostText":"Rešenih tabel: {solved} od {total}. Točke {points} ({better} je bolje).","missingUnder":"Manjkajoče besede so zdaj vidne pod svojimi tablami.","betterLower":"manj","nextPuzzle":"Naslednja dnevna uganka čez {h} h {m} min.","shareButton":"Deli rezultat","playAgain":"Igraj znova","copied":"Rezultat kopiran","copyFailed":"Kopiranje ni uspelo. Označite besedilo zgoraj in ga kopirajte ročno.","shareUnlimited":"{name} vadba","shareUnlimitedEasy":"{name} vadba (lahko)","scoreLower":"Točke {points} (manj je bolje)","unsolved":"Rešeno {solved} od {total}","meanings":"Kaj pomeni osem besed","statsTitle":"Dnevna statistika","statPlayed":"Odigrano","statWon":"Zmage","statStreak":"Niz","statBest":"Najboljši niz","statsDist":"Potrebni poskusi v dobljenih igrah","statsNote":"Statistika se shranjuje v tem brskalniku. Če izbrišete podatke strani, se ponastavi.","settingsTitle":"Nastavitve","theme":"Tema","themeAuto":"Kot moja naprava","themeLight":"Svetla","themeDark":"Temna","colorblind":"Barve za barvno slepe (modra in oranžna)","easy":"Lahka vadba: 16 poskusov v igrah za vadbo","easyNote":"Lahka vadba velja od vaše naslednje nove igre. Dnevna uganka ima vedno 13 poskusov.","navLabel":"Glavno","crumbHome":"Domov","crumbLabel":"Drobtinice","footerNote":"Octordle Game je neodvisna igra, ki so jo naredili navdušenci. Ni povezana z drugimi stranmi Octordle, z Wordle ali s The New York Times.","linkPrivacy":"Pravilnik o zasebnosti","linkContact":"Stik","unlimitedSub":"Osem novih besed v vsaki igri. Nič od tega ne šteje v vaš dnevni niz.","alsoIn":"Na voljo tudi v jezikih"}}</script>

@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">الإحصاءات</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">لعبة جديدة</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>لعبة جديدة</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">الإعدادات</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>شارك النتيجة</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">العب مرة أخرى</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>العب مرة أخرى</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> داكنة</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> ألوان لعمى الألوان (أزرق وبرتقالي)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> تدريب سهل: 16 محاولة في ألعاب التدريب</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">يسري التدريب السهل من لعبتك الجديدة التالية. اللغز اليومي فيه دائمًا 13 محاولة.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> تدريب سهل: 16 محاولة في ألعاب التدريب</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>يسري التدريب السهل من لعبتك الجديدة التالية. اللغز اليومي فيه دائمًا 13 محاولة.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"ar","dir":"rtl","fold":"arabic","foldMap":"","alphabet":"ءابةتثجحخدذرزسشصضطظعغفقكلمنهوي","keyboard":[["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج","د"],["ش","س","ي","ب","ل","ا","ت","ن","م","ك","ط","ذ"],["ء","ر","ة","و","ز","ظ"]],"strings":{"skip":"انتقال إلى المحتوى","brandLabel":"Octordle، الرئيسية","navDaily":"اليومي","navUnlimited":"تدريب","navLanguages":"اللغات","stats":"الإحصاءات","newGame":"لعبة جديدة","settings":"الإعدادات","close":"إغلاق","noscript":"تحتاج Octordle إلى JavaScript. فعّله لهذا الموقع ثم أعد تحميل الصفحة.","enter":"إدخال","delete":"حذف","boardLabel":"اللوحة {n} من {total}","tileHit":"{letter}، صحيح","tileNear":"{letter}، مكان خاطئ","tileMiss":"{letter}، غير موجود في الكلمة","puzzleLabel":"لغز رقم {n}. عدد اللوحات: {total}، عدد المحاولات: {guesses}.","guessesLeftOne":"المحاولات المتبقية: {n}.","guessesLeftMany":"المحاولات المتبقية: {n}.","wordListFailed":"لم يتم تحميل قائمة الكلمات. أعد تحميل الصفحة وحاول مرة أخرى.","notEnough":"عدد الحروف غير كافٍ","notInList":"غير موجودة في قائمة الكلمات","announceGuess":"المحاولة {n} من {limit}. اللوحات المحلولة: {solved} من {total}.","newGameStarted":"بدأت لعبة جديدة.","sure":"هل أنت متأكد؟ المس مرة أخرى","resultTitle":"النتيجة","resultWon":"لقد حللت اللوحات الثماني كلها","resultLost":"انتهت المحاولات","resultWonText":"احتجت إلى {n} من {max} محاولة. النقاط {points} ({better} أفضل).","resultLostText":"حللت {solved} من {total} لوحات. النقاط {points} ({better} أفضل).","missingUnder":"تظهر الكلمات الناقصة الآن أسفل لوحاتها.","betterLower":"الأقل","nextPuzzle":"اللغز اليومي التالي بعد {h} ساعة و{m} دقيقة.","shareButton":"شارك النتيجة","playAgain":"العب مرة أخرى","copied":"تم نسخ النتيجة","copyFailed":"فشل النسخ. حدد النص أعلاه وانسخه يدويًا.","shareUnlimited":"{name} تدريب","shareUnlimitedEasy":"{name} تدريب (سهل)","scoreLower":"النقاط {points} (الأقل أفضل)","unsolved":"{solved} من {total} محلولة","meanings":"معنى الكلمات الثماني","statsTitle":"الإحصاءات اليومية","statPlayed":"الألعاب","statWon":"الانتصارات","statStreak":"التتابع","statBest":"أفضل تتابع","statsDist":"المحاولات اللازمة في الألعاب الفائزة","statsNote":"تُحفظ الإحصاءات في هذا المتصفح. مسح بيانات الموقع يعيد ضبطها.","settingsTitle":"الإعدادات","theme":"السمة","themeAuto":"مثل جهازي","themeLight":"فاتحة","themeDark":"داكنة","colorblind":"ألوان لعمى الألوان (أزرق وبرتقالي)","easy":"تدريب سهل: 16 محاولة في ألعاب التدريب","easyNote":"يسري التدريب السهل من لعبتك الجديدة التالية. اللغز اليومي فيه دائمًا 13 محاولة.","navLabel":"الرئيسية","crumbHome":"الرئيسية","crumbLabel":"مسار التنقل","footerNote":"Octordle Game لعبة مستقلة صنعها المعجبون. وليس لها صلة بمواقع Octordle الأخرى أو Wordle أو The New York Times.","linkPrivacy":"سياسة الخصوصية","linkContact":"اتصل بنا","unlimitedSub":"ثماني كلمات جديدة في كل لعبة. لا شيء هنا يُحتسب في تتابعك اليومي.","alsoIn":"متوفرة أيضًا بلغات"}}</script>

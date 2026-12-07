@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Stats</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Nouvelle partie</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Nouvelle partie</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Réglages</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Partager le résultat</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Rejouer</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Rejouer</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Sombre</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Couleurs pour daltoniens (bleu et orange)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Entraînement facile : 16 essais dans les parties d'entraînement</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">L'entraînement facile s'applique dès votre prochaine nouvelle partie. Le défi du jour compte toujours 13 essais.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Entraînement facile : 16 essais dans les parties d'entraînement</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>L'entraînement facile s'applique dès votre prochaine nouvelle partie. Le défi du jour compte toujours 13 essais.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"fr","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnopqrstuvwxyzœ","keyboard":[["a","z","e","r","t","y","u","i","o","p"],["q","s","d","f","g","h","j","k","l","m","œ"],["w","x","c","v","b","n"]],"strings":{"skip":"Aller au contenu","brandLabel":"Octordle, accueil","navDaily":"Quotidien","navUnlimited":"Entraînement","navLanguages":"Langues","stats":"Stats","newGame":"Nouvelle partie","settings":"Réglages","close":"Fermer","noscript":"Octordle a besoin de JavaScript. Activez-le pour ce site et rechargez la page.","enter":"Entrée","delete":"Effacer","boardLabel":"Grille {n} sur {total}","tileHit":"{letter}, bien placée","tileNear":"{letter}, mal placée","tileMiss":"{letter}, absente du mot","puzzleLabel":"Défi n° {n}. {total} grilles, {guesses} essais.","guessesLeftOne":"Il reste {n} essai.","guessesLeftMany":"Il reste {n} essais.","wordListFailed":"La liste de mots ne s'est pas chargée. Rechargez la page pour réessayer.","notEnough":"Pas assez de lettres","notInList":"Mot absent de la liste","announceGuess":"Essai {n} sur {limit}. {solved} grilles résolues sur {total}.","newGameStarted":"Nouvelle partie lancée.","sure":"Sûr ? Touchez encore","resultTitle":"Résultat","resultWon":"Vous avez résolu les 8 grilles","resultLost":"Plus d'essais","resultWonText":"Il vous a fallu {n} essais sur {max}. Score {points} ({better} vaut mieux).","resultLostText":"Vous avez résolu {solved} grilles sur {total}. Score {points} ({better} vaut mieux).","missingUnder":"Les mots manquants apparaissent maintenant sous leurs grilles.","betterLower":"moins","nextPuzzle":"Prochain défi du jour dans {h} h {m} min.","shareButton":"Partager le résultat","playAgain":"Rejouer","copied":"Résultat copié","copyFailed":"La copie a échoué. Sélectionnez le texte ci-dessus et copiez-le à la main.","shareUnlimited":"{name} entraînement","shareUnlimitedEasy":"{name} entraînement (facile)","scoreLower":"Score {points} (moins vaut mieux)","unsolved":"{solved} résolues sur {total}","meanings":"Le sens des huit mots","statsTitle":"Stats du jour","statPlayed":"Parties","statWon":"Victoires","statStreak":"Série","statBest":"Meilleure série","statsDist":"Essais nécessaires dans les parties gagnées","statsNote":"Les stats restent dans ce navigateur. Effacer les données du site les remet à zéro.","settingsTitle":"Réglages","theme":"Thème","themeAuto":"Comme mon appareil","themeLight":"Clair","themeDark":"Sombre","colorblind":"Couleurs pour daltoniens (bleu et orange)","easy":"Entraînement facile : 16 essais dans les parties d'entraînement","easyNote":"L'entraînement facile s'applique dès votre prochaine nouvelle partie. Le défi du jour compte toujours 13 essais.","navLabel":"Principal","crumbHome":"Accueil","crumbLabel":"Fil d'Ariane","footerNote":"Octordle Game est un jeu indépendant, créé par des passionnés. Il n'est affilié ni aux autres sites Octordle, ni à Wordle, ni au New York Times.","linkPrivacy":"Politique de confidentialité","linkContact":"Contact","unlimitedSub":"Huit nouveaux mots à chaque partie. Rien ici ne compte pour votre série quotidienne.","alsoIn":"Aussi disponible en"}}</script>

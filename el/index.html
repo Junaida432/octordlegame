@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Στατιστικά</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Νέο παιχνίδι</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Νέο παιχνίδι</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Ρυθμίσεις</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Κοινοποίηση αποτελέσματος</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Παίξτε ξανά</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Παίξτε ξανά</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Σκούρο</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Χρώματα για αχρωματοψία (μπλε και πορτοκαλί)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Εύκολη εξάσκηση: 16 προσπάθειες στα παιχνίδια εξάσκησης</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Η εύκολη εξάσκηση ισχύει από το επόμενο νέο παιχνίδι σας. Ο ημερήσιος γρίφος έχει πάντα 13 προσπάθειες.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Εύκολη εξάσκηση: 16 προσπάθειες στα παιχνίδια εξάσκησης</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Η εύκολη εξάσκηση ισχύει από το επόμενο νέο παιχνίδι σας. Ο ημερήσιος γρίφος έχει πάντα 13 προσπάθειες.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"el","dir":"ltr","fold":"greek","foldMap":"","alphabet":"αβγδεζηθικλμνξοπρστυφχψω","keyboard":[["ε","ρ","τ","υ","θ","ι","ο","π"],["α","σ","δ","φ","γ","η","ξ","κ","λ"],["ζ","χ","ψ","ω","β","ν","μ"]],"strings":{"skip":"Μετάβαση στο περιεχόμενο","brandLabel":"Octordle, αρχική","navDaily":"Ημερήσιο","navUnlimited":"Εξάσκηση","navLanguages":"Γλώσσες","stats":"Στατιστικά","newGame":"Νέο παιχνίδι","settings":"Ρυθμίσεις","close":"Κλείσιμο","noscript":"Το Octordle χρειάζεται JavaScript. Ενεργοποιήστε το για αυτόν τον ιστότοπο και φορτώστε ξανά τη σελίδα.","enter":"Enter","delete":"Διαγραφή","boardLabel":"Πίνακας {n} από {total}","tileHit":"{letter}, σωστό","tileNear":"{letter}, λάθος θέση","tileMiss":"{letter}, δεν υπάρχει στη λέξη","puzzleLabel":"Γρίφος αρ. {n}. Πίνακες: {total}, προσπάθειες: {guesses}.","guessesLeftOne":"Απομένουν προσπάθειες: {n}.","guessesLeftMany":"Απομένουν προσπάθειες: {n}.","wordListFailed":"Η λίστα λέξεων δεν φορτώθηκε. Φορτώστε ξανά τη σελίδα και δοκιμάστε πάλι.","notEnough":"Λίγα γράμματα","notInList":"Δεν υπάρχει στη λίστα λέξεων","announceGuess":"Προσπάθεια {n} από {limit}. Λυμένοι πίνακες: {solved} από {total}.","newGameStarted":"Ξεκίνησε νέο παιχνίδι.","sure":"Σίγουρα; Πατήστε ξανά","resultTitle":"Αποτέλεσμα","resultWon":"Λύσατε και τους 8 πίνακες","resultLost":"Τέλος προσπαθειών","resultWonText":"Χρειαστήκατε {n} από {max} προσπάθειες. Βαθμοί {points} (όσο {better}, τόσο καλύτερα).","resultLostText":"Λύσατε {solved} από {total} πίνακες. Βαθμοί {points} (όσο {better}, τόσο καλύτερα).","missingUnder":"Οι λέξεις που έλειπαν εμφανίζονται τώρα κάτω από τους πίνακές τους.","betterLower":"λιγότεροι","nextPuzzle":"Επόμενος ημερήσιος γρίφος σε {h} ώρ. {m} λεπτά.","shareButton":"Κοινοποίηση αποτελέσματος","playAgain":"Παίξτε ξανά","copied":"Το αποτέλεσμα αντιγράφηκε","copyFailed":"Η αντιγραφή απέτυχε. Επιλέξτε το κείμενο παραπάνω και αντιγράψτε το χειροκίνητα.","shareUnlimited":"{name} εξάσκηση","shareUnlimitedEasy":"{name} εξάσκηση (εύκολη)","scoreLower":"Βαθμοί {points} (όσο λιγότεροι, τόσο καλύτερα)","unsolved":"{solved} από {total} λυμένοι","meanings":"Τι σημαίνουν οι οκτώ λέξεις","statsTitle":"Ημερήσια στατιστικά","statPlayed":"Παιχνίδια","statWon":"Νίκες","statStreak":"Σερί","statBest":"Καλύτερο σερί","statsDist":"Προσπάθειες που χρειάστηκαν στις νίκες","statsNote":"Τα στατιστικά αποθηκεύονται σε αυτό το πρόγραμμα περιήγησης. Αν διαγράψετε τα δεδομένα του ιστότοπου, μηδενίζονται.","settingsTitle":"Ρυθμίσεις","theme":"Θέμα","themeAuto":"Όπως η συσκευή μου","themeLight":"Φωτεινό","themeDark":"Σκούρο","colorblind":"Χρώματα για αχρωματοψία (μπλε και πορτοκαλί)","easy":"Εύκολη εξάσκηση: 16 προσπάθειες στα παιχνίδια εξάσκησης","easyNote":"Η εύκολη εξάσκηση ισχύει από το επόμενο νέο παιχνίδι σας. Ο ημερήσιος γρίφος έχει πάντα 13 προσπάθειες.","navLabel":"Κύριο","crumbHome":"Αρχική","crumbLabel":"Διαδρομή πλοήγησης","footerNote":"Το Octordle Game είναι ένα ανεξάρτητο παιχνίδι φτιαγμένο από θαυμαστές. Δεν συνδέεται με άλλους ιστότοπους Octordle, με το Wordle ή με τους New York Times.","linkPrivacy":"Πολιτική απορρήτου","linkContact":"Επικοινωνία","unlimitedSub":"Οκτώ νέες λέξεις σε κάθε παιχνίδι. Τίποτα εδώ δεν μετρά στο ημερήσιο σερί σας.","alsoIn":"Διαθέσιμο και σε"}}</script>

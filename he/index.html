@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">סטטיסטיקה</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">משחק חדש</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>משחק חדש</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">הגדרות</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>שתפו את התוצאה</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">שחקו שוב</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>שחקו שוב</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> כהה</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> צבעים לעיוורי צבעים (כחול וכתום)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> תרגול קל: 16 ניחושים במשחקי תרגול</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">תרגול קל חל מהמשחק החדש הבא. בחידה היומית תמיד יש 13 ניחושים.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> תרגול קל: 16 ניחושים במשחקי תרגול</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>תרגול קל חל מהמשחק החדש הבא. בחידה היומית תמיד יש 13 ניחושים.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"he","dir":"rtl","fold":"hebrew","foldMap":"","alphabet":"אבגדהוזחטיכלמנסעפצקרשת","keyboard":[["ק","ר","א","ט","ו","פ"],["ש","ד","ג","כ","ע","י","ח","ל"],["ז","ס","ב","ה","נ","מ","צ","ת"]],"strings":{"skip":"דלג לתוכן","brandLabel":"Octordle, דף הבית","navDaily":"יומי","navUnlimited":"תרגול","navLanguages":"שפות","stats":"סטטיסטיקה","newGame":"משחק חדש","settings":"הגדרות","close":"סגור","noscript":"Octordle דורש JavaScript. הפעילו אותו עבור האתר הזה וטענו את הדף מחדש.","enter":"אנטר","delete":"מחק","boardLabel":"לוח {n} מתוך {total}","tileHit":"{letter}, נכון","tileNear":"{letter}, מקום שגוי","tileMiss":"{letter}, לא במילה","puzzleLabel":"חידה מס' {n}. לוחות: {total}, ניחושים: {guesses}.","guessesLeftOne":"נותרו ניחושים: {n}.","guessesLeftMany":"נותרו ניחושים: {n}.","wordListFailed":"רשימת המילים לא נטענה. טענו את הדף מחדש ונסו שוב.","notEnough":"אין מספיק אותיות","notInList":"לא ברשימת המילים","announceGuess":"ניחוש {n} מתוך {limit}. לוחות שנפתרו: {solved} מתוך {total}.","newGameStarted":"משחק חדש התחיל.","sure":"בטוחים? הקישו שוב","resultTitle":"תוצאה","resultWon":"פתרתם את כל 8 הלוחות","resultLost":"נגמרו הניחושים","resultWonText":"נדרשו לכם {n} מתוך {max} ניחושים. ניקוד {points} ({better} זה טוב יותר).","resultLostText":"פתרתם {solved} מתוך {total} לוחות. ניקוד {points} ({better} זה טוב יותר).","missingUnder":"המילים שהיו חסרות מוצגות עכשיו מתחת ללוחות שלהן.","betterLower":"פחות","nextPuzzle":"החידה היומית הבאה בעוד {h} שע' ו-{m} דק'.","shareButton":"שתפו את התוצאה","playAgain":"שחקו שוב","copied":"התוצאה הועתקה","copyFailed":"ההעתקה נכשלה. סמנו את הטקסט למעלה והעתיקו אותו ידנית.","shareUnlimited":"{name} תרגול","shareUnlimitedEasy":"{name} תרגול (קל)","scoreLower":"ניקוד {points} (פחות זה טוב יותר)","unsolved":"{solved} מתוך {total} נפתרו","meanings":"מה פירוש שמונה המילים","statsTitle":"סטטיסטיקה יומית","statPlayed":"שוחקו","statWon":"נוצחו","statStreak":"רצף","statBest":"הרצף הטוב ביותר","statsDist":"ניחושים שנדרשו במשחקים שנוצחו","statsNote":"הסטטיסטיקה נשמרת בדפדפן הזה. מחיקת נתוני האתר מאפסת אותה.","settingsTitle":"הגדרות","theme":"ערכת נושא","themeAuto":"כמו המכשיר שלי","themeLight":"בהירה","themeDark":"כהה","colorblind":"צבעים לעיוורי צבעים (כחול וכתום)","easy":"תרגול קל: 16 ניחושים במשחקי תרגול","easyNote":"תרגול קל חל מהמשחק החדש הבא. בחידה היומית תמיד יש 13 ניחושים.","navLabel":"ראשי","crumbHome":"דף הבית","crumbLabel":"נתיב ניווט","footerNote":"Octordle Game הוא משחק עצמאי שנוצר על ידי מעריצים. אין לו קשר לאתרי Octordle אחרים, ל-Wordle או ל-The New York Times.","linkPrivacy":"מדיניות פרטיות","linkContact":"יצירת קשר","unlimitedSub":"שמונה מילים חדשות בכל משחק. שום דבר כאן לא נספר ברצף היומי שלכם.","alsoIn":"זמין גם בשפות"}}</script>

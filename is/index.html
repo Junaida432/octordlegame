@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Tölfræði</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Nýr leikur</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Nýr leikur</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Stillingar</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Deila niðurstöðu</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Spila aftur</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Spila aftur</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Dökkt</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Litir fyrir litblindu (blár og appelsínugulur)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Auðveld æfing: 16 tilraunir í æfingaleikjum</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Auðveld æfing gildir frá næsta nýja leik. Daglega þrautin hefur alltaf 13 tilraunir.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Auðveld æfing: 16 tilraunir í æfingaleikjum</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Auðveld æfing gildir frá næsta nýja leik. Daglega þrautin hefur alltaf 13 tilraunir.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"is","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abdefghijklmnoprstuvxyæþ","keyboard":[["e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l","þ","æ"],["x","v","b","n","m"]],"strings":{"skip":"Fara í efnið","brandLabel":"Octordle, forsíða","navDaily":"Daglegt","navUnlimited":"Æfing","navLanguages":"Tungumál","stats":"Tölfræði","newGame":"Nýr leikur","settings":"Stillingar","close":"Loka","noscript":"Octordle þarf JavaScript. Kveiktu á því fyrir þessa síðu og endurhlaðið hana.","enter":"Færa inn","delete":"Eyða","boardLabel":"Borð {n} af {total}","tileHit":"{letter}, rétt","tileNear":"{letter}, rangur staður","tileMiss":"{letter}, ekki í orðinu","puzzleLabel":"Þraut nr. {n}. {total} borð, {guesses} tilraunir.","guessesLeftOne":"{n} tilraun eftir.","guessesLeftMany":"{n} tilraunir eftir.","wordListFailed":"Orðalistinn hlóðst ekki. Endurhlaðið síðuna til að reyna aftur.","notEnough":"Of fáir stafir","notInList":"Ekki í orðalistanum","announceGuess":"Tilraun {n} af {limit}. {solved} af {total} borðum leyst.","newGameStarted":"Nýr leikur hafinn.","sure":"Viss? Ýttu aftur","resultTitle":"Niðurstaða","resultWon":"Þú leystir öll 8 borðin","resultLost":"Tilraunir búnar","resultWonText":"Þú notaðir {n} af {max} tilraunum. Stig {points} ({better} er betra).","resultLostText":"Þú leystir {solved} af {total} borðum. Stig {points} ({better} er betra).","missingUnder":"Orðin sem vantaði sjást nú undir borðunum sínum.","betterLower":"færri","nextPuzzle":"Næsta daglega þraut eftir {h} klst. {m} mín.","shareButton":"Deila niðurstöðu","playAgain":"Spila aftur","copied":"Niðurstaða afrituð","copyFailed":"Afritun mistókst. Veldu textann hér að ofan og afritaðu hann handvirkt.","shareUnlimited":"{name} æfing","shareUnlimitedEasy":"{name} æfing (auðveld)","scoreLower":"Stig {points} (færri er betra)","unsolved":"{solved} af {total} leyst","meanings":"Hvað orðin átta þýða","statsTitle":"Dagleg tölfræði","statPlayed":"Spilað","statWon":"Unnið","statStreak":"Röð","statBest":"Besta röð","statsDist":"Tilraunir sem þurfti í unnum leikjum","statsNote":"Tölfræðin vistast í þessum vafra. Ef þú hreinsar gögn vefsins núllstillist hún.","settingsTitle":"Stillingar","theme":"Þema","themeAuto":"Eins og tækið mitt","themeLight":"Ljóst","themeDark":"Dökkt","colorblind":"Litir fyrir litblindu (blár og appelsínugulur)","easy":"Auðveld æfing: 16 tilraunir í æfingaleikjum","easyNote":"Auðveld æfing gildir frá næsta nýja leik. Daglega þrautin hefur alltaf 13 tilraunir.","navLabel":"Aðalvalmynd","crumbHome":"Forsíða","crumbLabel":"Brauðmolaslóð","footerNote":"Octordle Game er sjálfstæð þraut gerð af áhugafólki. Hún tengist hvorki öðrum Octordle-síðum, Wordle né The New York Times.","linkPrivacy":"Persónuverndarstefna","linkContact":"Hafa samband","unlimitedSub":"Átta ný orð í hverjum leik. Ekkert hér telst með í daglegri röð þinni.","alsoIn":"Einnig í boði á"}}</script>

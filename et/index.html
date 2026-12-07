@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistika</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Uus mäng</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Uus mäng</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Seaded</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Jaga tulemust</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Mängi uuesti</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Mängi uuesti</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Tume</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Värvid värvipimedatele (sinine ja oranž)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Lihtne harjutus: 16 katset harjutusmängudes</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Lihtne harjutus kehtib alates sinu järgmisest uuest mängust. Päevamõistatusel on alati 13 katset.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Lihtne harjutus: 16 katset harjutusmängudes</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Lihtne harjutus kehtib alates sinu järgmisest uuest mängust. Päevamõistatusel on alati 13 katset.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"et","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abdefghijklmnoprstuvþ","keyboard":[["e","r","t","u","i","o","p"],["a","s","d","f","g","h","j","k","l","þ"],["v","b","n","m"]],"strings":{"skip":"Liigu sisu juurde","brandLabel":"Octordle, avaleht","navDaily":"Päevane","navUnlimited":"Harjutus","navLanguages":"Keeled","stats":"Statistika","newGame":"Uus mäng","settings":"Seaded","close":"Sulge","noscript":"Octordle vajab JavaScripti. Lülita see selle saidi jaoks sisse ja laadi leht uuesti.","enter":"Sisesta","delete":"Kustuta","boardLabel":"Laud {n} / {total}","tileHit":"{letter}, õige","tileNear":"{letter}, vale koht","tileMiss":"{letter}, sõnas pole","puzzleLabel":"Mõistatus nr {n}. Laudu: {total}, katseid: {guesses}.","guessesLeftOne":"Katseid jäänud: {n}.","guessesLeftMany":"Katseid jäänud: {n}.","wordListFailed":"Sõnaloendit ei laaditud. Laadi leht uuesti ja proovi veel kord.","notEnough":"Liiga vähe tähti","notInList":"Sõnaloendis pole","announceGuess":"Katse {n} / {limit}. Lahendatud laudu: {solved} / {total}.","newGameStarted":"Uus mäng algas.","sure":"Kas oled kindel? Puuduta uuesti","resultTitle":"Tulemus","resultWon":"Lahendasid kõik 8 lauda","resultLost":"Katsed said otsa","resultWonText":"Vajasid katseid: {n} / {max}. Punktid: {points} ({better} on parem).","resultLostText":"Lahendatud laudu: {solved} / {total}. Punktid: {points} ({better} on parem).","missingUnder":"Puuduvad sõnad on nüüd nähtavad oma laudade all.","betterLower":"vähem","nextPuzzle":"Järgmine päevamõistatus {h} t {m} min pärast.","shareButton":"Jaga tulemust","playAgain":"Mängi uuesti","copied":"Tulemus kopeeritud","copyFailed":"Kopeerimine ebaõnnestus. Vali ülaltoodud tekst ja kopeeri see käsitsi.","shareUnlimited":"{name}, harjutus","shareUnlimitedEasy":"{name}, harjutus (lihtne)","scoreLower":"Punktid: {points} (vähem on parem)","unsolved":"Lahendatud {solved} / {total}","meanings":"Mida kaheksa sõna tähendavad","statsTitle":"Päevastatistika","statPlayed":"Mängitud","statWon":"Võidetud","statStreak":"Seeria","statBest":"Parim seeria","statsDist":"Võidetud mängudes vajalikud katsed","statsNote":"Statistikat hoitakse selles brauseris. Saidi andmete kustutamisel see nullitakse.","settingsTitle":"Seaded","theme":"Teema","themeAuto":"Nagu minu seade","themeLight":"Hele","themeDark":"Tume","colorblind":"Värvid värvipimedatele (sinine ja oranž)","easy":"Lihtne harjutus: 16 katset harjutusmängudes","easyNote":"Lihtne harjutus kehtib alates sinu järgmisest uuest mängust. Päevamõistatusel on alati 13 katset.","navLabel":"Põhimenüü","crumbHome":"Avaleht","crumbLabel":"Navigeerimistee","footerNote":"Octordle Game on sõltumatu mäng, mille on teinud entusiastid. Sellel pole seost teiste Octordle'i saitidega, Wordle'iga ega The New York Timesiga.","linkPrivacy":"Privaatsuspoliitika","linkContact":"Kontakt","unlimitedSub":"Igas mängus kaheksa uut sõna. Midagi siit ei lähe sinu päevaseeriasse.","alsoIn":"Saadaval ka keeltes"}}</script>

@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistiche</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Nuova partita</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Nuova partita</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Impostazioni</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Condividi il risultato</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Gioca ancora</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Gioca ancora</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Scuro</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Colori per daltonici (blu e arancione)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Allenamento facile: 16 tentativi nelle partite di allenamento</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">L'allenamento facile vale dalla prossima nuova partita. La sfida del giorno usa sempre 13 tentativi.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Allenamento facile: 16 tentativi nelle partite di allenamento</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>L'allenamento facile vale dalla prossima nuova partita. La sfida del giorno usa sempre 13 tentativi.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"it","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnopqrstuvwxyz","keyboard":[["q","w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","x","c","v","b","n","m"]],"strings":{"skip":"Vai al contenuto","brandLabel":"Octordle, home","navDaily":"Giornaliero","navUnlimited":"Allenamento","navLanguages":"Lingue","stats":"Statistiche","newGame":"Nuova partita","settings":"Impostazioni","close":"Chiudi","noscript":"Octordle richiede JavaScript. Attivalo per questo sito e ricarica la pagina.","enter":"Invio","delete":"Cancella","boardLabel":"Tabellone {n} di {total}","tileHit":"{letter}, corretta","tileNear":"{letter}, posto sbagliato","tileMiss":"{letter}, non è nella parola","puzzleLabel":"Sfida n. {n}. {total} tabelloni, {guesses} tentativi.","guessesLeftOne":"Resta {n} tentativo.","guessesLeftMany":"Restano {n} tentativi.","wordListFailed":"La lista di parole non si è caricata. Ricarica la pagina per riprovare.","notEnough":"Lettere insufficienti","notInList":"Non è nella lista di parole","announceGuess":"Tentativo {n} di {limit}. {solved} tabelloni risolti su {total}.","newGameStarted":"Nuova partita iniziata.","sure":"Sicuro? Tocca di nuovo","resultTitle":"Risultato","resultWon":"Hai risolto tutti gli 8 tabelloni","resultLost":"Tentativi esauriti","resultWonText":"Ti sono serviti {n} tentativi su {max}. Punteggio {points} ({better} è meglio).","resultLostText":"Hai risolto {solved} tabelloni su {total}. Punteggio {points} ({better} è meglio).","missingUnder":"Le parole mancanti ora compaiono sotto i rispettivi tabelloni.","betterLower":"meno","nextPuzzle":"Prossima sfida del giorno tra {h} h {m} min.","shareButton":"Condividi il risultato","playAgain":"Gioca ancora","copied":"Risultato copiato","copyFailed":"Copia non riuscita. Seleziona il testo qui sopra e copialo a mano.","shareUnlimited":"{name} allenamento","shareUnlimitedEasy":"{name} allenamento (facile)","scoreLower":"Punteggio {points} (meno è meglio)","unsolved":"{solved} risolti su {total}","meanings":"Il significato delle otto parole","statsTitle":"Statistiche giornaliere","statPlayed":"Partite","statWon":"Vinte","statStreak":"Serie","statBest":"Serie migliore","statsDist":"Tentativi necessari nelle partite vinte","statsNote":"Le statistiche restano in questo browser. Cancellando i dati del sito si azzerano.","settingsTitle":"Impostazioni","theme":"Tema","themeAuto":"Come il mio dispositivo","themeLight":"Chiaro","themeDark":"Scuro","colorblind":"Colori per daltonici (blu e arancione)","easy":"Allenamento facile: 16 tentativi nelle partite di allenamento","easyNote":"L'allenamento facile vale dalla prossima nuova partita. La sfida del giorno usa sempre 13 tentativi.","navLabel":"Principale","crumbHome":"Home","crumbLabel":"Percorso di navigazione","footerNote":"Octordle Game è un gioco indipendente creato da appassionati. Non è affiliato ad altri siti Octordle, a Wordle né al New York Times.","linkPrivacy":"Informativa sulla privacy","linkContact":"Contatti","unlimitedSub":"Otto parole nuove a ogni partita. Niente qui conta per la tua serie giornaliera.","alsoIn":"Disponibile anche in"}}</script>

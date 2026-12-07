@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">İstatistikler</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Yeni oyun</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Yeni oyun</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Ayarlar</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Sonucu paylaş</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Tekrar oyna</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Tekrar oyna</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Koyu</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Renk körlüğü renkleri (mavi ve turuncu)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Kolay alıştırma: alıştırma oyunlarında 16 tahmin</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Kolay alıştırma bir sonraki yeni oyunundan itibaren geçerlidir. Günlük bulmacada her zaman 13 tahmin vardır.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Kolay alıştırma: alıştırma oyunlarında 16 tahmin</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Kolay alıştırma bir sonraki yeni oyunundan itibaren geçerlidir. Günlük bulmacada her zaman 13 tahmin vardır.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"tr","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvyzı","keyboard":[["e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l","ı"],["z","c","v","b","n","m"]],"strings":{"skip":"İçeriğe geç","brandLabel":"Octordle, ana sayfa","navDaily":"Günlük","navUnlimited":"Alıştırma","navLanguages":"Diller","stats":"İstatistikler","newGame":"Yeni oyun","settings":"Ayarlar","close":"Kapat","noscript":"Octordle için JavaScript gerekir. Bu site için açın ve sayfayı yeniden yükleyin.","enter":"Gir","delete":"Sil","boardLabel":"Tahta {n} / {total}","tileHit":"{letter}, doğru","tileNear":"{letter}, yanlış yerde","tileMiss":"{letter}, kelimede yok","puzzleLabel":"Bulmaca no. {n}. {total} tahta, {guesses} tahmin hakkı.","guessesLeftOne":"Kalan tahmin: {n}.","guessesLeftMany":"Kalan tahmin: {n}.","wordListFailed":"Kelime listesi yüklenemedi. Yeniden denemek için sayfayı yenileyin.","notEnough":"Yeterli harf yok","notInList":"Kelime listesinde yok","announceGuess":"Tahmin {n} / {limit}. Çözülen tahta: {solved} / {total}.","newGameStarted":"Yeni oyun başladı.","sure":"Emin misiniz? Yeniden dokunun","resultTitle":"Sonuç","resultWon":"8 tahtanın hepsini çözdünüz","resultLost":"Tahmin hakkı bitti","resultWonText":"{max} tahminin {n} tanesini kullandınız. Puan {points} ({better} daha iyi).","resultLostText":"{total} tahtanın {solved} tanesini çözdünüz. Puan {points} ({better} daha iyi).","missingUnder":"Eksik kelimeler artık tahtalarının altında görünüyor.","betterLower":"daha az puan","nextPuzzle":"Sonraki günlük bulmaca {h} sa {m} dk sonra.","shareButton":"Sonucu paylaş","playAgain":"Tekrar oyna","copied":"Sonuç kopyalandı","copyFailed":"Kopyalama başarısız oldu. Yukarıdaki metni seçip elle kopyalayın.","shareUnlimited":"{name} alıştırma","shareUnlimitedEasy":"{name} alıştırma (kolay)","scoreLower":"Puan {points} (daha az daha iyi)","unsolved":"{total} tahtanın {solved} tanesi çözüldü","meanings":"Sekiz kelimenin anlamları","statsTitle":"Günlük istatistikler","statPlayed":"Oynanan","statWon":"Kazanılan","statStreak":"Seri","statBest":"En iyi seri","statsDist":"Kazanılan oyunlarda gereken tahmin sayısı","statsNote":"İstatistikler bu tarayıcıda tutulur. Site verilerini silerseniz sıfırlanır.","settingsTitle":"Ayarlar","theme":"Tema","themeAuto":"Cihazımla aynı","themeLight":"Açık","themeDark":"Koyu","colorblind":"Renk körlüğü renkleri (mavi ve turuncu)","easy":"Kolay alıştırma: alıştırma oyunlarında 16 tahmin","easyNote":"Kolay alıştırma bir sonraki yeni oyunundan itibaren geçerlidir. Günlük bulmacada her zaman 13 tahmin vardır.","navLabel":"Ana menü","crumbHome":"Ana sayfa","crumbLabel":"Sayfa yolu","footerNote":"Octordle Game, hayranlar tarafından yapılmış bağımsız bir bulmacadır. Diğer Octordle siteleri, Wordle veya The New York Times ile bağlantısı yoktur.","linkPrivacy":"Gizlilik politikası","linkContact":"İletişim","unlimitedSub":"Her oyunda sekiz yeni kelime. Buradakiler günlük serinize sayılmaz.","alsoIn":"Şu dillerde de var"}}</script>

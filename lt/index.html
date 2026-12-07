@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistika</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Naujas žaidimas</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Naujas žaidimas</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Nustatymai</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Dalytis rezultatu</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Žaisti dar kartą</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Žaisti dar kartą</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Tamsi</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Spalvos daltonikams (mėlyna ir oranžinė)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Lengva treniruotė: 16 bandymų treniruočių žaidimuose</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Lengva treniruotė galioja nuo kito naujo žaidimo. Dienos galvosūkyje visada yra 13 bandymų.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Lengva treniruotė: 16 bandymų treniruočių žaidimuose</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Lengva treniruotė galioja nuo kito naujo žaidimo. Dienos galvosūkyje visada yra 13 bandymų.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"lt","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnoprstuvyz","keyboard":[["e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","c","v","b","n","m"]],"strings":{"skip":"Pereiti prie turinio","brandLabel":"Octordle, pradžia","navDaily":"Dienos","navUnlimited":"Treniruotė","navLanguages":"Kalbos","stats":"Statistika","newGame":"Naujas žaidimas","settings":"Nustatymai","close":"Uždaryti","noscript":"Octordle reikia JavaScript. Įjunkite jį šiai svetainei ir iš naujo įkelkite puslapį.","enter":"Įvesti","delete":"Ištrinti","boardLabel":"Lenta {n} iš {total}","tileHit":"{letter}, teisingai","tileNear":"{letter}, netinkama vieta","tileMiss":"{letter}, žodyje nėra","puzzleLabel":"Galvosūkis nr. {n}. Lentų: {total}, bandymų: {guesses}.","guessesLeftOne":"Liko bandymų: {n}.","guessesLeftMany":"Liko bandymų: {n}.","wordListFailed":"Žodžių sąrašas neįsikėlė. Iš naujo įkelkite puslapį ir bandykite dar kartą.","notEnough":"Per mažai raidžių","notInList":"Nėra žodžių sąraše","announceGuess":"Bandymas {n} iš {limit}. Išspręsta lentų: {solved} iš {total}.","newGameStarted":"Prasidėjo naujas žaidimas.","sure":"Tikrai? Palieskite dar kartą","resultTitle":"Rezultatas","resultWon":"Išsprendėte visas 8 lentas","resultLost":"Bandymai baigėsi","resultWonText":"Prireikė bandymų: {n} iš {max}. Taškai: {points} (kuo {better}, tuo geriau).","resultLostText":"Išspręsta lentų: {solved} iš {total}. Taškai: {points} (kuo {better}, tuo geriau).","missingUnder":"Trūkę žodžiai dabar rodomi po savo lentomis.","betterLower":"mažiau","nextPuzzle":"Kitas dienos galvosūkis po {h} val. {m} min.","shareButton":"Dalytis rezultatu","playAgain":"Žaisti dar kartą","copied":"Rezultatas nukopijuotas","copyFailed":"Nukopijuoti nepavyko. Pažymėkite tekstą aukščiau ir nukopijuokite rankiniu būdu.","shareUnlimited":"{name}, treniruotė","shareUnlimitedEasy":"{name}, treniruotė (lengva)","scoreLower":"Taškai: {points} (kuo mažiau, tuo geriau)","unsolved":"Išspręsta {solved} iš {total}","meanings":"Ką reiškia aštuoni žodžiai","statsTitle":"Dienos statistika","statPlayed":"Sužaista","statWon":"Laimėta","statStreak":"Serija","statBest":"Geriausia serija","statsDist":"Kiek bandymų prireikė laimėtuose žaidimuose","statsNote":"Statistika saugoma šioje naršyklėje. Išvalius svetainės duomenis ji nunulinama.","settingsTitle":"Nustatymai","theme":"Tema","themeAuto":"Kaip mano įrenginys","themeLight":"Šviesi","themeDark":"Tamsi","colorblind":"Spalvos daltonikams (mėlyna ir oranžinė)","easy":"Lengva treniruotė: 16 bandymų treniruočių žaidimuose","easyNote":"Lengva treniruotė galioja nuo kito naujo žaidimo. Dienos galvosūkyje visada yra 13 bandymų.","navLabel":"Pagrindinis","crumbHome":"Pradžia","crumbLabel":"Naršymo kelias","footerNote":"Octordle Game yra nepriklausomas žaidimas, sukurtas entuziastų. Jis nesusijęs su kitomis Octordle svetainėmis, Wordle ar The New York Times.","linkPrivacy":"Privatumo politika","linkContact":"Kontaktai","unlimitedSub":"Kiekviename žaidime aštuoni nauji žodžiai. Niekas čia neįskaitoma į jūsų dienos seriją.","alsoIn":"Taip pat pasiekiama kalbomis"}}</script>

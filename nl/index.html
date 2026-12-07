@@ -100,15 +100,10 @@
     </div>
     <div class="tools">
       <button type="button" class="tool" data-open="stats" data-only="daily">Statistieken</button>
-      <button type="button" class="tool" data-new-game data-only="unlimited">Nieuw spel</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited" hidden>Nieuw spel</button>
       <a class="tool" id="mode-switch" hidden></a>
       <button type="button" class="tool" data-open="settings">Instellingen</button>
     </div>
-  </div>
-
-  <div class="wrap archive-bar" data-only="archive">
-    <label for="archive-pick"></label>
-    <select id="archive-pick"></select>
   </div>
 
   <div class="wrap">
@@ -132,7 +127,7 @@
     </details>
     <div class="dialog-actions">
       <button type="button" class="btn" id="btn-share" autofocus>Resultaat delen</button>
-      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Nog een keer</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited" hidden>Nog een keer</button>
     </div>
     <p class="muted" id="next-puzzle" data-only="daily"></p>
   </dialog>
@@ -156,8 +151,8 @@
       <label class="opt"><input type="radio" name="theme" value="dark"> Donker</label>
     </fieldset>
     <label class="opt"><input type="checkbox" id="opt-cb"> Kleuren voor kleurenblindheid (blauw en oranje)</label>
-    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Makkelijk oefenen: 16 pogingen in oefenspellen</label>
-    <p class="muted" data-only="unlimited" data-variants="classic">Makkelijk oefenen geldt vanaf je volgende nieuwe spel. De dagpuzzel heeft altijd 13 pogingen.</p>
+    <label class="opt" data-only="unlimited" data-variants="classic" hidden><input type="checkbox" id="opt-easy"> Makkelijk oefenen: 16 pogingen in oefenspellen</label>
+    <p class="muted" data-only="unlimited" data-variants="classic" hidden>Makkelijk oefenen geldt vanaf je volgende nieuwe spel. De dagpuzzel heeft altijd 13 pogingen.</p>
   </dialog>
 </section>
 <script type="application/json" id="i18n">{"lang":"nl","dir":"ltr","fold":"latin","foldMap":"","alphabet":"abcdefghijklmnopqrstuvwxyzĳ","keyboard":[["q","w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l","ĳ"],["z","x","c","v","b","n","m"]],"strings":{"skip":"Ga naar de inhoud","brandLabel":"Octordle, home","navDaily":"Dagelijks","navUnlimited":"Oefenen","navLanguages":"Talen","stats":"Statistieken","newGame":"Nieuw spel","settings":"Instellingen","close":"Sluiten","noscript":"Octordle heeft JavaScript nodig. Zet het aan voor deze site en laad de pagina opnieuw.","enter":"Enter","delete":"Wissen","boardLabel":"Bord {n} van {total}","tileHit":"{letter}, goed","tileNear":"{letter}, verkeerde plek","tileMiss":"{letter}, niet in het woord","puzzleLabel":"Puzzel nr. {n}. {total} borden, {guesses} pogingen.","guessesLeftOne":"Nog {n} poging over.","guessesLeftMany":"Nog {n} pogingen over.","wordListFailed":"De woordenlijst is niet geladen. Laad de pagina opnieuw om het nog eens te proberen.","notEnough":"Te weinig letters","notInList":"Niet in de woordenlijst","announceGuess":"Poging {n} van {limit}. {solved} van {total} borden opgelost.","newGameStarted":"Nieuw spel gestart.","sure":"Zeker? Tik nog een keer","resultTitle":"Resultaat","resultWon":"Je hebt alle 8 borden opgelost","resultLost":"Geen pogingen meer","resultWonText":"Je had {n} van {max} pogingen nodig. Score {points} ({better} is beter).","resultLostText":"Je hebt {solved} van {total} borden opgelost. Score {points} ({better} is beter).","missingUnder":"De ontbrekende woorden staan nu onder hun borden.","betterLower":"lager","nextPuzzle":"Volgende dagpuzzel over {h} u {m} min.","shareButton":"Resultaat delen","playAgain":"Nog een keer","copied":"Resultaat gekopieerd","copyFailed":"Kopiëren mislukt. Selecteer de tekst hierboven en kopieer hem handmatig.","shareUnlimited":"{name} oefenen","shareUnlimitedEasy":"{name} oefenen (makkelijk)","scoreLower":"Score {points} (lager is beter)","unsolved":"{solved} van {total} opgelost","meanings":"Wat de acht woorden betekenen","statsTitle":"Dagstatistieken","statPlayed":"Gespeeld","statWon":"Gewonnen","statStreak":"Reeks","statBest":"Beste reeks","statsDist":"Benodigde pogingen in gewonnen spellen","statsNote":"Statistieken blijven in deze browser staan. Als je de sitegegevens wist, worden ze gereset.","settingsTitle":"Instellingen","theme":"Thema","themeAuto":"Zoals mijn apparaat","themeLight":"Licht","themeDark":"Donker","colorblind":"Kleuren voor kleurenblindheid (blauw en oranje)","easy":"Makkelijk oefenen: 16 pogingen in oefenspellen","easyNote":"Makkelijk oefenen geldt vanaf je volgende nieuwe spel. De dagpuzzel heeft altijd 13 pogingen.","navLabel":"Hoofdmenu","crumbHome":"Home","crumbLabel":"Broodkruimelpad","footerNote":"Octordle Game is een onafhankelijke puzzel, gemaakt door fans. Het is niet verbonden aan andere Octordle-sites, Wordle of The New York Times.","linkPrivacy":"Privacybeleid","linkContact":"Contact","unlimitedSub":"Elk spel acht nieuwe woorden. Niets hier telt mee voor je dagelijkse reeks.","alsoIn":"Ook beschikbaar in"}}</script>
