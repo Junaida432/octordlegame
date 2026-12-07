@@ -3,8 +3,8 @@
  * If that copy is from an earlier UTC day (the daily build has not run yet), redraw it here
  * with the same renderer, so the page always matches the game.
  */
-import { utcDateKey } from './engine.40f79f7fcf.js';
-import { dailyInfo, hintsHTML, yesterdayHTML, shiftDate } from './daily-render.4d4b9447e7.js';
+import { utcDateKey } from './engine.119a513a95.js';
+import { dailyInfo, hintsHTML, yesterdayHTML, shiftDate } from './daily-render.f28295fb62.js';
 
 const root = document.getElementById('hints');
 if (root) start(root);
