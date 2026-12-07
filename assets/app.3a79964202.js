@@ -541,9 +541,11 @@ async function startGame(root) {
   const cb = $('#opt-cb', root);
   cb.checked = prefs.cb;
   cb.addEventListener('change', () => { prefs.cb = cb.checked; store.set(PREFS_KEY, prefs); applyPrefs(); });
-  const easy = $('#opt-easy', root);
-  easy.checked = prefs.easy;
-  easy.addEventListener('change', () => { prefs.easy = easy.checked; store.set(PREFS_KEY, prefs); });
+  const easy = $('#opt-easy', root); // only on classic pages: the other modes have no easy practice
+  if (easy) {
+    easy.checked = prefs.easy;
+    easy.addEventListener('change', () => { prefs.easy = easy.checked; store.set(PREFS_KEY, prefs); });
+  }
 
   /* ----- end of game ----- */
   let countdownTimer;
