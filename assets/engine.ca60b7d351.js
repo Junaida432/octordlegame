@@ -23,6 +23,7 @@ export const MAX_GUESSES = 13;
  *   duel     : a classic puzzle shared by link, so two players race on the same eight words.
  *   theme    : the daily classic game with all eight answers taken from one theme (Animals, Food...).
  *   hard     : the daily classic game where every guess must follow the clues of at least one board (see hardModeOk).
+ *   seqhard  : Sequence with the hard rule on the board on screen, 15 guesses.
  */
 export const VARIANTS = {
   classic: { maxGuesses: 13, sequence: false, starters: 0 },
@@ -38,6 +39,7 @@ export const VARIANTS = {
   duel: { maxGuesses: 13, sequence: false, starters: 0 },
   theme: { maxGuesses: 13, sequence: false, starters: 0 },
   hard: { maxGuesses: 13, sequence: false, starters: 0, hard: true },
+  seqhard: { maxGuesses: 15, sequence: true, starters: 0, hard: true },
 };
 export const variantOf = (game) => VARIANTS[game.variant] || VARIANTS.classic;
 export const guessLimit = (game) => variantOf(game).maxGuesses;
@@ -137,12 +139,13 @@ export function keyPips(game, letter) {
  * Hard mode check. Wordle's hard mode rule (greens stay in place, yellows must be used) cannot hold on all
  * eight boards at once, so a guess only has to follow every clue of at least one unsolved board.
  * Boards with no green or yellow yet carry no clue and are skipped; with no clues anywhere, any word goes.
+ * Sequence Hard passes `only`, the board on screen: then that board's clues are the rule.
  * Returns true when the guess is allowed.
  */
-export function hardModeOk(game, guess) {
+export function hardModeOk(game, guess, only = -1) {
   let anyClue = false;
   for (let board = 0; board < game.answers.length; board++) {
-    if (game.solvedAt[board] !== -1) continue;
+    if (game.solvedAt[board] !== -1 || (only !== -1 && board !== only)) continue;
     const rows = boardRows(game, board);
     if (!rows.some((row) => row.marks.some((m) => m !== 'miss'))) continue;
     anyClue = true;

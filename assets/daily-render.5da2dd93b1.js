@@ -4,8 +4,8 @@
  *   - scripts/daily.mjs writes it into the static pages every day (what Google reads);
  *   - hints-today.js redraws it in the browser if the static copy is from an earlier day.
  */
-import { pickAnswers, puzzleNumber, dayDiff } from './engine.f335787e4b.js';
-import { hintSteps } from './solver.85d912c5ec.js';
+import { pickAnswers, puzzleNumber, dayDiff } from './engine.ca60b7d351.js';
+import { hintSteps } from './solver.8d47c2995b.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
