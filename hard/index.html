@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Octordle Hard Mode – Daily Puzzle Where Every Guess Must Use the Clues</title>
+<meta name="description" content="Play Octordle Hard Mode free: 8 hidden words, 13 guesses, and every guess must use the green and yellow clues of at least one board. New puzzle daily.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://octordlegame.org/hard/">
+
+<meta name="theme-color" content="#f1f3f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11172a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:site_name" content="Octordle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Octordle Hard Mode – Daily Puzzle Where Every Guess Must Use the Clues">
+<meta property="og:description" content="Play Octordle Hard Mode free: 8 hidden words, 13 guesses, and every guess must use the green and yellow clues of at least one board. New puzzle daily.">
+<meta property="og:url" content="https://octordlegame.org/hard/">
+<meta property="og:image" content="https://octordlegame.org/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Octordle: eight word boards, 13 guesses">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/main.46c87a9920.css">
+<link rel="preload" href="/assets/words.cab0b546b9.json" as="fetch" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["VideoGame","WebApplication"],"@id":"https://octordlegame.org/hard/#game","name":"Octordle Hard","url":"https://octordlegame.org/hard/","description":"Play Octordle Hard Mode free: 8 hidden words, 13 guesses, and every guess must use the green and yellow clues of at least one board. New puzzle daily.","genre":["Word game","Puzzle"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any modern web browser","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://octordlegame.org/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://octordlegame.org/"},{"@type":"ListItem","position":2,"name":"Hard Mode","item":"https://octordlegame.org/hard/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Octordle Hard Mode?","acceptedAnswer":{"@type":"Answer","text":"The daily Octordle with one extra rule: from your second guess on, every guess must use all the green and yellow clues of at least one unsolved board."}},{"@type":"Question","name":"Why only one board and not all eight?","acceptedAnswer":{"@type":"Answer","text":"The eight boards give different clues, so a word that fits all of them usually does not exist. Asking for one board keeps the game possible but stops free guesses that ignore every clue."}},{"@type":"Question","name":"What counts as using the clues?","acceptedAnswer":{"@type":"Answer","text":"Green letters must stay in the same spot, and yellow letters must appear somewhere in the word, as many times as the clues show. Gray letters are not checked, the same as Wordle's hard mode."}},{"@type":"Question","name":"Does Hard Mode count toward my daily streak?","acceptedAnswer":{"@type":"Answer","text":"Hard Mode keeps its own stats and streak, separate from the classic daily puzzle."}}]}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DJPF5GDRQF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-DJPF5GDRQF');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8621746754282068"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Octordle home">
+      <span class="mark" data-progress aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">Octordle</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul><li><a href="/">Daily</a></li><li><a href="/unlimited/">Unlimited</a></li><li><a href="/sequence/">Sequence</a></li><li><a href="/rescue/">Rescue</a></li><li><a href="/archive/">Archive</a></li><li><a href="/daily-hints/">Hints</a></li><li><a href="/word-finder/">Solver</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Hard Mode</span></nav>
+<section class="game" data-game data-mode="daily" data-variant="hard" data-words="/assets/words.cab0b546b9.json" data-definitions="/assets/definitions.ad24696222.json" data-wiktionary="" data-switch="" data-epoch="2026-09-20" aria-labelledby="game-title">
+  <div class="wrap game-bar">
+    <div>
+      <h1 id="game-title">Octordle Hard Mode: Today's Puzzle</h1>
+      <p class="sub" id="puzzle-label">Hard #79 · Monday, December 7, 2026 · 8 boards, 13 guesses, clues must be used</p>
+      <p class="sub status" id="guess-status"></p>
+    </div>
+    <div class="tools">
+      <button type="button" class="tool" data-open="stats" data-only="daily">Stats</button>
+      <button type="button" class="tool" data-new-game data-only="unlimited">New game</button>
+      <a class="tool" id="mode-switch" hidden></a>
+      <button type="button" class="tool" data-open="settings">Settings</button>
+    </div>
+  </div>
+
+  <div class="wrap archive-bar" data-only="archive">
+    <label for="archive-pick">Pick a past puzzle</label>
+    <select id="archive-pick"></select>
+  </div>
+
+  <div class="wrap">
+    <noscript><p class="noscript">Octordle needs JavaScript to run. Turn it on for this site and reload the page.</p></noscript>
+    <div class="boards" id="boards"></div>
+  </div>
+
+  <div class="kb-wrap"><div class="wrap"><div class="kb" id="keyboard"></div></div></div>
+
+  <p class="sr-only" id="sr-status" role="status" aria-live="polite"></p>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="dlg-result" aria-labelledby="result-title">
+    <button type="button" class="close" data-close aria-label="Close">&times;</button>
+    <h2 id="result-title">Result</h2>
+    <p id="result-text"></p>
+    <pre class="share-preview" id="share-preview"></pre>
+    <details class="meanings" id="meanings" hidden>
+      <summary>What the eight words mean</summary>
+      <ul id="word-meanings"></ul>
+    </details>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="btn-share" autofocus>Share result</button>
+      <button type="button" class="btn alt" id="btn-again" data-only="unlimited">Play again</button>
+    </div>
+    <p class="muted" id="next-puzzle" data-only="daily"></p>
+  </dialog>
+
+  <dialog id="dlg-stats" aria-labelledby="stats-title">
+    <button type="button" class="close" data-close aria-label="Close">&times;</button>
+    <h2 id="stats-title">Daily stats</h2>
+    <div class="stat-row" id="stat-row"></div>
+    <h3 class="sr-only">Guesses needed in won games</h3>
+    <ul class="dist" id="stat-dist"></ul>
+    <p class="muted">Stats live in this browser. Clearing site data resets them.</p>
+  </dialog>
+
+  <dialog id="dlg-settings" aria-labelledby="settings-title">
+    <button type="button" class="close" data-close aria-label="Close">&times;</button>
+    <h2 id="settings-title">Settings</h2>
+    <fieldset>
+      <legend>Theme</legend>
+      <label class="opt"><input type="radio" name="theme" value="auto"> Match my device</label>
+      <label class="opt"><input type="radio" name="theme" value="light"> Light</label>
+      <label class="opt"><input type="radio" name="theme" value="dark"> Dark</label>
+    </fieldset>
+    <label class="opt"><input type="checkbox" id="opt-cb"> Colorblind colors (blue and orange)</label>
+    <label class="opt" data-only="unlimited" data-variants="classic"><input type="checkbox" id="opt-easy"> Easy practice: 16 guesses in unlimited games</label>
+    <p class="muted" data-only="unlimited" data-variants="classic">Easy practice applies from your next New game. The daily puzzle always uses 13 guesses.</p>
+  </dialog>
+</section>
+<script type="application/json" id="i18n">{"lang":"en","dir":"ltr","fold":"none","foldMap":"","alphabet":"abcdefghijklmnopqrstuvwxyz","keyboard":[["q","w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","x","c","v","b","n","m"]],"strings":{"skip":"Skip to content","brandLabel":"Octordle home","navDaily":"Daily","navUnlimited":"Unlimited","navLanguages":"Languages","stats":"Stats","newGame":"New game","settings":"Settings","close":"Close","noscript":"Octordle needs JavaScript to run. Turn it on for this site and reload the page.","enter":"Enter","delete":"Delete","boardLabel":"Board {n} of {total}","tileHit":"{letter}, correct","tileNear":"{letter}, wrong spot","tileMiss":"{letter}, not in word","puzzleLabel":"Puzzle #{n}. {total} boards, {guesses} guesses.","guessesLeftOne":"{n} guess left.","guessesLeftMany":"{n} guesses left.","wordListFailed":"The word list did not load. Reload the page to try again.","notEnough":"Not enough letters","notInList":"Not in the word list","announceGuess":"Guess {n} of {limit}. {solved} of {total} boards solved.","newGameStarted":"New game started.","sure":"Sure? Tap again","resultTitle":"Result","resultWon":"You solved all 8 boards","resultLost":"Out of guesses","resultWonText":"You needed {n} of {max} guesses. Score {points} ({better} is better).","resultLostText":"You solved {solved} of {total} boards. Score {points} ({better} is better).","missingUnder":"The missing words now show under their boards.","betterLower":"lower","nextPuzzle":"Next daily puzzle in {h}h {m}m.","shareButton":"Share result","playAgain":"Play again","copied":"Result copied","copyFailed":"Copy failed. Select the text above and copy it by hand.","shareUnlimited":"{name} unlimited","shareUnlimitedEasy":"{name} unlimited (easy)","scoreLower":"Score {points} (lower is better)","unsolved":"{solved} of {total} solved","meanings":"What the eight words mean","statsTitle":"Daily stats","statPlayed":"Played","statWon":"Won","statStreak":"Streak","statBest":"Best streak","statsDist":"Guesses needed in won games","statsNote":"Stats live in this browser. Clearing site data resets them.","settingsTitle":"Settings","theme":"Theme","themeAuto":"Match my device","themeLight":"Light","themeDark":"Dark","colorblind":"Colorblind colors (blue and orange)","easy":"Easy practice: 16 guesses in unlimited games","easyNote":"Easy practice applies from your next New game. The daily puzzle always uses 13 guesses.","navLabel":"Main","crumbHome":"Home","crumbLabel":"Breadcrumb","footerNote":"Octordle Game is an independent, fan-made puzzle. It is not affiliated with other Octordle sites, Wordle, or The New York Times.","linkPrivacy":"Privacy policy","linkContact":"Contact","unlimitedSub":"A fresh set of eight words every game. Nothing here counts toward your daily streak.","alsoIn":"Also available in"},"englishOnly":{"pickPast":"Pick a past puzzle","puzzleLabelArchive":"Puzzle #{n} from {date}. Not counted in your stats.","noPast":"No past puzzles yet","noPastStatus":"The first past puzzle appears after the first daily puzzle ends.","wordOf":"Word {n} of {total}.","rescueStarters":"The first four rows are starter words.","seqAlso":"You also solved a word further down the list","seqAlsoMany":"You also solved {n} words further down the list","resultWonRescue":"Rescued! All 8 boards solved","missingList":"The missing words were: {words}.","betterHigher":"higher","scoreHigher":"Score {points} of {max} (higher is better)","shareArchive":"{name} #{n} (archive)","nameSequence":"Octordle Sequence","nameRescue":"Octordle Rescue","nameHard":"Octordle Hard"}}</script>
+
+
+<div class="wrap prose">
+  <p class="today-line"><!--daily:today-->Today's puzzle is <strong>#79</strong> for Monday, December 7, 2026. It resets at midnight UTC.<!--/daily:today--> Need a nudge? See <a href="/daily-hints/">today's hints</a>.</p>
+
+  <h2>How Octordle Hard Mode works</h2>
+  <p>Hard Mode is the daily Octordle with one extra rule. You still have eight hidden five-letter words and 13 guesses. But from your second guess on, every word you type must use all the green and yellow clues of at least one board you have not solved yet.</p>
+  <ul>
+    <li><strong>Green letters</strong> must stay in the same spot.</li>
+    <li><strong>Yellow letters</strong> must appear somewhere in the word, as many times as the clues show.</li>
+    <li><strong>Gray letters</strong> are not checked, just like in Wordle's hard mode.</li>
+  </ul>
+  <p>If a guess breaks the rule, the game tells you and the guess does not count. Boards that have no green or yellow yet are skipped.</p>
+
+  <h2>Why one board and not all eight?</h2>
+  <p>Every board gives different clues. A word that fits all eight boards at once almost never exists, so a rule for every board would make most games impossible. One board keeps the game fair, but it takes away the free "burner" guesses that test new letters while ignoring every clue. That is what makes Hard Mode hard.</p>
+
+  <h2>Hard Mode vs. the other modes</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Mode</th><th>Guesses</th><th>Extra rule</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/">Daily Octordle</a></td><td>13</td><td>None</td></tr>
+      <tr><td>Octordle Hard Mode</td><td>13</td><td>Each guess must use one board's clues</td></tr>
+      <tr><td><a href="/extreme/">Octordle Extreme</a></td><td>11</td><td>None</td></tr>
+      <tr><td><a href="/blitz/">Octordle Blitz</a></td><td>13</td><td>5-minute clock</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>How to win in Hard Mode</h2>
+  <h3>Make your first two words count</h3>
+  <p>Your first guess is free, so use a strong opener. In our <a href="/best-starting-words/">10,000-game test of starting words</a>, TRACE, CRANE and LATER did best. Your second guess already has to follow a board, so pick the board whose clues still leave room for new letters.</p>
+  <h3>Follow the board with the fewest clues</h3>
+  <p>A board with one yellow letter is the easiest rule to meet. Following it lets you test fresh letters for the other boards at the same time.</p>
+  <h3>Solve boards to free yourself</h3>
+  <p>Solved boards stop setting rules. Once a board is close, finish it.</p>
+
+  <h2>Frequently asked questions</h2>
+  <div class="faq"><h3>What is Octordle Hard Mode?</h3>
+<p>The daily Octordle with one extra rule: from your second guess on, every guess must use all the green and yellow clues of at least one unsolved board.</p>
+<h3>Why only one board and not all eight?</h3>
+<p>The eight boards give different clues, so a word that fits all of them usually does not exist. Asking for one board keeps the game possible but stops free guesses that ignore every clue.</p>
+<h3>What counts as using the clues?</h3>
+<p>Green letters must stay in the same spot, and yellow letters must appear somewhere in the word, as many times as the clues show. Gray letters are not checked, the same as Wordle's hard mode.</p>
+<h3>Does Hard Mode count toward my daily streak?</h3>
+<p>Hard Mode keeps its own stats and streak, separate from the classic daily puzzle.</p></div>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <ul><li><a href="/">Daily</a></li><li><a href="/unlimited/">Unlimited</a></li><li><a href="/sequence/">Sequence</a></li><li><a href="/rescue/">Rescue</a></li><li><a href="/how-to-play/">How to play</a></li><li><a href="/strategy/">Strategy</a></li><li><a href="/daily-hints/">Hints today</a></li><li><a href="/word-finder/">Octordle solver</a></li><li><a href="/archive/">Archive</a></li><li><a href="/sequence-unlimited/">Sequence unlimited</a></li><li><a href="/rescue-unlimited/">Rescue unlimited</a></li><li><a href="/chill/">Octordle Chill</a></li><li><a href="/extreme/">Octordle Extreme</a></li><li><a href="/blitz/">Octordle Blitz</a></li><li><a href="/marathon/">Octordle Marathon</a></li><li><a href="/4-letter-octordle/">4 letter Octordle</a></li><li><a href="/6-letter-octordle/">6 letter Octordle</a></li><li><a href="/duel/">Octordle Duel</a></li><li><a href="/theme-of-the-day/">Theme of the Day</a></li><li><a href="/hard/">Octordle Hard Mode</a></li><li><a href="/what-is-octordle/">What is Octordle</a></li><li><a href="/best-starting-words/">Best starting words</a></li><li><a href="/languages/">Languages</a></li></ul>
+    <ul class="legal"><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul>
+    <p>Octordle Game is an independent, fan-made puzzle. It is not affiliated with other Octordle sites, Wordle, or The New York Times.</p>
+  </div>
+</footer>
+
+<script type="module" src="/assets/app.eb472458fa.js"></script>
+
+</body>
+</html>
