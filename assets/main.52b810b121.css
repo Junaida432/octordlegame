@@ -222,6 +222,22 @@ legend { font-weight: 700; margin-bottom: 0.4rem; padding: 0; }
 .crumbs a { color: var(--muted); }
 .faq h3 { margin-top: 1.25rem; }
 
+/* ---------- sequence, rescue, archive ---------- */
+.game-bar .status { font-weight: 600; color: var(--ink); }
+.boards[data-seq] { grid-template-columns: minmax(0, 1fr); max-width: 16rem; margin-inline: auto; }
+.row.starter .tile { opacity: 0.85; outline: 1px dashed var(--muted); outline-offset: -2px; }
+.archive-bar { display: flex; align-items: center; gap: 0.6rem; padding-bottom: 0.6rem; flex-wrap: wrap; }
+.archive-bar label { font-weight: 700; }
+.archive-bar select { flex: 1 1 14rem; min-height: 2.5rem; padding: 0 0.6rem; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+
+.meanings { margin: 0.75rem 0; }
+.meanings summary { cursor: pointer; font-weight: 700; padding: 0.4rem 0; }
+.meanings ul { margin: 0.4rem 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.meanings li { margin-bottom: 0.35rem; }
+.meanings strong { text-transform: uppercase; letter-spacing: 0.05em; }
+.pic { display: inline-block; margin-right: 0.35rem; font-size: 1.15em; line-height: 1; }
+.meanings li { list-style: none; margin-left: -1.1rem; }
+
 /* ---------- tables, callouts, footer lists ---------- */
 .site-nav ul { flex-wrap: wrap; }
 .site-foot .legal { margin-top: -0.25rem; font-size: 0.85rem; }
@@ -264,8 +280,45 @@ legend { font-weight: 700; margin-bottom: 0.4rem; padding: 0; }
 .prose .hint-list { margin: 0; padding-left: 1.2rem; }
 .hint-list:empty { display: none; }
 .prose .hint-list li { margin-bottom: 0.3rem; }
-.hint-list .answer strong { letter-spacing: 0.1em; }
+.hint-list .revealed strong { letter-spacing: 0.1em; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Language pages */
+a.tool { display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
+.lang-switch { margin: 0 0 0.75rem; }
+.lang-switch summary { cursor: pointer; }
+.lang-switch ul { margin-top: 0.6rem; }
+.lang-grid { list-style: none; margin: 1rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.4rem 1rem; }
+.lang-grid span { color: var(--muted); font-size: 0.85rem; }
+.credits { font-size: 0.85rem; overflow-x: auto; display: block; }
+[dir="rtl"] dialog .close { right: auto; left: 0.6rem; }
+[dir="rtl"] .prose th, [dir="rtl"] .prose td { text-align: right; }
+[dir="rtl"] .dist .bar { text-align: left; }
+/* Translated button labels are longer than the English ones, so the tools drop under the title instead of squeezing it. */
+.game[data-switch="1"] .game-bar { flex-wrap: wrap; }
+.game[data-switch="1"] .game-bar > div:first-child { flex: 1 1 100%; }
+.game[data-switch="1"] .tools { flex-wrap: wrap; }
+/* ---------- Octordle solver ---------- */
+.solver-add { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.4rem; }
+.solver-add .text-input { flex: 1 1 10rem; max-width: 14rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; }
+.solver-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; margin: 0.6rem 0; }
+@media (min-width: 720px) { .solver-tabs { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+.solver-tabs .tab { display: flex; flex-direction: column; align-items: center; padding: 0.4rem 0.2rem; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; font: inherit; min-height: 2.75rem; }
+.solver-tabs .tab[aria-selected="true"] { border: 2px solid var(--ink); font-weight: 700; }
+.solver-tabs .tab[data-state="solved"], .solver-tabs .tab[data-state="one"] { border-color: var(--hit); }
+.solver-tabs .tab[data-state="none"] { border-color: #c0392b; }
+.tab-n { font-size: 0.8rem; }
+.tab-c { font-size: 0.75rem; color: var(--muted); }
+.solver-grid { display: grid; gap: 4px; justify-content: center; margin: 0.6rem 0; }
+.solver-row { grid-template-columns: repeat(5, 2.6rem) 2rem; gap: 4px; }
+.solver-row .tile { width: 2.6rem; height: 2.6rem; font-size: 1.2rem; border: 0; cursor: pointer; text-transform: uppercase; font-weight: 700; }
+.solver-row.after-solve { opacity: 0.35; }
+.row-del { border: 0; background: transparent; color: var(--muted); font-size: 1.3rem; cursor: pointer; }
+.suggest-list li strong { letter-spacing: 0.08em; }
+.static-board .tile { min-height: 1.4rem; }
+.hint-today details { margin: 0.35rem 0; }
+.hint-today summary { cursor: pointer; font-weight: 600; }
+.hint-today .answer-word { letter-spacing: 0.12em; font-weight: 800; }

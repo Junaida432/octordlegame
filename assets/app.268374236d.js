@@ -91,6 +91,8 @@ async function startGame(root) {
 
   /* ----- build the empty boards first so the layout never jumps ----- */
   const boardsEl = $('#boards', root);
+  boardsEl.replaceChildren(); // drop the static placeholder boards from the HTML
+  boardsEl.removeAttribute('aria-hidden');
   if (SEQ) boardsEl.dataset.seq = '';
   const tiles = []; // tiles[board][row][col]
   const rowEls = [];

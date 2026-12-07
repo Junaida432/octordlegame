@@ -1,0 +1,87 @@
+#!/usr/bin/env node
+/*
+ * Daily static update. Run once a day just after midnight UTC (see .github/workflows/daily.yml).
+ * Writes today's date, puzzle number, hints and answers into the static HTML, so search engines
+ * and players without JavaScript see the current puzzle. Safe to run more than once a day.
+ *
+ *   node scripts/daily.mjs              # today (UTC)
+ *   node scripts/daily.mjs 2026-12-08   # a given date, for testing
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => readFileSync(join(ROOT, p), 'utf8');
+const write = (p, s) => writeFileSync(join(ROOT, p), s);
+
+// The renderer has a hashed name: follow the hints page script to find it.
+const hintsScript = read('daily-hints/index.html').match(/\/assets\/(hints-today\.[0-9a-f]+\.js)/)[1];
+const renderer = read(`assets/${hintsScript}`).match(/\.\/(daily-render\.[0-9a-f]+\.js)/)[1];
+const { dailyInfo, hintsHTML, yesterdayHTML, shiftDate } = await import(join(ROOT, 'assets', renderer));
+
+const hintsPage = read('daily-hints/index.html');
+const attr = (name) => hintsPage.match(new RegExp(`${name}="([^"]+)"`))[1];
+const epoch = attr('data-epoch');
+const words = JSON.parse(read(attr('data-words')));
+const defs = JSON.parse(read(attr('data-definitions')));
+
+const dateKey = process.argv[2] || new Date().toISOString().slice(0, 10);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) throw new Error(`Bad date ${dateKey}`);
+const today = dailyInfo(words.a, dateKey, epoch);
+const yesterday = dailyInfo(words.a, shiftDate(dateKey, -1), epoch);
+
+/** Replace what sits between <!--daily:NAME--> and <!--/daily:NAME-->. */
+function fill(html, name, value) {
+  const re = new RegExp(`(<!--daily:${name}-->)[\\s\\S]*?(<!--/daily:${name}-->)`);
+  if (!re.test(html)) throw new Error(`Marker daily:${name} not found`);
+  return html.replace(re, (_, a, b) => a + value + b);
+}
+function setAttr(html, selectorRe, value) {
+  if (!selectorRe.test(html)) throw new Error(`Pattern not found: ${selectorRe}`);
+  return html.replace(selectorRe, (_, a, b) => a + value + b);
+}
+
+/* ----- daily-hints ----- */
+{
+  const title = `Octordle Hints Today #${today.n} (${today.short}): Clues &amp; Answers`;
+  const desc = `Octordle hints for today, puzzle #${today.n} (${today.short}): spoiler-free clues for all 8 boards, one at a time, plus today's answers, Sequence and Rescue hints, and yesterday's words.`;
+  let s = hintsPage;
+  s = setAttr(s, /(<title>)[^<]*(<\/title>)/, title);
+  s = setAttr(s, /(<meta name="description" content=")[^"]*(")/, desc);
+  s = setAttr(s, /(<meta property="og:title" content=")[^"]*(")/, title);
+  s = setAttr(s, /(<meta property="og:description" content=")[^"]*(")/, desc);
+  s = setAttr(s, /("dateModified":")[^"]*(")/, dateKey);
+  s = setAttr(s, /(<section id="hints"[^>]*data-date=")[^"]*(")/, dateKey);
+  s = fill(s, 'lede', `Hints and answers for Octordle #${today.n}, ${today.long}.`);
+  s = fill(s, 'hints', hintsHTML(today, defs));
+  s = fill(s, 'yesterday', yesterdayHTML(yesterday));
+  write('daily-hints/index.html', s);
+}
+
+/* ----- game pages: the date and number in the static label ----- */
+const games = [
+  ['index.html', `Octordle #${today.n} · ${today.long} · 8 boards, 13 guesses`],
+  ['sequence/index.html', `Sequence #${today.n} · ${today.long} · one board at a time, 15 guesses`],
+  ['rescue/index.html', `Rescue #${today.n} · ${today.long} · 4 starter words, 9 guesses`],
+];
+for (const [file, label] of games) {
+  let s = read(file);
+  s = setAttr(s, /(<p class="sub" id="puzzle-label">)[^<]*(<\/p>)/, label);
+  if (s.includes('<!--daily:today-->')) {
+    s = fill(s, 'today', `Today's puzzle is <strong>#${today.n}</strong> for ${today.long}. It resets at midnight UTC.`);
+  }
+  write(file, s);
+}
+
+/* ----- sitemap: pages that change every day ----- */
+{
+  let s = read('sitemap.xml');
+  for (const path of ['', 'daily-hints/', 'sequence/', 'rescue/', 'archive/']) {
+    const loc = `<loc>https://octordlegame.org/${path}</loc><lastmod>`;
+    s = s.replace(new RegExp(`(${loc.replace(/[.?/]/g, '\\$&')})\\d{4}-\\d{2}-\\d{2}`), `$1${dateKey}`);
+  }
+  write('sitemap.xml', s);
+}
+
+console.log(`Updated static pages for Octordle #${today.n} (${dateKey}).`);

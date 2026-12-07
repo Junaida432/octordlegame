@@ -1,21 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DJPF5GDRQF"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-DJPF5GDRQF');
-</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8621746754282068"
-     crossorigin="anonymous"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Octordle Word Finder: Find Words From Your Clues</title>
-<meta name="description" content="Use the Octordle word finder to list every five-letter word that fits your green, yellow and gray letters on one board. Free, instant, no login.">
+<title>Octordle Solver – Word Finder for All 8 Boards</title>
+<meta name="description" content="Free Octordle solver and word finder: enter your guesses, tap the colors, and see every word that fits each of the 8 boards, plus the best next guess. Handles double letters.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://octordlegame.org/word-finder/">
 
@@ -27,17 +16,28 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:site_name" content="Octordle">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Octordle Word Finder: Find Words From Your Clues">
-<meta property="og:description" content="Use the Octordle word finder to list every five-letter word that fits your green, yellow and gray letters on one board. Free, instant, no login.">
+<meta property="og:title" content="Octordle Solver – Word Finder for All 8 Boards">
+<meta property="og:description" content="Free Octordle solver and word finder: enter your guesses, tap the colors, and see every word that fits each of the 8 boards, plus the best next guess. Handles double letters.">
 <meta property="og:url" content="https://octordlegame.org/word-finder/">
 <meta property="og:image" content="https://octordlegame.org/og-default.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Octordle: eight word boards, 13 guesses">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/main.48e9036ba2.css">
+<link rel="stylesheet" href="/assets/main.52b810b121.css">
 <link rel="preload" href="/assets/words.cab0b546b9.json" as="fetch" crossorigin="anonymous">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://octordlegame.org/word-finder/#tool","name":"Octordle Word Finder","url":"https://octordlegame.org/word-finder/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://octordlegame.org/"},{"@type":"ListItem","position":2,"name":"Word finder","item":"https://octordlegame.org/word-finder/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the word finder show the answer to today's puzzle?","acceptedAnswer":{"@type":"Answer","text":"No. It filters words by the clues you type and never looks up today's words. It works the same on any board, in daily or unlimited mode."}},{"@type":"Question","name":"What are likely answers?","acceptedAnswer":{"@type":"Answer","text":"Likely answers come from the pool this game draws its puzzle words from. Other valid words are accepted as guesses but never chosen as answers."}},{"@type":"Question","name":"Why is my word missing?","acceptedAnswer":{"@type":"Answer","text":"Check for a typo in your clues, and remember to fill only what one board shows. A gray letter on another board does not apply here."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://octordlegame.org/word-finder/#tool","name":"Octordle Solver and Word Finder","url":"https://octordlegame.org/word-finder/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://octordlegame.org/"},{"@type":"ListItem","position":2,"name":"Octordle solver","item":"https://octordlegame.org/word-finder/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this an Octordle solver or a word finder?","acceptedAnswer":{"@type":"Answer","text":"Both. It finds every five-letter word that fits one board, and it solves across all eight boards by suggesting the guess that narrows them fastest."}},{"@type":"Question","name":"Does the solver show today's answers?","acceptedAnswer":{"@type":"Answer","text":"No. It only uses the colors you enter, so it works on the daily puzzle, unlimited games, Sequence and Rescue in the same way."}},{"@type":"Question","name":"Does it handle double letters?","acceptedAnswer":{"@type":"Answer","text":"Yes. It compares every possible answer against each guess with the same scoring rules as the game, so a yellow letter plus a gray copy of the same letter is read as exactly one."}},{"@type":"Question","name":"Why does a board show 0 left?","acceptedAnswer":{"@type":"Answer","text":"One tile on that board has the wrong color. Check each row against your game, or remove a guess with the × button and add it again."}}]}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DJPF5GDRQF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-DJPF5GDRQF');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8621746754282068"
+     crossorigin="anonymous"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -48,91 +48,82 @@
       <span class="brand-name">Octordle</span>
     </a>
     <nav class="site-nav" aria-label="Main">
-      <ul><li><a href="/">Daily</a></li><li><a href="/unlimited/">Unlimited</a></li><li><a href="/sequence/">Sequence</a></li><li><a href="/rescue/">Rescue</a></li><li><a href="/how-to-play/">How to play</a></li><li><a href="/strategy/">Strategy</a></li></ul>
+      <ul><li><a href="/">Daily</a></li><li><a href="/unlimited/">Unlimited</a></li><li><a href="/sequence/">Sequence</a></li><li><a href="/rescue/">Rescue</a></li><li><a href="/archive/">Archive</a></li><li><a href="/daily-hints/">Hints</a></li><li><a href="/word-finder/" aria-current="page">Solver</a></li></ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Word finder</span></nav>
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Octordle solver</span></nav>
 <article class="wrap prose">
-  <h1>Octordle Word Finder</h1>
-  <p class="lede">Stuck on one board? Type the green, yellow and gray letters it shows, and the word finder lists every five-letter word that still fits.</p>
+  <h1>Octordle Solver &amp; Word Finder</h1>
+  <p class="lede">Type the guesses you played, tap each tile to copy the colors a board shows, and the solver lists every word that still fits all eight boards. It also picks the next guess that narrows the boards fastest.</p>
 
-  <form class="widget" id="finder" data-words="/assets/words.cab0b546b9.json" autocomplete="off">
-    <fieldset>
-      <legend>Green letters: right letter, right spot</legend>
-      <div class="slots">
-        <input class="slot slot-green" data-green type="text" maxlength="1" inputmode="text" autocapitalize="characters" aria-label="Green letter, position 1">
-        <input class="slot slot-green" data-green type="text" maxlength="1" inputmode="text" autocapitalize="characters" aria-label="Green letter, position 2">
-        <input class="slot slot-green" data-green type="text" maxlength="1" inputmode="text" autocapitalize="characters" aria-label="Green letter, position 3">
-        <input class="slot slot-green" data-green type="text" maxlength="1" inputmode="text" autocapitalize="characters" aria-label="Green letter, position 4">
-        <input class="slot slot-green" data-green type="text" maxlength="1" inputmode="text" autocapitalize="characters" aria-label="Green letter, position 5">
+  <section class="widget solver" id="solver" data-words="/assets/words.cab0b546b9.json" aria-labelledby="solver-h">
+    <h2 id="solver-h" class="sr-only">Octordle solver</h2>
+    <form id="solver-form" class="solver-form" autocomplete="off">
+      <label for="solver-input"><strong>Add a guess</strong> (it goes on all 8 boards, just like in the game)</label>
+      <div class="solver-add">
+        <input class="text-input" id="solver-input" type="text" maxlength="5" autocapitalize="characters" spellcheck="false" placeholder="CRANE">
+        <button type="submit" class="btn">Add guess</button>
+        <button type="button" class="btn alt" id="solver-reset">Clear all</button>
       </div>
-    </fieldset>
-    <fieldset>
-      <legend>Yellow letters: in the word, wrong spot</legend>
-      <p class="hint-text">Under each position, type the letters that showed yellow in that spot.</p>
-      <div class="slots">
-        <input class="slot slot-yellow" data-yellow type="text" maxlength="4" autocapitalize="characters" aria-label="Yellow letters, position 1">
-        <input class="slot slot-yellow" data-yellow type="text" maxlength="4" autocapitalize="characters" aria-label="Yellow letters, position 2">
-        <input class="slot slot-yellow" data-yellow type="text" maxlength="4" autocapitalize="characters" aria-label="Yellow letters, position 3">
-        <input class="slot slot-yellow" data-yellow type="text" maxlength="4" autocapitalize="characters" aria-label="Yellow letters, position 4">
-        <input class="slot slot-yellow" data-yellow type="text" maxlength="4" autocapitalize="characters" aria-label="Yellow letters, position 5">
-      </div>
-    </fieldset>
-    <div>
-      <label for="finder-gray"><strong>Gray letters: not in the word</strong></label>
-      <input class="text-input" id="finder-gray" type="text" autocapitalize="characters" spellcheck="false" placeholder="For example: PLCHG">
-    </div>
-    <div class="tool-actions">
-      <button type="reset" class="btn alt">Clear</button>
-    </div>
-  </form>
+    </form>
+    <p id="solver-status" class="hint-text" role="status" aria-live="polite">Loading the word list.</p>
+    <div class="solver-tabs" id="solver-tabs" role="tablist" aria-label="Choose a board"></div>
+    <p class="hint-text">Tap a tile to change its color: gray, then yellow, then green. Copy the colors of the board picked above, then switch boards.</p>
+    <div class="solver-grid" id="solver-grid"></div>
+    <p class="muted" id="solver-summary"></p>
+  </section>
+  <noscript><p class="muted">The solver needs JavaScript. Turn it on for this site and reload the page.</p></noscript>
 
-  <h2>Matching words</h2>
-  <p id="finder-status" role="status" aria-live="polite">Type what your board shows and the matching words appear here.</p>
-  <noscript><p class="muted">The word finder needs JavaScript. Turn it on for this site and reload the page.</p></noscript>
-  <div id="finder-results"></div>
+  <h2>Words that fit this board</h2>
+  <div id="solver-results" aria-live="polite"></div>
 
-  <h2>How to use the Octordle word finder</h2>
+  <h2>Best next guess</h2>
+  <div id="solver-suggest" aria-live="polite"></div>
+  <p>Back in the game? Return to <a href="/">today's Octordle</a> or practice with <a href="/unlimited/">Octordle Unlimited</a>.</p>
+
+  <h2>How to use the Octordle solver</h2>
   <ol>
-    <li>Pick one board and read its tiles.</li>
-    <li>Type each green letter into the box for its position.</li>
-    <li>Under each position, type the letters that showed yellow in that spot.</li>
-    <li>Type every gray letter into the last box. The list updates as you type.</li>
+    <li>Type your first guess and press <strong>Add guess</strong>. It appears on every board, because in Octordle each guess goes to all eight.</li>
+    <li>Pick <strong>Board 1</strong> and tap the tiles until they match the colors in your game.</li>
+    <li>Switch to the next board and copy its colors. Each board tab shows how many answers are left.</li>
+    <li>When a board says <strong>1 left</strong>, that word is the answer. Type it in the game.</li>
   </ol>
 
-  <h2>Work one board at a time</h2>
-  <p>A gray tile speaks for one board only. If you mix clues from two boards, the finder will hide words that fit your board perfectly well.</p>
-  <p>Run the tool once per board, and it will not lead you astray. The <a href="/how-to-play/">how to play guide</a> explains why colors never carry over between boards.</p>
+  <h2>Repeated letters are handled exactly</h2>
+  <p>Many word finders only ask for green, yellow and gray letters, and they get double letters wrong. Say you guess SPEED and one E turns yellow while the other turns gray. That means the answer has exactly one E, not zero. A simple letter filter either drops the E or keeps words with two E's.</p>
+  <p>This solver never guesses at letter rules. It checks every possible answer by asking one question: would this word have given the same colors for every guess you played? Only words that pass for every row stay on the list, so double and triple letters are always counted correctly.</p>
 
-  <h2>What the two lists mean</h2>
-  <p>Likely answers come from the pool that the daily and unlimited puzzles draw from. Every puzzle word comes from that pool, so when a board fits just one likely answer, that is your word.</p>
-  <p>Other valid words are accepted as guesses but never picked as answers. They are useful when you want a scouting word that tests new letters. For a plan that puts this to work, read the <a href="/strategy/">Octordle strategy guide</a>, or open with one of the <a href="/best-starting-words/">best starting word sets</a> to give the finder more clues to work with.</p>
+  <h2>How the next-guess suggestions work</h2>
+  <p>For each candidate guess, the solver works out how the remaining words on every open board would split by color pattern, and how many words you would expect to have left afterwards. The guesses that leave the fewest words in total across all open boards come first. A guess that could itself be the answer on a board gets a small bonus.</p>
+  <p>Before your first guess, use one of our <a href="/best-starting-words/">tested Octordle starting words</a>. For the bigger plan, read the <a href="/strategy/">Octordle strategy guide</a>.</p>
 
-  <h2>Want a nudge instead of a list?</h2>
-  <p>The <a href="/daily-hints/">daily hints</a> reveal one clue at a time and keep the word hidden until you choose. Prefer to practice first? Play a round of <a href="/unlimited/">unlimited Octordle</a> and use the finder only when you are truly stuck.</p>
+  <h2>Want a nudge instead?</h2>
+  <p>The <a href="/daily-hints/">Octordle hints for today</a> reveal one clue at a time and keep the word hidden until you choose.</p>
 
   <h2>Frequently asked questions</h2>
-  <div class="faq"><h3>Does the word finder show the answer to today's puzzle?</h3>
-<p>No. It filters words by the clues you type and never looks up today's words. It works the same on any board, in daily or unlimited mode.</p>
-<h3>What are likely answers?</h3>
-<p>Likely answers come from the pool this game draws its puzzle words from. Other valid words are accepted as guesses but never chosen as answers.</p>
-<h3>Why is my word missing?</h3>
-<p>Check for a typo in your clues, and remember to fill only what one board shows. A gray letter on another board does not apply here.</p></div>
+  <div class="faq"><h3>Is this an Octordle solver or a word finder?</h3>
+<p>Both. It finds every five-letter word that fits one board, and it solves across all eight boards by suggesting the guess that narrows them fastest.</p>
+<h3>Does the solver show today's answers?</h3>
+<p>No. It only uses the colors you enter, so it works on the daily puzzle, unlimited games, Sequence and Rescue in the same way.</p>
+<h3>Does it handle double letters?</h3>
+<p>Yes. It compares every possible answer against each guess with the same scoring rules as the game, so a yellow letter plus a gray copy of the same letter is read as exactly one.</p>
+<h3>Why does a board show 0 left?</h3>
+<p>One tile on that board has the wrong color. Check each row against your game, or remove a guess with the × button and add it again.</p></div>
 </article>
 
 </main>
 <footer class="site-foot">
   <div class="wrap">
-    <ul><li><a href="/">Daily</a></li><li><a href="/unlimited/">Unlimited</a></li><li><a href="/sequence/">Sequence</a></li><li><a href="/rescue/">Rescue</a></li><li><a href="/how-to-play/">How to play</a></li><li><a href="/strategy/">Strategy</a></li><li><a href="/daily-hints/">Daily hints</a></li><li><a href="/word-finder/">Word finder</a></li><li><a href="/archive/">Archive</a></li><li><a href="/sequence-unlimited/">Sequence unlimited</a></li><li><a href="/rescue-unlimited/">Rescue unlimited</a></li><li><a href="/what-is-octordle/">What is Octordle</a></li><li><a href="/best-starting-words/">Best starting words</a></li><li><a href="/languages/">Languages</a></li></ul>
+    <ul><li><a href="/">Daily</a></li><li><a href="/unlimited/">Unlimited</a></li><li><a href="/sequence/">Sequence</a></li><li><a href="/rescue/">Rescue</a></li><li><a href="/how-to-play/">How to play</a></li><li><a href="/strategy/">Strategy</a></li><li><a href="/daily-hints/">Hints today</a></li><li><a href="/word-finder/">Octordle solver</a></li><li><a href="/archive/">Archive</a></li><li><a href="/sequence-unlimited/">Sequence unlimited</a></li><li><a href="/rescue-unlimited/">Rescue unlimited</a></li><li><a href="/what-is-octordle/">What is Octordle</a></li><li><a href="/best-starting-words/">Best starting words</a></li><li><a href="/languages/">Languages</a></li></ul>
     <ul class="legal"><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul>
     <p>Octordle Game is an independent, fan-made puzzle. It is not affiliated with other Octordle sites, Wordle, or The New York Times.</p>
   </div>
 </footer>
 
-<script type="module" src="/assets/app.9c71abafac.js"></script>
-<script type="module" src="/assets/finder.df87d57802.js"></script>
+<script type="module" src="/assets/app.268374236d.js"></script>
+<script type="module" src="/assets/solver-ui.5c39adcada.js"></script>
 </body>
 </html>
