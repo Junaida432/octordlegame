@@ -1,0 +1,32 @@
+# Writes today's puzzle number, date, hints and answers into the static pages
+# right after the midnight UTC reset, then commits. The push redeploys the site.
+name: Daily puzzle pages
+
+on:
+  schedule:
+    - cron: '3 0 * * *'   # 00:03 UTC every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/daily.mjs
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then echo "Nothing to update"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Daily pages for $(date -u +%F)"
+          git push
