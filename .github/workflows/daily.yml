@@ -5,6 +5,7 @@ name: Daily puzzle pages
 on:
   schedule:
     - cron: '3 0 * * *'   # 00:03 UTC every day
+    - cron: '17 */2 * * *' # every two hours, as a safety net
   workflow_dispatch:
 
 permissions:
