@@ -21,6 +21,21 @@
       "source": "/:path*/index.html",
       "destination": "/:path*/",
       "permanent": true
+    },
+    {
+      "source": "/solver",
+      "destination": "/word-finder/",
+      "permanent": true
+    },
+    {
+      "source": "/solver/",
+      "destination": "/word-finder/",
+      "permanent": true
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/favicon-32.png",
+      "permanent": true
     }
   ],
   "headers": [

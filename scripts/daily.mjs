@@ -49,18 +49,33 @@ function setAttr(html, selectorRe, value) {
 /* ----- daily-hints ----- */
 {
   const title = `Octordle Hints Today #${today.n} (${today.short}): Clues &amp; Answers`;
-  const desc = `Hints and answers for today's daily puzzle on OctordleGame.org, #${today.n} (${today.short}): spoiler-free clues for all 8 boards, one at a time, plus Sequence, Rescue, Chill and Extreme hints and yesterday's words.`;
+  const desc = `Octordle hints #${today.n} (${today.short}): spoiler-free clues for all 8 boards, plus Sequence, Rescue, Chill and Extreme hints and yesterday's answers.`;
   let s = hintsPage;
   s = setAttr(s, /(<title>)[^<]*(<\/title>)/, title);
   s = setAttr(s, /(<meta name="description" content=")[^"]*(")/, desc);
   s = setAttr(s, /(<meta property="og:title" content=")[^"]*(")/, title);
   s = setAttr(s, /(<meta property="og:description" content=")[^"]*(")/, desc);
+  s = setAttr(s, /(<meta name="twitter:title" content=")[^"]*(")/, title);
+  s = setAttr(s, /(<meta name="twitter:description" content=")[^"]*(")/, desc);
   s = setAttr(s, /("dateModified":")[^"]*(")/, dateKey);
   s = setAttr(s, /(<section id="hints"[^>]*data-date=")[^"]*(")/, dateKey);
   s = fill(s, 'lede', `Get today's hints and answers for the independent daily puzzle on OctordleGame.org: Octordle #${today.n}, ${today.long}.`);
   s = fill(s, 'hints', hintsHTML(today, defs));
   s = fill(s, 'yesterday', yesterdayHTML(yesterday));
   write('daily-hints/index.html', s);
+}
+
+/* ----- homepage: today's puzzle in the meta description, modified date ----- */
+/* Only this daily puzzle page's dateModified rolls over (approved exception).
+   No publish date exists or changes, and no other page's dates are touched. */
+{
+  const desc = `Play Octordle #${today.n} free online (${today.short}): solve 8 hidden five-letter words at once in 13 guesses. New daily puzzle, plus Unlimited and hints. No login.`;
+  let s = read('index.html');
+  s = setAttr(s, /(<meta name="description" content=")[^"]*(")/, desc);
+  s = setAttr(s, /(<meta property="og:description" content=")[^"]*(")/, desc);
+  s = setAttr(s, /(<meta name="twitter:description" content=")[^"]*(")/, desc);
+  s = setAttr(s, /("dateModified":")[^"]*(")/, dateKey);
+  write('index.html', s);
 }
 
 /* ----- game pages: the date and number in the static label ----- */
