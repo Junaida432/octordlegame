@@ -6,7 +6,7 @@
 import {
   WORD_LENGTH, BOARD_COUNT, VARIANTS,
   createGame, applyGuess, getStatus, boardRows, keyPips, solvedCount, variantOf, guessLimit, playerGuessCount,
-  activeBoard, gameScore, pickAnswers, pickStarters, pickTheme, duelToken, compareDuel, hardModeOk, utcDateKey, puzzleNumber, emptyStats, recordResult, shareText, makeFolder,
+  activeBoard, gameScore, pickAnswers, pickStarters, pickTheme, duelToken, compareDuel, hardModeOk, utcDateKey, puzzleNumber, emptyStats, shareText, makeFolder, dayDiff,
 } from './engine.ca60b7d351.js';
 
 /* ---------- storage (every call is guarded: private mode can throw) ---------- */
@@ -38,6 +38,53 @@ applyPrefs();
 const $ = (sel, scope = document) => scope.querySelector(sel);
 const make = (tag, className) => { const el = document.createElement(tag); if (className) el.className = className; return el; };
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- stats backup code: move streak/stats between devices, no account ---------- */
+// Format: OCT1.<base64url JSON of every octordle:v1:* value>.<fnv1a checksum>
+const BACKUP_PREFIX = 'OCT1.';
+function backupChecksum(text) {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(16).padStart(8, '0');
+}
+function encodeBackup(data) {
+  const payload = JSON.stringify({ v: 1, created: new Date().toISOString(), data });
+  const bytes = new TextEncoder().encode(payload);
+  let binary = '';
+  bytes.forEach((b) => { binary += String.fromCharCode(b); });
+  const b64 = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `${BACKUP_PREFIX}${b64}.${backupChecksum(payload)}`;
+}
+function decodeBackup(code) {
+  const clean = String(code || '').trim().replace(/\s+/g, '');
+  if (!clean.startsWith(BACKUP_PREFIX)) throw new Error('That code does not start with OCT1. — paste the whole backup code.');
+  const rest = clean.slice(BACKUP_PREFIX.length);
+  const dot = rest.lastIndexOf('.');
+  if (dot < 1) throw new Error('That backup code looks incomplete.');
+  const b64 = rest.slice(0, dot).replace(/-/g, '+').replace(/_/g, '/');
+  const checksum = rest.slice(dot + 1).toLowerCase();
+  let payload;
+  try {
+    const binary = atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4));
+    payload = new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0)));
+  } catch { throw new Error('That backup code could not be read. Check you copied all of it.'); }
+  if (backupChecksum(payload) !== checksum) throw new Error('That backup code is damaged (checksum mismatch). Nothing was changed.');
+  let parsed;
+  try { parsed = JSON.parse(payload); } catch { throw new Error('That backup code is damaged. Nothing was changed.'); }
+  if (!parsed || parsed.v !== 1 || !parsed.data || typeof parsed.data !== 'object' || Array.isArray(parsed.data)) {
+    throw new Error('That is not a valid Octordle backup code. Nothing was changed.');
+  }
+  const entries = Object.entries(parsed.data);
+  if (!entries.length) throw new Error('That backup code is empty. Nothing was changed.');
+  for (const [key, value] of entries) {
+    if (!key.startsWith('octordle:v1:') || typeof value !== 'string') throw new Error('That backup code contains unexpected data. Nothing was changed.');
+    try { JSON.parse(value); } catch { throw new Error('That backup code is damaged. Nothing was changed.'); }
+  }
+  return entries;
+}
+
 
 async function startGame(root) {
   // Every visible string, the alphabet and the keyboard come from one JSON block that build.mjs writes into the page.
@@ -70,8 +117,9 @@ async function startGame(root) {
   let duelSeed = null;
   let challenge = null; // Duel: the friend's result from the link, such as "11" or "x6"
   let theme = null;
-  let startedAt = null; // Blitz: when the first guess went in
-  let endedAt = null; // Blitz: when the game ended
+  let startedAt = null; // when the first guess went in (0 = game restored from before timers existed)
+  let endedAt = null; // when the game ended
+  let gaveUp = false;
   let timedOut = false;
   let clockTimer;
   let dateKey = isDaily ? today : null;
@@ -83,9 +131,78 @@ async function startGame(root) {
     daily: `octordle:v1:daily${suffix}`,
     unlimited: `octordle:v1:unlimited${suffix}`,
     archive: (d) => `octordle:v1:archive${suffix}:${d}`,
+    history: `octordle:v1:history${suffix}`,
   };
+  const COMPLETIONS_KEY = 'octordle:v1:completions'; // English daily modes finished per date, for "Today's 3"
+  // Analytics: gtag is loaded in the page head; events are no-ops if it is blocked or absent.
+  const track = (name, params = {}) => {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, { variant: PAGE_VARIANT, mode, ...params }); } catch { /* never break the game for analytics */ }
+  };
+  const datePlus = (key, days) => new Date(Date.parse(`${key}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10);
   const seedFor = (d) => (PAGE_VARIANT === 'classic' ? d : `${d}:${PAGE_VARIANT}`) + (STAGES > 1 ? `:${stage}` : '');
   const show = (word) => display[word] || word; // the accented spelling of a folded word, for the reveal and the meanings
+
+  /* ----- daily history, streak freezes (kept beside stats; stats shape is unchanged) ----- */
+  function loadHistory() {
+    const raw = store.get(KEYS.history, null);
+    const history = raw && typeof raw === 'object' && raw.days && typeof raw.days === 'object'
+      ? { days: raw.days, freezes: Math.min(2, Math.max(0, Number(raw.freezes) || 0)), freezeAwardedFor: raw.freezeAwardedFor || null }
+      : { days: {}, freezes: 0, freezeAwardedFor: null };
+    if (!raw) { // migrate: seed the calendar from the last win the old stats remember
+      const stats = store.get(KEYS.stats, null);
+      if (stats && stats.lastWonOn) history.days[stats.lastWonOn] = { won: true, migrated: true };
+    }
+    return history;
+  }
+  const saveHistory = (history) => store.set(KEYS.history, history);
+  // Exactly one missed day (yesterday) with a freeze in hand: spend it so the streak survives.
+  function applyFreezeIfNeeded() {
+    if (!isDaily) return false;
+    const stats = store.get(KEYS.stats, emptyStats());
+    const history = loadHistory();
+    const yesterday = datePlus(today, -1);
+    if (stats.streak > 0 && stats.lastWonOn === datePlus(today, -2) && !history.days[yesterday] && history.freezes > 0) {
+      history.freezes -= 1;
+      history.days[yesterday] = { freeze: true };
+      saveHistory(history);
+      return true;
+    }
+    return false;
+  }
+  let freezeAppliedToday = false;
+  // Like engine recordResult, plus history entries and a freeze every 7-day streak milestone (max 2 stored).
+  function recordDailyResult({ won, guessCount, score, timeSec }) {
+    const stats = { ...emptyStats(), ...store.get(KEYS.stats, emptyStats()) };
+    const history = loadHistory();
+    const yesterday = datePlus(dateKey, -1);
+    stats.played += 1;
+    if (won) {
+      stats.won += 1;
+      const bridged = stats.lastWonOn && dayDiff(stats.lastWonOn, dateKey) === 2 && history.days[yesterday] && history.days[yesterday].freeze;
+      stats.streak = stats.lastWonOn && (dayDiff(stats.lastWonOn, dateKey) === 1 || bridged) ? stats.streak + 1 : 1;
+      stats.best = Math.max(stats.best, stats.streak);
+      stats.lastWonOn = dateKey;
+      stats.dist = { ...stats.dist, [guessCount]: (stats.dist[guessCount] || 0) + 1 };
+      if (stats.streak % 7 === 0 && history.freezeAwardedFor !== `${dateKey}:${stats.streak}`) {
+        history.freezes = Math.min(2, history.freezes + 1);
+        history.freezeAwardedFor = `${dateKey}:${stats.streak}`;
+      }
+    } else {
+      stats.streak = 0;
+    }
+    history.days[dateKey] = { won, guesses: guessCount, score, timeSec: timeSec || null, gaveUp };
+    store.set(KEYS.stats, stats);
+    saveHistory(history);
+    return stats;
+  }
+  function markCompletion() {
+    if (!isDaily || cfg.lang !== 'en' || !['classic', 'sequence', 'theme'].includes(PAGE_VARIANT)) return;
+    const all = store.get(COMPLETIONS_KEY, {});
+    all[dateKey] = { ...(all[dateKey] || {}), [PAGE_VARIANT]: true };
+    // keep only the last 60 days so storage never grows without bound
+    for (const key of Object.keys(all)) if (dayDiff(key, today) > 60) delete all[key];
+    store.set(COMPLETIONS_KEY, all);
+  }
   let display = {};
 
   if (switchable) {
@@ -215,8 +332,16 @@ async function startGame(root) {
   }
   const starterCount = () => variantOf(game).starters;
   // Blitz can end a game on time, which the engine does not know about.
-  const statusOf = () => (timedOut && getStatus(game) === 'playing' ? 'lost' : getStatus(game));
+  const statusOf = () => ((timedOut || gaveUp) && getStatus(game) === 'playing' ? 'lost' : getStatus(game));
   const fmtClock = (ms) => { const sec = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; };
+  const fmtElapsed = (ms) => {
+    const sec = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = String(sec % 60).padStart(2, '0');
+    return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
+  };
+  const elapsedMs = () => (startedAt > 0 && endedAt ? Math.max(0, endedAt - startedAt) : null);
   const clockLeft = () => (startedAt ? BLITZ_MS - (Date.now() - startedAt) : BLITZ_MS);
   const playerGuesses = () => game.guesses.slice(starterCount());
 
@@ -237,6 +362,10 @@ async function startGame(root) {
   const tokenText = (tok) => (tok[0] === 'x' ? `${tok.slice(1)} of ${BOARD_COUNT} boards` : `${tok} guesses`);
 
   function newUnlimitedGame() {
+    startedAt = null;
+    endedAt = null;
+    gaveUp = false;
+    timedOut = false;
     if (DUEL) {
       duelSeed = Array.from(crypto.getRandomValues(new Uint8Array(10)), (n) => (n % 36).toString(36)).join('');
       challenge = null;
@@ -265,6 +394,9 @@ async function startGame(root) {
         duelSeed = seed;
         game = buildGame(seed);
         const same = saved && saved.seed === seed;
+        startedAt = same ? saved.startedAt ?? (saved.guesses && saved.guesses.length ? 0 : null) : null;
+        endedAt = same ? saved.endedAt || null : null;
+        gaveUp = Boolean(same && saved.gaveUp);
         if (same) game = replay(game, saved.guesses);
         // Opening your own finished duel again keeps the result you were challenged with, not your own score.
         challenge = same && (getStatus(game) !== 'playing' || !link) ? saved.challenge || null : link && link.token;
@@ -277,6 +409,9 @@ async function startGame(root) {
       const usable = saved && Array.isArray(saved.answers) && saved.answers.length === BOARD_COUNT;
       if (usable) {
         const variant = family.includes(saved.variant) ? saved.variant : PAGE_VARIANT;
+        startedAt = saved.startedAt ?? (saved.guesses && saved.guesses.length ? 0 : null);
+        endedAt = saved.endedAt || null;
+        gaveUp = Boolean(saved.gaveUp);
         game = replay(createGame(saved.answers, { variant, starters: saved.starters || [] }), saved.guesses);
       } else {
         newUnlimitedGame();
@@ -287,8 +422,9 @@ async function startGame(root) {
       dailyCounted = false;
       stage = mine && STAGES > 1 ? Math.min(Number(saved.stage) || 0, STAGES - 1) : 0;
       stageResults = mine && STAGES > 1 && Array.isArray(saved.results) ? saved.results.slice(0, stage) : [];
-      startedAt = mine && BLITZ_MS ? saved.startedAt || null : null;
-      endedAt = mine && BLITZ_MS ? saved.endedAt || null : null;
+      startedAt = mine ? saved.startedAt ?? (saved.guesses && saved.guesses.length ? 0 : null) : null;
+      endedAt = mine ? saved.endedAt || null : null;
+      gaveUp = Boolean(mine && saved.gaveUp);
       game = buildGame(seedFor(dateKey));
       if (mine) {
         game = replay(game, saved.guesses);
@@ -302,11 +438,11 @@ async function startGame(root) {
 
   function persist() {
     if (DUEL) {
-      store.set(KEYS.unlimited, { seed: duelSeed, challenge, guesses: playerGuesses() });
+      store.set(KEYS.unlimited, { seed: duelSeed, challenge, guesses: playerGuesses(), startedAt, endedAt, gaveUp });
     } else if (isUnlimited) {
-      store.set(KEYS.unlimited, { variant: game.variant, answers: game.answers, starters: game.guesses.slice(0, starterCount()), guesses: playerGuesses() });
+      store.set(KEYS.unlimited, { variant: game.variant, answers: game.answers, starters: game.guesses.slice(0, starterCount()), guesses: playerGuesses(), startedAt, endedAt, gaveUp });
     } else {
-      store.set(stateKey(), { date: dateKey, guesses: playerGuesses(), counted: dailyCounted, stage, results: stageResults, startedAt, endedAt });
+      store.set(stateKey(), { date: dateKey, guesses: playerGuesses(), counted: dailyCounted, stage, results: stageResults, startedAt, endedAt, gaveUp });
     }
   }
 
@@ -355,6 +491,7 @@ async function startGame(root) {
       if (live.length && live.every((p) => p === 'miss')) el.dataset.dead = ''; else delete el.dataset.dead;
     }
     drawStatus();
+    updateGiveUp();
   }
 
   function drawStatus() {
@@ -425,7 +562,11 @@ async function startGame(root) {
     const before = solvedCount(game);
     const word = typed;
     typed = '';
-    if (BLITZ_MS && !startedAt) { startedAt = Date.now(); startClock(); }
+    if (startedAt === null) { // first guess starts the timer in every mode (Blitz clock included)
+      startedAt = Date.now();
+      track('game_start');
+      if (BLITZ_MS) startClock();
+    }
     game = applyGuess(game, word);
     persist();
     busy = true;
@@ -490,6 +631,163 @@ async function startGame(root) {
     press(key);
   });
 
+
+  /* ----- retention UI injected from JS (no need to edit every generated page) ----- */
+  const isHome = ['/', '/index.html'].includes(location.pathname);
+  // Give-up: daily + unlimited (incl. Duel), after the first guess, with a confirm step.
+  const giveUpWrap = make('div', 'give-up-wrap wrap');
+  const giveUpBtn = make('button', 'btn alt give-up');
+  giveUpBtn.type = 'button';
+  giveUpBtn.textContent = 'Give up';
+  giveUpBtn.hidden = true;
+  giveUpWrap.append(giveUpBtn);
+  $('.kb-wrap', root).before(giveUpWrap);
+  let giveUpTimer;
+  function updateGiveUp() {
+    const showIt = !isArchive && statusOf() === 'playing' && playerGuessCount(game) > 0;
+    giveUpBtn.hidden = !showIt;
+    if (!showIt) { delete giveUpBtn.dataset.confirm; giveUpBtn.textContent = 'Give up'; }
+  }
+  giveUpBtn.addEventListener('click', () => {
+    if (statusOf() !== 'playing') return;
+    if (!giveUpBtn.dataset.confirm) {
+      giveUpBtn.dataset.confirm = '1';
+      giveUpBtn.textContent = isDaily ? 'Give up? This counts as a loss and resets your streak — tap again' : 'Give up and reveal the answers? Tap again';
+      clearTimeout(giveUpTimer);
+      giveUpTimer = setTimeout(() => { delete giveUpBtn.dataset.confirm; giveUpBtn.textContent = 'Give up'; }, 4000);
+      return;
+    }
+    clearTimeout(giveUpTimer);
+    delete giveUpBtn.dataset.confirm;
+    gaveUp = true;
+    typed = '';
+    track('give_up', { guesses: playerGuessCount(game) });
+    paint();
+    finish('lost');
+  });
+
+  // "Today's 3" checklist + missed-yesterday banner: English classic daily homepage only.
+  let today3El = null;
+  function renderToday3() {
+    if (!today3El) return;
+    const done = store.get(COMPLETIONS_KEY, {})[today] || {};
+    const items = [['classic', 'Daily', '/'], ['sequence', 'Sequence', '/sequence/'], ['theme', 'Theme', '/theme-of-the-day/']];
+    today3El.replaceChildren();
+    const label = make('span', 'today3-label');
+    label.textContent = "Today's 3:";
+    today3El.append(label, ...items.map(([key, name, href]) => {
+      const a = make('a', done[key] ? 'today3-item done' : 'today3-item');
+      a.href = href;
+      a.textContent = `${done[key] ? '☑' : '☐'} ${name}`;
+      if (done[key]) a.setAttribute('aria-label', `${name} done today`);
+      return a;
+    }));
+  }
+  if (isHome && isDaily && PAGE_VARIANT === 'classic' && cfg.lang === 'en') {
+    today3El = make('nav', 'today3 wrap');
+    today3El.setAttribute('aria-label', "Today's three daily games");
+    $('.game-bar', root).after(today3El);
+    renderToday3();
+    // Missed-yesterday banner: only for returning players whose last daily was 2+ days ago.
+    const history = loadHistory();
+    const stats = store.get(KEYS.stats, emptyStats());
+    const doneDates = Object.keys(history.days).filter((d) => !history.days[d].freeze).sort();
+    const lastDone = [doneDates[doneDates.length - 1], stats.lastWonOn].filter(Boolean).sort().pop();
+    const doneToday = Boolean(history.days[today]);
+    if (lastDone && !doneToday && dayDiff(lastDone, today) >= 2) {
+      const banner = make('p', 'missed-banner wrap');
+      banner.append("You missed yesterday's puzzle — ");
+      const a = make('a');
+      a.href = '/archive/';
+      a.textContent = "play it in the archive";
+      banner.append(a, '.');
+      today3El.after(banner);
+    }
+  }
+
+  // Result dialog extras: big streak line, WhatsApp/X/Copy, Duel, next mode, reminder.
+  const resultDlg = $('#dlg-result', root);
+  const streakEl = make('p', 'big-streak');
+  streakEl.hidden = true;
+  $('#result-text', root).after(streakEl);
+  const shareRow = make('div', 'dialog-actions share-row');
+  const mkShareBtn = (label, channel, open) => {
+    const btn = make('button', 'btn alt');
+    btn.type = 'button';
+    btn.textContent = label;
+    btn.addEventListener('click', async () => {
+      track('share_click', { channel });
+      const text = $('#share-preview', root).textContent;
+      if (channel === 'copy') {
+        try { await navigator.clipboard.writeText(text); toast(t('copied')); }
+        catch { toast(t('copyFailed'), 3500); }
+      } else {
+        window.open(open(text), '_blank', 'noopener');
+      }
+    });
+    return btn;
+  };
+  shareRow.append(
+    mkShareBtn('WhatsApp', 'whatsapp', (text) => `https://wa.me/?text=${encodeURIComponent(text)}`),
+    mkShareBtn('X', 'x', (text) => `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`),
+    mkShareBtn('Copy', 'copy'),
+  );
+  $('.dialog-actions', resultDlg).after(shareRow);
+  const retentionRow = make('div', 'dialog-actions retention-row');
+  const duelBtn = make('button', 'btn alt');
+  duelBtn.type = 'button';
+  duelBtn.textContent = DUEL ? 'Copy duel link' : 'Challenge a friend (Duel)';
+  duelBtn.hidden = cfg.lang !== 'en' && !DUEL; // Duel words are English; do not send other languages there
+  duelBtn.addEventListener('click', async () => {
+    track('duel_link_created');
+    if (DUEL) {
+      try { await navigator.clipboard.writeText(duelLink(duelToken(game))); toast(t('copied')); }
+      catch { toast(t('copyFailed'), 3500); }
+    } else {
+      location.href = '/duel/';
+    }
+  });
+  const NEXT_MODES = {
+    classic: ['/sequence/', 'Next: Sequence'],
+    sequence: ['/theme-of-the-day/', 'Next: Theme of the Day'],
+    theme: ['/', 'Next: Classic Daily'],
+  };
+  const nextModeLink = make('a', 'btn alt');
+  const [nextHref, nextLabel] = NEXT_MODES[PAGE_VARIANT] || ['/', 'Next: Classic Daily'];
+  nextModeLink.href = nextHref;
+  nextModeLink.textContent = nextLabel;
+  nextModeLink.hidden = cfg.lang !== 'en' || nextHref === location.pathname;
+  nextModeLink.addEventListener('click', () => track('next_mode_click', { destination: nextHref }));
+  const reminderBtn = make('button', 'btn alt');
+  reminderBtn.type = 'button';
+  reminderBtn.textContent = '🔔 Daily reminder';
+  reminderBtn.hidden = !isDaily;
+  reminderBtn.addEventListener('click', () => {
+    track('reminder_opt_in');
+    // A recurring calendar file: no backend, no fake push notifications.
+    const start = new Date();
+    start.setDate(start.getDate() + 1);
+    start.setHours(9, 0, 0, 0);
+    const stamp = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}00`;
+    const ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//OctordleGame.org//Daily reminder//EN',
+      'BEGIN:VEVENT', `UID:octordle-daily-${Date.now()}@octordlegame.org`, `DTSTAMP:${stamp(new Date())}`,
+      `DTSTART:${stamp(start)}`, 'RRULE:FREQ=DAILY', 'SUMMARY:Play today\'s Octordle',
+      `DESCRIPTION:Today's daily Octordle is ready: ${location.origin}/`,
+      'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:Play today\'s Octordle', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR',
+    ].join('\r\n');
+    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    const a = make('a');
+    a.href = url;
+    a.download = 'octordle-reminder.ics';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('Reminder file downloaded — add it to your calendar', 3500);
+  });
+  retentionRow.append(duelBtn, nextModeLink, reminderBtn);
+  shareRow.after(retentionRow);
+
   /* ----- dialogs ----- */
   root.querySelectorAll('[data-open]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -498,6 +796,7 @@ async function startGame(root) {
     });
   });
   root.querySelectorAll('dialog').forEach((dlg) => {
+    dlg.addEventListener('close', () => clearInterval(countdownTimer));
     dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // click on the backdrop
   });
@@ -529,6 +828,114 @@ async function startGame(root) {
       li.append(num, bar);
       return li;
     }));
+    // Last 28 days calendar + streak freezes, from the history kept beside stats.
+    let calWrap = $('#stat-calendar', root);
+    if (!calWrap) {
+      calWrap = make('div');
+      calWrap.id = 'stat-calendar';
+      dist.after(calWrap);
+    }
+    const history = loadHistory();
+    const calTitle = make('h3', 'cal-title');
+    calTitle.textContent = 'Last 28 days';
+    const grid = make('div', 'calendar');
+    for (let back = 27; back >= 0; back--) {
+      const key = datePlus(today, -back);
+      const entry = history.days[key];
+      const cell = make('span', 'cal-day');
+      const dayNum = Number(key.slice(8, 10));
+      if (entry && entry.freeze) { cell.classList.add('freeze'); cell.textContent = '❄️'; cell.title = `${key}: streak freeze used`; }
+      else if (entry && entry.won) { cell.classList.add('won'); cell.textContent = '✓'; cell.title = `${key}: won`; }
+      else if (entry) { cell.classList.add('lost'); cell.textContent = '✗'; cell.title = `${key}: played, not won`; }
+      else { cell.classList.add('missed'); cell.textContent = String(dayNum); cell.title = `${key}: not played`; }
+      if (key === today) cell.classList.add('today');
+      grid.append(cell);
+    }
+    const freezeLine = make('p', 'muted');
+    freezeLine.textContent = `❄️ Streak freezes: ${history.freezes} of 2. Earn one at every 7-day streak; a freeze covers one missed day.`;
+    calWrap.replaceChildren(calTitle, grid, freezeLine);
+    // Backup / restore: one code carries stats, streak, history and prefs to another device.
+    let backupWrap = $('#stat-backup', root);
+    if (!backupWrap) {
+      backupWrap = make('div', 'backup');
+      backupWrap.id = 'stat-backup';
+      const title = make('h3', 'cal-title');
+      title.textContent = 'Backup / restore stats';
+      const intro = make('p', 'muted');
+      intro.textContent = 'Your streak lives in this browser. Make a backup code and keep it somewhere safe; paste it on a new phone or browser to bring your stats back. No account needed.';
+      const codeBox = make('textarea', 'backup-code');
+      codeBox.readOnly = true;
+      codeBox.rows = 3;
+      codeBox.placeholder = 'Your backup code will appear here';
+      codeBox.setAttribute('aria-label', 'Your backup code');
+      const row1 = make('div', 'backup-row');
+      const makeBtn = make('button', 'btn alt');
+      makeBtn.type = 'button';
+      makeBtn.textContent = 'Create backup code';
+      const copyBtn = make('button', 'btn alt');
+      copyBtn.type = 'button';
+      copyBtn.textContent = 'Copy code';
+      copyBtn.disabled = true;
+      makeBtn.addEventListener('click', () => {
+        const data = {};
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (key && key.startsWith('octordle:v1:')) data[key] = localStorage.getItem(key);
+          }
+        } catch { /* storage blocked */ }
+        codeBox.value = encodeBackup(data);
+        copyBtn.disabled = false;
+        codeBox.select();
+        track('stats_backup_created', { keys: Object.keys(data).length });
+      });
+      copyBtn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(codeBox.value); toast('Backup code copied'); }
+        catch { codeBox.select(); toast('Select the code and copy it manually', 3500); }
+      });
+      row1.append(makeBtn, copyBtn);
+      const restoreBox = make('textarea', 'backup-code');
+      restoreBox.rows = 3;
+      restoreBox.placeholder = 'Paste a backup code here to restore';
+      restoreBox.setAttribute('aria-label', 'Paste a backup code to restore');
+      const error = make('p', 'backup-error');
+      error.setAttribute('role', 'alert');
+      error.hidden = true;
+      const restoreBtn = make('button', 'btn alt');
+      restoreBtn.type = 'button';
+      restoreBtn.textContent = 'Restore from code';
+      let restoreArmed = false;
+      restoreBox.addEventListener('input', () => { restoreArmed = false; restoreBtn.textContent = 'Restore from code'; error.hidden = true; });
+      restoreBtn.addEventListener('click', () => {
+        let entries;
+        try { entries = decodeBackup(restoreBox.value); }
+        catch (err) { error.textContent = err.message; error.hidden = false; restoreArmed = false; restoreBtn.textContent = 'Restore from code'; return; }
+        if (!restoreArmed) {
+          restoreArmed = true;
+          error.hidden = false;
+          error.textContent = 'This will replace the stats, streak and settings on this device with the ones in the code. Tap "Yes, restore" to continue.';
+          restoreBtn.textContent = 'Yes, restore';
+          return;
+        }
+        try {
+          const oldKeys = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (key && key.startsWith('octordle:v1:')) oldKeys.push(key);
+          }
+          oldKeys.forEach((key) => localStorage.removeItem(key));
+          entries.forEach(([key, value]) => localStorage.setItem(key, value));
+        } catch {
+          error.textContent = 'This browser blocked saving. Nothing was restored.';
+          error.hidden = false;
+          return;
+        }
+        track('stats_restored', { keys: entries.length });
+        location.reload();
+      });
+      backupWrap.append(title, intro, codeBox, row1, restoreBox, error, restoreBtn);
+      calWrap.after(backupWrap);
+    }
     $('#dlg-stats', root).showModal();
   }
 
@@ -552,13 +959,22 @@ async function startGame(root) {
   function finish(status, { restored = false } = {}) {
     const won = status === 'won';
     clearInterval(clockTimer);
-    if (BLITZ_MS && startedAt && !endedAt) endedAt = Math.min(Date.now(), startedAt + BLITZ_MS);
+    if (startedAt > 0 && !endedAt) endedAt = BLITZ_MS ? Math.min(Date.now(), startedAt + BLITZ_MS) : Date.now();
     const totalGuesses = stageResults.reduce((sum, n) => sum + n, 0) + playerGuessCount(game);
+    const elapsed = elapsedMs();
+    const timeSec = elapsed === null ? null : Math.floor(elapsed / 1000);
+    const { points } = gameScore(game);
+    let dailyStats = null;
     if (isDaily && !dailyCounted) {
       dailyCounted = true;
-      store.set(KEYS.stats, recordResult(store.get(KEYS.stats, emptyStats()), { won, guessCount: totalGuesses, dateKey }));
+      dailyStats = recordDailyResult({ won, guessCount: totalGuesses, score: points, timeSec });
+    } else if (isDaily) {
+      dailyStats = { ...emptyStats(), ...store.get(KEYS.stats, emptyStats()) };
     }
-    if (isDaily) persist();
+    persist();
+    markCompletion();
+    renderToday3();
+    if (!restored) track('game_complete', { guesses: totalGuesses, score: points, time_sec: timeSec, won: won ? 1 : 0, gave_up: gaveUp ? 1 : 0 });
     const missing = [];
     game.solvedAt.forEach((at, b) => {
       if (at !== -1) return;
@@ -575,8 +991,13 @@ async function startGame(root) {
       higher: (points) => t('scoreHigher', { points, max: BOARD_COUNT + 1 }),
       unsolved: (solved) => t('unsolved', { solved, total: BOARD_COUNT }),
     };
-    const timeText = BLITZ_MS && startedAt ? fmtClock((endedAt || Date.now()) - startedAt) : '';
-    let text = shareText(game, { title: timeText && won ? `${title} ⏱ ${timeText}` : title, url: DUEL ? duelLink(duelToken(game)) : `${location.origin}${location.pathname}`, labels });
+    const timeText = elapsed === null ? '' : fmtElapsed(elapsed);
+    let text = shareText(game, { title: timeText ? `${title} ⏱ ${timeText}` : title, url: DUEL ? duelLink(duelToken(game)) : `${location.origin}${location.pathname}`, labels });
+    if (isDaily && dailyStats && dailyStats.streak > 0) {
+      const lines = text.split('\n');
+      lines.splice(lines.length - 1, 0, `🔥 ${dailyStats.streak} day streak`);
+      text = lines.join('\n');
+    }
     if (STAGES > 1) {
       const lines = text.split('\n');
       const done = stageResults.map((n) => String(n)).concat(won ? [String(playerGuessCount(game))] : ['✗']);
@@ -585,15 +1006,26 @@ async function startGame(root) {
     }
     const rules = variantOf(game);
     const allowed = rules.maxGuesses - rules.starters;
-    const { points, better } = gameScore(game);
+    const { better } = gameScore(game);
     const betterText = t(better === 'lower' ? 'betterLower' : 'betterHigher');
     $('#result-title', root).textContent = won ? (PAGE_VARIANT === 'rescue' ? t('resultWonRescue') : STAGES > 1 ? `Marathon complete: all ${STAGES} stages cleared` : t('resultWon'))
-      : timedOut ? "Time's up" : STAGES > 1 ? `Out of guesses on stage ${stage + 1} of ${STAGES}` : t('resultLost');
+      : gaveUp ? 'You gave up' : timedOut ? "Time's up" : STAGES > 1 ? `Out of guesses on stage ${stage + 1} of ${STAGES}` : t('resultLost');
     $('#result-text', root).textContent = won
       ? t('resultWonText', { n: playerGuessCount(game), max: allowed, points, better: betterText })
       : `${t('resultLostText', { solved: solvedCount(game), total: BOARD_COUNT, points, better: betterText })} ${SEQ ? t('missingList', { words: missing.join(', ') }) : t('missingUnder')}`;
     if (STAGES > 1 && won) $('#result-text', root).textContent = `You cleared all ${STAGES} stages in ${totalGuesses} guesses (${stageResults.concat([playerGuessCount(game)]).join(' · ')}).`;
-    if (timeText) $('#result-text', root).textContent += won ? ` Time: ${timeText}.` : '';
+    if (timeText) $('#result-text', root).textContent += ` Time: ${timeText}.`;
+    if (gaveUp && isDaily) $('#result-text', root).textContent += ' Giving up counts as a loss and resets your streak.';
+    // Big streak line (daily only), graceful for 0 and 1.
+    if (isDaily && dailyStats) {
+      streakEl.hidden = false;
+      streakEl.textContent = dailyStats.streak > 0
+        ? `🔥 ${dailyStats.streak} day streak — come back tomorrow for ${dailyStats.streak + 1}`
+        : 'Streak reset — tomorrow is a fresh start.';
+      if (freezeAppliedToday) streakEl.textContent += ' ❄️ A streak freeze covered yesterday.';
+    } else {
+      streakEl.hidden = true;
+    }
     if (DUEL) {
       const mine = duelToken(game);
       const verdict = challenge ? compareDuel(mine, challenge) : null;
@@ -607,14 +1039,15 @@ async function startGame(root) {
     if (isDaily) {
       const next = $('#next-puzzle', root);
       const tick = () => {
-        const ms = Date.parse(`${dateKey}T00:00:00Z`) + 86400000 - Date.now();
-        const h = Math.max(0, Math.floor(ms / 3600000));
-        const m = Math.max(0, Math.floor((ms % 3600000) / 60000));
-        next.textContent = t('nextPuzzle', { h, m });
+        const ms = Math.max(0, Date.parse(`${dateKey}T00:00:00Z`) + 86400000 - Date.now());
+        const h = String(Math.floor(ms / 3600000)).padStart(2, '0');
+        const m = String(Math.floor((ms % 3600000) / 60000)).padStart(2, '0');
+        const sec = String(Math.floor((ms % 60000) / 1000)).padStart(2, '0');
+        next.textContent = `Next puzzle in ${h}:${m}:${sec}`;
       };
       tick();
       clearInterval(countdownTimer);
-      countdownTimer = setInterval(tick, 30000);
+      countdownTimer = setInterval(tick, 1000);
     }
     if (!restored || !$('#dlg-result', root).open) $('#dlg-result', root).showModal();
     showMeanings();
@@ -665,6 +1098,7 @@ async function startGame(root) {
   }
 
   $('#btn-share', root).addEventListener('click', async () => {
+    track('share_click', { channel: navigator.share ? 'native' : 'copy' });
     const text = $('#share-preview', root).textContent;
     if (navigator.share) {
       try { await navigator.share({ text }); return; }
@@ -761,10 +1195,12 @@ async function startGame(root) {
 
   /* ----- go ----- */
   if (isArchive && !setupArchive()) return;
+  freezeAppliedToday = applyFreezeIfNeeded();
   restore();
   setLabel();
   paint();
-  if (BLITZ_MS && startedAt && statusOf() === 'playing') startClock();
+  if (freezeAppliedToday && statusOf() === 'playing') toast('❄️ Streak freeze used — yesterday is covered, your streak is safe', 4000);
+  if (BLITZ_MS && startedAt > 0 && statusOf() === 'playing') startClock();
   const status = statusOf();
   if (status === 'won' && STAGES > 1 && stage < STAGES - 1) nextStage(); // closed right after clearing a stage
   else if (status !== 'playing') finish(status, { restored: true });

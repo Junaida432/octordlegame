@@ -340,3 +340,33 @@ ins.adsbygoogle[data-ad-status="unfilled"] { min-height: 0; }
   ins.adsbygoogle { min-height: 250px; }
   ins.adsbygoogle[data-ad-status="unfilled"] { min-height: 0; }
 }
+
+/* ---------- retention: result screen, streak, Today's 3, calendar ---------- */
+.big-streak { font: 700 1.25rem/1.3 var(--serif); margin: 0.75rem 0; }
+.share-row, .retention-row { margin-top: 0.5rem; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+.today3 { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; padding-block: 0.5rem; font-weight: 600; }
+.today3-label { color: var(--muted); }
+.today3-item { color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.8rem; background: var(--card); }
+.today3-item.done { color: var(--on-hit); background: var(--hit); border-color: var(--hit); }
+.missed-banner { margin: 0 auto 0.75rem; padding: 0.6rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.give-up-wrap { display: flex; justify-content: flex-end; padding-block: 0.25rem 0.5rem; }
+.give-up { min-height: 2.25rem; padding: 0.4rem 0.9rem; color: var(--muted); }
+.cal-title { margin: 1rem 0 0.5rem; font-size: 1rem; }
+.calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem; margin-bottom: 0.5rem; }
+.cal-day { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 6px; background: var(--empty); color: var(--muted); font-size: 0.8rem; }
+.cal-day.won { background: var(--hit); color: var(--on-hit); font-weight: 700; }
+.cal-day.lost { background: var(--miss); color: var(--on-miss); }
+.cal-day.freeze { background: var(--keybg); }
+.cal-day.today { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+/* ---------- stats backup / restore + comparison table ---------- */
+.backup { margin-top: 0.5rem; }
+.backup-code { width: 100%; box-sizing: border-box; margin: 0.4rem 0; padding: 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: 0.8rem/1.4 ui-monospace, monospace; word-break: break-all; resize: vertical; }
+.backup-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+.backup-error { color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.8rem; background: var(--card); }
+.compare-wrap { overflow-x: auto; margin: 1rem 0; }
+.compare-table { border-collapse: collapse; width: 100%; min-width: 34rem; }
+.compare-table th, .compare-table td { border: 1px solid var(--line); padding: 0.55rem 0.7rem; text-align: left; vertical-align: top; }
+.compare-table thead th { background: var(--card); }
+.compare-table tbody th { font-weight: 600; }
